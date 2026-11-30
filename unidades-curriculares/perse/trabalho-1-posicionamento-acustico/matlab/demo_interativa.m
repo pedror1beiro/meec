@@ -6,7 +6,9 @@ function demo_interativa()
 %     - clique na vista de cima (esquerda) para mudar a posicao do alvo;
 %     - mexa nos sliders (profundidade, frequencia, estado do mar, ...);
 %     - escolha a velocidade do som que o sistema USA (menu): o perfil
-%       VERDADEIRO e sempre o perfil Argo real de 20/07/2025.
+%       VERDADEIRO e sempre o perfil Argo real de 20/07/2025;
+%     - escolha se o USBL corrige a refracao (ray tracing) ou assume que o
+%       som anda em linha reta (o raio verdadeiro e sempre curvo).
 %
 %   Dados reais e fontes (ver README e documento tecnico):
 %     perfil T/S: boia Argo 6901998, 20/07/2025, 38.67N 12.55W (oeste de Lisboa)
@@ -16,7 +18,8 @@ function demo_interativa()
 %
 %   Funciona em MATLAB e em GNU Octave (toolkit qt). Ficheiros necessarios
 %   na mesma pasta: modelo_posicionamento.m, carregar_argo.m, c_media.m,
-%   ruido_ambiente.m, thorp.m, mackenzie.m e a pasta dados/.
+%   ruido_ambiente.m, thorp.m, mackenzie.m, tracar_raio.m,
+%   posicao_por_raio.m e a pasta dados/.
 
 aqui = fileparts(mfilename('fullpath'));
 [g.zv, g.cv] = carregar_argo(fullfile(aqui, 'dados', 'argo_6901998_2025-07-20.csv'));
@@ -55,7 +58,7 @@ ctl = { 'D',      'Profundidade da agua [m]',    100,   1950,  1000, '%.0f';
 g.ctl = ctl;
 n = size(ctl, 1);
 for k = 1:n
-    y = 0.33 - (k-1)*0.036;
+    y = 0.33 - (k-1)*0.034;
     uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.01 y 0.15 0.03], ...
               'String', ctl{k,2}, 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
     g.sl.(ctl{k,1}) = uicontrol(f, 'Style', 'slider', 'Units', 'normalized', 'Position', [0.16 y+0.005 0.13 0.025], ...
@@ -63,10 +66,15 @@ for k = 1:n
     g.val.(ctl{k,1}) = uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.295 y 0.04 0.03], ...
               'String', sprintf(ctl{k,6}, ctl{k,5}), 'BackgroundColor', 'w');
 end
-uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.01 0.03 0.15 0.03], ...
+uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.01 0.05 0.15 0.03], ...
           'String', 'Velocidade do som usada', 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
-g.menu = uicontrol(f, 'Style', 'popupmenu', 'Units', 'normalized', 'Position', [0.16 0.035 0.18 0.03], ...
+g.menu = uicontrol(f, 'Style', 'popupmenu', 'Units', 'normalized', 'Position', [0.16 0.055 0.18 0.03], ...
                    'String', g.perfis, 'Value', 1, 'Callback', @(s, e) atualizar(f));
+uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.01 0.012 0.15 0.03], ...
+          'String', 'Propagacao no USBL', 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
+g.menuRaio = uicontrol(f, 'Style', 'popupmenu', 'Units', 'normalized', 'Position', [0.16 0.017 0.18 0.03], ...
+                   'String', {'Raio curvo (ray tracing c/ perfil usado)', 'Linha reta (ignora refracao)'}, ...
+                   'Value', 1, 'Callback', @(s, e) atualizar(f));
 
 set(g.axP, 'ButtonDownFcn', @(s, e) clique(f));
 guidata(f, g);
@@ -100,6 +108,7 @@ switch get(g.menu, 'Value')
     case 3, P.zc = g.zB; P.cc = g.cB;
     otherwise, P.zc = g.zv; P.cc = g.cv;
 end
+P.raio = (get(g.menuRaio, 'Value') == 1);
 R = modelo_posicionamento(P);
 delete(findobj(f, 'Tag', 'legend'));        % legendas antigas (MATLAB e Octave)
 sis = {'LBL', 'SBL', 'USBL'};
@@ -133,7 +142,7 @@ hl(4) = plot(ax, 0, 0, 'kx', 'MarkerSize', 14, 'LineWidth', 2.5);
 axis(ax, 'equal');  xlim(ax, 1.15*[-ext ext]);  ylim(ax, 1.15*[-ext ext]);  grid(ax, 'on');
 xlabel(ax, 'erro em x [m]');  ylabel(ax, 'erro em y [m]');
 legend(ax, hl, {'LBL', 'SBL', 'USBL', 'alvo real'}, 'Location', 'northwest');
-title(ax, {'Erro no alvo: elipse 95 % (aleatorio)', 'tracejado = vies (velocidade do som, heading)'});
+title(ax, {'Erro no alvo: elipse 95 % (aleatorio)', 'tracejado = vies (c, refracao, heading)'});
 
 % ---------- perfil c(z) ----------
 ax = g.axC;  cla(ax);  hold(ax, 'on');
@@ -187,7 +196,7 @@ if any([R.snr_lbl R.snr_sbl R.snr_usbl] < 10)
 end
 s{end+1} = '';
 s{end+1} = 'Aleatorio = limite teorico (CRLB).';
-s{end+1} = 'Real: + multipercurso, refracao,';
+s{end+1} = 'Real: + multipercurso, GNSS,';
 s{end+1} = '        calibracao (ver painel).';
 set(g.txt, 'String', s);
 end
@@ -210,7 +219,7 @@ s = {'Valores MEDIDOS publicados (para comparar com a demo):', ...
      ' USBL tipico: 0,5-2 % do slant range (Unique Group)', ...
      ' USBL topo: 0,04 % (Sonardyne Ranger 2), 0,04 graus (HiPAP 602)', ...
      ' Raspi2USBL (lago/mar): dist. < 0,1 %, dir. <= 0,1 graus', '', ...
-     'A demo da o limite teorico + erros sistematicos;', ...
-     'a diferenca para os valores medidos e o que', ...
-     'multipercurso, refracao e calibracao custam.'};
+     'A demo da o limite teorico + erros sistematicos (c,', ...
+     'refracao, heading); a diferenca para os valores', ...
+     'medidos e o que multipercurso e calibracao custam.'};
 end
