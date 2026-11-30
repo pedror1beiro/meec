@@ -4,7 +4,7 @@ function demo_interativa()
 %
 %   Como usar:
 %     - clique na vista de cima (esquerda) para mudar a posicao do alvo;
-%     - mexa nos sliders ou escreva o valor na caixa ao lado e carregue Enter
+%     - use os botoes - / +, os sliders, ou escreva o valor na caixa e carregue Enter
 %       (no Windows 11 os sliders aparecem como barras finas ate passar o rato);
 %     - escolha a velocidade do som que o sistema USA (menu): o perfil
 %       VERDADEIRO e sempre o perfil Argo real de 20/07/2025;
@@ -47,25 +47,29 @@ g.ref = uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.68 0
                   'String', texto_referencias());
 
 % ---------------- controlos ----------------
-%            nome                         min    max    valor  formato
-ctl = { 'D',      'Profundidade da agua [m]',    100,   1950,  1000, '%.0f';
-        'f',      'Frequencia central [kHz]',     10,     50,    25, '%.1f';
-        'SS',     'Estado do mar (0-6)',           0,      6,     3, '%.0f';
-        'SL',     'Nivel de fonte [dB]',         181,    199,   187, '%.0f';
-        'Llbl',   'Lado da rede LBL [m]',        300,   3000,  1000, '%.0f';
-        'Lsbl',   'Baseline SBL [m]',             10,     60,    30, '%.0f';
-        'd_usbl', 'Abertura USBL [cm]',            3,     20,     3, '%.0f';
-        'hdg',    'Erro de heading [graus]',       0,      1,   0.1, '%.2f' };
+%            nome                         min    max    valor  formato  passo (botoes -/+)
+ctl = { 'D',      'Profundidade da agua [m]',    100,   1950,  1000, '%.0f',  100;
+        'f',      'Frequencia central [kHz]',     10,     50,    25, '%.1f',    5;
+        'SS',     'Estado do mar (0-6)',           0,      6,     3, '%.0f',    1;
+        'SL',     'Nivel de fonte [dB]',         181,    199,   187, '%.0f',    2;
+        'Llbl',   'Lado da rede LBL [m]',        300,   3000,  1000, '%.0f',  250;
+        'Lsbl',   'Baseline SBL [m]',             10,     60,    30, '%.0f',    5;
+        'd_usbl', 'Abertura USBL [cm]',            3,     20,     3, '%.0f',    1;
+        'hdg',    'Erro de heading [graus]',       0,      1,   0.1, '%.2f', 0.05 };
 g.ctl = ctl;
 n = size(ctl, 1);
 for k = 1:n
     y = 0.33 - (k-1)*0.034;
     uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.01 y 0.15 0.03], ...
               'String', ctl{k,2}, 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
-    g.sl.(ctl{k,1}) = uicontrol(f, 'Style', 'slider', 'Units', 'normalized', 'Position', [0.16 y+0.002 0.13 0.03], ...
+    g.sl.(ctl{k,1}) = uicontrol(f, 'Style', 'slider', 'Units', 'normalized', 'Position', [0.16 y+0.002 0.093 0.03], ...
               'Min', ctl{k,3}, 'Max', ctl{k,4}, 'Value', ctl{k,5}, ...
               'BackgroundColor', [0.80 0.84 0.87], ...          % trilho visivel (Octave/Windows)
               'Callback', @(s, e) atualizar(f));
+    uicontrol(f, 'Style', 'pushbutton', 'Units', 'normalized', 'Position', [0.256 y+0.002 0.018 0.03], ...
+              'String', '-', 'FontWeight', 'bold', 'Callback', @(s, e) passo(f, k, -1));
+    uicontrol(f, 'Style', 'pushbutton', 'Units', 'normalized', 'Position', [0.275 y+0.002 0.018 0.03], ...
+              'String', '+', 'FontWeight', 'bold', 'Callback', @(s, e) passo(f, k, +1));
     g.val.(ctl{k,1}) = uicontrol(f, 'Style', 'edit', 'Units', 'normalized', 'Position', [0.295 y+0.002 0.045 0.03], ...
               'String', sprintf(ctl{k,6}, ctl{k,5}), 'BackgroundColor', 'w', ...
               'Callback', @(s, e) valor_escrito(f, k));      % escrever o valor + Enter
@@ -82,6 +86,16 @@ g.menuRaio = uicontrol(f, 'Style', 'popupmenu', 'Units', 'normalized', 'Position
 
 set(g.axP, 'ButtonDownFcn', @(s, e) clique(f));
 guidata(f, g);
+atualizar(f);
+end
+
+% =====================================================================
+function passo(f, k, sinal)
+% Botoes - / +: anda um passo e limita ao intervalo do slider.
+g = guidata(f);
+nome = g.ctl{k,1};
+v = get(g.sl.(nome), 'Value') + sinal * g.ctl{k,7};
+set(g.sl.(nome), 'Value', min(max(v, g.ctl{k,3}), g.ctl{k,4}));
 atualizar(f);
 end
 
