@@ -1,12 +1,35 @@
 # Apresentação
 
-> **⚠️ Versão desatualizada — vai ser alterada.**
-> Estes slides (v0) foram feitos antes da revisão do conteúdo e ainda não
-> refletem o [documento técnico](../docs/base-tecnica.md) atual: faltam a
-> demo interativa com dados reais, os parâmetros com fonte e o orçamento
-> do enlace revisto, e alguns números (por exemplo a comparação
-> LBL/SBL/USBL) mudaram. A divisão por orador também vai mudar.
+> **🚧 Rascunho (v1) — não é a versão final.**
+> O conteúdo ainda vai ser revisto pelo Pedro e a **divisão de falas ainda não está definida**.
+> Os números estão alinhados com a [base técnica](../docs/base-tecnica.md) e com a demo em [`matlab/`](../matlab).
 
-| Ficheiro | Estado |
+| Ficheiro | O que é |
 |---|---|
-| [`slides-v0-desatualizado.pdf`](slides-v0-desatualizado.pdf) | desatualizado, 16 slides |
+| [`slides-v1-rascunho.pdf`](slides-v1-rascunho.pdf) | 15 slides + 5 de apêndice (A1–A5) |
+| [`notas-orador.md`](notas-orador.md) | texto a dizer em cada slide (≈ 10 min + ≈ 2 min de demo) |
+| [`figuras/`](figuras) | scripts e dados que geram as figuras dos slides |
+
+## Estrutura
+
+1. Capa · 2. O meio · 3. Princípio (tempo de voo, c com dados Argo) · 4. Frequência (enlace) · 5. O sensor (transdutor)
+6. Três sistemas (baseline) · 7. LBL · 8. SBL · 9. USBL — fase · 10. USBL — atitude do navio
+11. Refração · 12. Orçamento de erro · 13. Aplicações · 14. Demo ao vivo · 15. Conclusões
+A1 Filtro adaptado · A2 Comparação vs profundidade · A3 Kalman LBL + DVL · A4 Variantes · A5 Referências
+
+## Por fazer
+
+- [ ] Revisão do conteúdo pelo Pedro
+- [ ] Dividir as falas (Francisco / Pedro)
+- [ ] Ensaiar com cronómetro (limite: 15 min)
+
+## Regenerar as figuras
+
+```
+# em matlab/ (MATLAB ou Octave)
+run('../apresentacao/figuras/exportar_dados.m')
+# em apresentacao/figuras/
+python3 gerar_figuras.py
+```
+
+A versão editável dos slides está no artefacto Claude (Slides); este PDF é uma exportação.
