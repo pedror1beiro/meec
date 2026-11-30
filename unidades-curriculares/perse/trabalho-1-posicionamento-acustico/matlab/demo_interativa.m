@@ -4,7 +4,8 @@ function demo_interativa()
 %
 %   Como usar:
 %     - clique na vista de cima (esquerda) para mudar a posicao do alvo;
-%     - mexa nos sliders (profundidade, frequencia, estado do mar, ...);
+%     - mexa nos sliders ou escreva o valor na caixa ao lado e carregue Enter
+%       (no Windows 11 os sliders aparecem como barras finas ate passar o rato);
 %     - escolha a velocidade do som que o sistema USA (menu): o perfil
 %       VERDADEIRO e sempre o perfil Argo real de 20/07/2025;
 %     - escolha se o USBL corrige a refracao (ray tracing) ou assume que o
@@ -65,8 +66,9 @@ for k = 1:n
               'Min', ctl{k,3}, 'Max', ctl{k,4}, 'Value', ctl{k,5}, ...
               'BackgroundColor', [0.80 0.84 0.87], ...          % trilho visivel (Octave/Windows)
               'Callback', @(s, e) atualizar(f));
-    g.val.(ctl{k,1}) = uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.295 y 0.04 0.03], ...
-              'String', sprintf(ctl{k,6}, ctl{k,5}), 'BackgroundColor', 'w');
+    g.val.(ctl{k,1}) = uicontrol(f, 'Style', 'edit', 'Units', 'normalized', 'Position', [0.295 y+0.002 0.045 0.03], ...
+              'String', sprintf(ctl{k,6}, ctl{k,5}), 'BackgroundColor', 'w', ...
+              'Callback', @(s, e) valor_escrito(f, k));      % escrever o valor + Enter
 end
 uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.01 0.05 0.15 0.03], ...
           'String', 'Velocidade do som usada', 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
@@ -80,6 +82,18 @@ g.menuRaio = uicontrol(f, 'Style', 'popupmenu', 'Units', 'normalized', 'Position
 
 set(g.axP, 'ButtonDownFcn', @(s, e) clique(f));
 guidata(f, g);
+atualizar(f);
+end
+
+% =====================================================================
+function valor_escrito(f, k)
+% Valor escrito na caixa ao lado do slider: limita ao intervalo e atualiza.
+g = guidata(f);
+nome = g.ctl{k,1};
+v = str2double(get(g.val.(nome), 'String'));
+if isnan(v), v = get(g.sl.(nome), 'Value'); end
+v = min(max(v, g.ctl{k,3}), g.ctl{k,4});
+set(g.sl.(nome), 'Value', v);
 atualizar(f);
 end
 
