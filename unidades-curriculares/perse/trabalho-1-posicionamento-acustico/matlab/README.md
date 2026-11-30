@@ -2,7 +2,7 @@
 Exemplos didáticos em MATLAB (testados também em GNU Octave). Não usam toolboxes.
 
 ## Demo interativa (principal)
-`demo_interativa` — abre uma janela com: vista de cima (clicar move o alvo), erro no alvo (elipses 95 % + vieses), perfil de velocidade do som real vs usado, decomposição aleatório/sistemático e painel com valores medidos publicados. Sliders: profundidade, frequência, estado do mar, nível de fonte, rede LBL, baseline SBL, abertura USBL, erro de heading; menu: velocidade do som usada pelo sistema.
+`demo_interativa` — abre uma janela com: vista de cima (clicar move o alvo), erro no alvo (elipses 95 % + vieses), perfil de velocidade do som real vs usado, decomposição aleatório/sistemático e painel com valores medidos publicados. Sliders: profundidade, frequência, estado do mar, nível de fonte, rede LBL, baseline SBL, abertura USBL, erro de heading; menus: velocidade do som usada pelo sistema e propagação no USBL (ray tracing ou linha reta).
 
 Dados reais (pasta `dados/`): perfis Argo (T, S, pressão) a oeste de Lisboa, julho–agosto de 2025, obtidos do ERDDAP do Ifremer (Argo, doi:10.17882/42182). O perfil “verdadeiro” é o da bóia 6901998 a 20/07/2025 (38,67°N 12,55°W, modo delayed, 593 níveis até 1998 dbar).
 
@@ -15,8 +15,9 @@ Dados reais (pasta `dados/`): perfis Argo (T, S, pressão) a oeste de Lisboa, ju
 | Heading do navio | 0,1° (AHRS) a 1° (instalação não calibrada) | Sonardyne; Liu et al. 2023 |
 | Banda / duração do sinal | B = min(10 kHz, 0,4 f), T = 5 ms | parâmetro de projeto (banda MF 20–34 kHz, Sonardyne) |
 | Erro aleatório | limite de Cramér–Rao do tempo de chegada | ver documento técnico, secção 4.3 |
+| Refração (USBL) | raio verdadeiro sempre curvo (Snell no perfil Argo real); o sistema usa ray tracing com o perfil que tem, ou linha reta | `tracar_raio.m`, `posicao_por_raio.m` |
 
-Resultados de referência (alvo (300, 200) m, fundo a 1000 m, 25 kHz, SS3): erro total LBL / SBL / USBL = 1,19 / 17,4 / 2,33 m com c = 1500 m/s; 0,04 / 0,74 / 1,05 m com o perfil Argo de 10 dias depois; 0,00 / 0,63 / 1,05 m com o perfil exato.
+Resultados de referência (alvo (300, 200) m, fundo a 1000 m, 25 kHz, SS3, USBL com ray tracing): erro total LBL / SBL / USBL = 1,19 / 17,4 / 2,50 m com c = 1500 m/s; 0,04 / 0,74 / 1,13 m com o perfil Argo de 10 dias depois; 0,00 / 0,63 / 1,05 m com o perfil exato. Com o perfil exato mas a assumir linha reta, o USBL erra 4,5 m (e 22,9 m, 1,1 % do slant range, com o alvo a 1,8 km).
 
 
 | Ficheiro | Conteúdo |
@@ -28,6 +29,8 @@ Resultados de referência (alvo (300, 200) m, fundo a 1000 m, 25 kHz, SS3): erro
 | `demo4_comparacao.m` | Monte Carlo LBL vs SBL vs USBL em função da profundidade (LBL e SBL com sensor de profundidade) |
 | `demo5_orcamento_enlace.m` | Absorção de Thorp e equação do sonar: SNR vs distância a 15/25/50 kHz |
 | `demo6_kalman_lbl_dvl.m` | EKF LBL + DVL com rejeição de outliers (Mahalanobis) vs dead reckoning vs LBL ponto a ponto |
+| `demo7_refracao.m` | Refração: traçado de raios no perfil Argo real, linha reta vs ray tracing |
+| `tracar_raio.m`, `posicao_por_raio.m` | Traçado de raios em camadas (lei de Snell) e a sua inversão (o que o USBL faz ao corrigir a refração) |
 | `thorp.m` | Coeficiente de absorção de Thorp [dB/km] |
 | `modelo_posicionamento.m` | Núcleo da demo interativa: erro aleatório (CRLB) e sistemático (c, heading) de LBL/SBL/USBL |
 | `carregar_argo.m`, `c_media.m`, `ruido_ambiente.m` | Leitura dos perfis Argo, velocidade média harmónica, ruído ambiente |
@@ -42,6 +45,7 @@ Resultados de referência (seeds fixas, Octave 8):
 - demo4: LBL ≈ 0,1 m constante; a 1000 m: SBL 20 m ≈ 7,4 m, SBL 50 m ≈ 3,5 m, USBL 0,1° ≈ 2,4 m
 - demo5: alcance com SNR ≥ 10 dB: 12 km (15 kHz), 6,3 km (25 kHz), 2,9 km (50 kHz) — compatível com as especificações MF (7 km) e LMF (> 11 km) da Sonardyne
 - demo6: erro RMS 17 m só DVL, 10 m LBL ponto a ponto, 0,29 m EKF
+- demo7: ignorar a refração custa 0,35–1,1 % do slant range (3,6 m a 39,5 m); ray tracing com o perfil de 10 dias depois reduz ~10×
 
 ## Referências
 Ver o [documento técnico](../docs/base-tecnica.md) para a lista completa (inclui Kinsey et al. 2006, Paull et al. 2014, Eustice et al. 2011, Alcocer/Oliveira/Pascoal 2006).

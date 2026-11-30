@@ -17,8 +17,8 @@ trabalho-1-posicionamento-acustico/
 └── matlab/
     ├── README.md              descrição de cada script, parâmetros e fontes
     ├── demo_interativa.m      demo principal (interface gráfica)
-    ├── demo1..demo6_*.m       exemplos de um conceito cada
-    ├── correr_tudo.m          corre demo1..demo6 e guarda as figuras
+    ├── demo1..demo7_*.m       exemplos de um conceito cada
+    ├── correr_tudo.m          corre demo1..demo7 e guarda as figuras
     ├── *.m                    funções de apoio (modelo, Mackenzie, Thorp, ...)
     └── dados/                 perfis Argo reais (temperatura, salinidade)
 ```
@@ -53,11 +53,12 @@ demo_interativa
 
 Clicar na vista de cima move o alvo; os sliders mudam profundidade,
 frequência, estado do mar, nível de fonte, geometria das redes e erro de
-heading; o menu escolhe a velocidade do som que o sistema usa. O perfil
-verdadeiro é sempre um perfil Argo real medido a oeste de Lisboa
-(20/07/2025).
+heading; os menus escolhem a velocidade do som que o sistema usa e se o USBL
+corrige a refração (ray tracing) ou assume linha reta. O perfil verdadeiro é
+sempre um perfil Argo real medido a oeste de Lisboa (20/07/2025).
 
-Também corre em GNU Octave com o toolkit gráfico `qt`.
+Também corre em [GNU Octave](https://octave.org) (gratuito, sem licença), com
+o toolkit gráfico `qt`; foi aí que todo o código foi testado.
 
 ## Dados e fontes
 
@@ -72,6 +73,7 @@ Também corre em GNU Octave com o toolkit gráfico `qt`.
 ## Limitações conhecidas
 
 A demo calcula o limite teórico do erro aleatório (Cramér–Rao) e os erros
-sistemáticos de velocidade do som e de heading. Não modela multipercurso,
-refração, erro do GNSS nem erros de calibração; o painel da demo mostra os
-valores medidos publicados para comparação.
+sistemáticos de velocidade do som, refração (traçado de raios no perfil Argo
+real, só no USBL) e heading. Não modela multipercurso, erro do GNSS nem erros
+de calibração; o painel da demo mostra os valores medidos publicados para
+comparação.

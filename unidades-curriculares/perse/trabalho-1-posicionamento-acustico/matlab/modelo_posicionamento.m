@@ -9,13 +9,19 @@ function R = modelo_posicionamento(P)
 %     Llbl      lado da rede LBL [m]              Lsbl  baseline SBL [m]
 %     d_usbl    abertura USBL [m]                 hdg   erro de heading [graus]
 %     zv, cv    perfil real (verdade)             zc, cc  perfil usado pelo sistema
+%     raio      USBL: true = corrige refracao (ray tracing com o perfil usado),
+%               false = assume linha reta (opcional, por omissao true)
 %
 % Modelo:
 %   aleatorio  : limite de Cramer-Rao do tempo de chegada com o SNR do
 %                orcamento do enlace (Thorp + ruido de Urick/Knudsen)
 %   sistematico: (1) velocidade do som usada vs perfil real (Argo)
-%                (2) erro de heading do navio (SBL e USBL)
-%   Nao inclui: refracao, multipercurso, erro do GNSS, erros de calibracao.
+%                (2) refracao no USBL: o raio verdadeiro e curvo (Snell no
+%                    perfil real); o sistema usa linha reta ou ray tracing
+%                    com o perfil que tem
+%                (3) erro de heading do navio (SBL e USBL)
+%   Nao inclui: multipercurso, erro do GNSS, erros de calibracao. No LBL e
+%   no SBL a refracao so muda a distancia em 2.a ordem (Fermat) e e ignorada.
 
 zt = P.D - 20;                                   % alvo 20 m acima do fundo
 pt = [P.alvo(:)' -zt];
@@ -51,8 +57,16 @@ r = norm(pt);  u = pt / r;
 su = lam/(2*pi*P.d_usbl) * sqrt(2 / 10^(snr/10));      % por eixo (cosseno diretor)
 J  = [u(1) r 0; u(2) 0 r];                               % d(x,y)/d(r,ux,uy)
 Cu = J * diag([sr^2 su^2 su^2]) * J';
-db = vies_r(r, 0, zt);
-bias = db*u(1:2)';
+if ~isfield(P, 'raio'), P.raio = true; end
+xh_v = norm(pt(1:2));                              % distancia horizontal real
+az   = atan2(pt(2), pt(1));
+[th, tv] = tracar_raio(P.zv, P.cv, zt, xh_v);      % raio verdadeiro (curvo)
+if P.raio
+    xh = posicao_por_raio(P.zc, P.cc, th, tv);     % ray tracing com o perfil usado
+else
+    xh = c_media(P.zc, P.cc, 0, zt) * tv * cos(th);   % linha reta no angulo medido
+end
+bias = (xh - xh_v) * [cos(az); sin(az)];
 a = P.hdg*pi/180;  Rz = [cos(a) -sin(a); sin(a) cos(a)];
 bias = bias + (Rz*pt(1:2)' - pt(1:2)');
 R.USBL = struct('C', Cu, 'b', bias, 'r', r);
