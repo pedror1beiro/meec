@@ -1,7 +1,7 @@
 # Apresentação
 
 > **🚧 Rascunho (v1) — não é a versão final.**
-> O conteúdo ainda vai ser revisto pelo Pedro e a **divisão de falas ainda não está definida**.
+> Falas divididas por Francisco (01–05), Henrique (06–10) e Pedro (11–15); ver as notas de orador.
 > Os números estão alinhados com a [base técnica](../docs/base-tecnica.md) e com a demo em [`matlab/`](../matlab).
 
 | Ficheiro | O que é |
@@ -20,7 +20,7 @@ A1 Filtro adaptado · A2 Comparação vs profundidade · A3 Kalman LBL + DVL · 
 ## Por fazer
 
 - [ ] Revisão do conteúdo pelo Pedro
-- [ ] Dividir as falas (Francisco / Pedro)
+- [x] Dividir as falas (Francisco / Henrique / Pedro)
 - [ ] Ensaiar com cronómetro (limite: 15 min)
 
 ## Regenerar as figuras
