@@ -122,7 +122,7 @@ Se perguntarem como se comparam com números: Monte Carlo com o mesmo ruído de 
 
 **Pedro**
 
-Os fixes acústicos são lentos e têm outliers, mas não derivam; o DVL, que mede a velocidade em relação ao fundo, é rápido e suave mas deriva. Um filtro de Kalman junta os dois — foi o que o WHOI mostrou com o ROV Jason. Na nossa simulação, um veículo em vaivém durante cerca de uma hora: só com DVL, com um pequeno viés, acaba 23 metros fora. O LBL ponto a ponto tem mediana de 64 centímetros, mas com 10 por cento de respostas por multipercurso o RMS sobe para 9,8 metros. O filtro estendido, com um teste qui-quadrado sobre a inovação para rejeitar outliers, fica em 21 centímetros e ainda estima o viés do DVL.
+Os fixes acústicos são lentos e têm outliers, mas não derivam; o DVL, que mede a velocidade em relação ao fundo, é rápido e suave mas deriva. Um filtro de Kalman junta os dois — foi o que o WHOI mostrou com o ROV Jason. Na nossa simulação, um veículo em vaivém durante cerca de uma hora: só com DVL, com um pequeno viés, acaba 23 metros fora. O LBL ponto a ponto tem mediana de 64 centímetros, mas com 10 por cento de respostas por multipercurso o RMS sobe para 9,8 metros. O filtro estendido, com um teste qui-quadrado sobre a inovação para rejeitar outliers, fica em 21 centímetros e ainda estima o viés do DVL. (Nota: estes valores são de uma corrida em MATLAB R2023b; no GNU Octave, com a mesma semente, o gerador aleatório dá uma realização ligeiramente diferente — ~26 m no DVL, ~10 m no LBL e ~0,20 m no EKF, com exatamente a mesma conclusão.)
 
 ## A4 · Variantes: inverter quem emite e quem ouve
 
