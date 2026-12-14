@@ -23,10 +23,10 @@ nE = size(E,1);
 
 t  = (0:round(Tp*fs)-1)'/fs;
 s  = cos(2*pi*(f0*t + (f1-f0)/(2*Tp)*t.^2)) .* (0.5 - 0.5*cos(2*pi*(0:numel(t)-1)'/(numel(t)-1)));
-Nw = 2^nextpow2(round(1.0*fs));       % janela de rececao de ~1 s
+R0 = norm(p - E(1,:));                % percurso de ida (interrogacao)
+Nw = 2^nextpow2(round(max(1.0, 2*R0/c + Tp + 0.1)*fs));  % janela sem wrap-around
 f  = [0:Nw/2-1, -Nw/2:-1]'*fs/Nw;     % eixo de frequencias da FFT
 S  = fft(s, Nw);
-R0 = norm(p - E(1,:));                % percurso de ida (interrogacao)
 sig_n = sqrt(mean(s.^2) / 10^(SNRdB/10));
 x  = zeros(Nw, nE);
 for k = 1:nE
@@ -42,8 +42,12 @@ for k = 1:nE
 end
 env = abs(y(:,1));
 [~, n0] = max(env);
-a = env(n0-1); b = env(n0); cc = env(n0+1);          % interpolacao parabolica
-toa = (n0 - 1 + 0.5*(a-cc)/(a-2*b+cc)) / fs;
+if n0 > 1 && n0 < Nw
+    a = env(n0-1); b = env(n0); cc = env(n0+1);      % interpolacao parabolica
+    toa = (n0 - 1 + 0.5*(a-cc)/(a-2*b+cc)) / fs;
+else
+    toa = (n0 - 1) / fs;
+end
 Rm  = c*toa/2;                                       % slant range
 
 % Par curto -> cossenos diretores sem ambiguidade

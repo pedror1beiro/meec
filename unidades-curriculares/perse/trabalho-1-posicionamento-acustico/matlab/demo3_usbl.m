@@ -23,7 +23,7 @@ fprintf('Erro 3D = %.2f m (%.2f %% do slant range)\n', norm(pest-p), 100*norm(pe
 % Efeito do SNR e da resolucao de ambiguidade (par curto lambda/2 vs
 % par curto + par longo 2*lambda = 12 cm). 20 pings por SNR (demora ~1 min).
 SNRs = [-10 -5 0 5 10]; M = 20; mLong = 2;
-fprintf('\nSNR [dB] | erro so par curto [%% R] | erro com par longo [%% R] | saltos de ambiguidade\n');
+fprintf('\nSNR [dB] | erro medio par curto [%% R] | erro mediano par longo [%% R] | saltos de ambiguidade\n');
 for q = 1:numel(SNRs)
     e1 = zeros(M,1); e2 = zeros(M,1);
     for m = 1:M
@@ -35,7 +35,7 @@ for q = 1:numel(SNRs)
 end
 
 tt = (0:Nw-1)/fs;
-win = n0 + (-2000:2000);
+win = max(1, n0-2000):min(Nw, n0+2000);
 figure('Name', 'Demo3A - USBL sinal');
 subplot(2,1,1);
 plot(tt(win)*1e3, x(win,1)); grid on;
@@ -45,7 +45,7 @@ subplot(2,1,2);
 plot(tt(win)*1e3, env(win)/max(env), 'LineWidth', 1.5); grid on; hold on;
 plot(tt(n0)*1e3, 1, 'ro', 'MarkerSize', 8);
 xlabel('t [ms]'); ylabel('|y_1(t)| (norm.)');
-title('Saida do filtro adaptado: pico = tempo de chegada (ganho de processamento BT = 50)');
+title('Saida do filtro adaptado: pico = tempo de chegada (filtragem de banda + BT = 50)');
 
 %% ---------------- PARTE B: erro vs distancia ----------------------------
 sigma_ang = 0.1*pi/180;    % ruido angular [rad] (0.1 graus)

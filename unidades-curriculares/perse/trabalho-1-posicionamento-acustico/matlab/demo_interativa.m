@@ -1,6 +1,8 @@
-function demo_interativa()
+function demo_interativa(alvo_init)
 %DEMO_INTERATIVA Posicionamento acustico subaquatico: LBL vs SBL vs USBL.
 %   Trabalho PERSE (MEEC, ISEP). Demo interativa com dados reais.
+%
+%   Uso: demo_interativa ou demo_interativa([x y]) (por omissao [1500 1000]).
 %
 %   Como usar:
 %     - clique na vista de cima (esquerda) para mudar a posicao do alvo;
@@ -29,7 +31,8 @@ g.perfis = {'1500 m/s constante (sem medir)', ...
             'Argo 6901998, 10 dias depois (~70 km)', ...
             'Argo 7901143, 6 dias antes (~170 km)', ...
             'Perfil exato (o verdadeiro)'};
-g.alvo = [300 200];
+if nargin < 1 || isempty(alvo_init), alvo_init = [1500 1000]; end
+g.alvo = alvo_init(:)';
 
 f = figure('Name', 'PERSE - Posicionamento acustico: LBL vs SBL vs USBL', ...
            'NumberTitle', 'off', 'Units', 'pixels', 'Position', [40 40 1400 820], 'Color', 'w');
@@ -71,7 +74,7 @@ end
 uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.01 0.05 0.15 0.03], ...
           'String', 'Velocidade do som usada', 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
 g.menu = uicontrol(f, 'Style', 'popupmenu', 'Units', 'normalized', 'Position', [0.16 0.055 0.18 0.03], ...
-                   'String', g.perfis, 'Value', 1, 'Callback', @(s, e) atualizar(f));
+                   'String', g.perfis, 'Value', 4, 'Callback', @(s, e) atualizar(f));
 uicontrol(f, 'Style', 'text', 'Units', 'normalized', 'Position', [0.01 0.012 0.15 0.03], ...
           'String', 'Propagacao no USBL', 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
 g.menuRaio = uicontrol(f, 'Style', 'popupmenu', 'Units', 'normalized', 'Position', [0.16 0.017 0.18 0.03], ...
@@ -183,7 +186,7 @@ s = {sprintf('Alvo: (%.0f, %.0f) m a %.0f m', g.alvo, P.D-20), ...
      sprintf('  -> erro de escala %.2f %%', 100*(cmu/cmv - 1)), '', 'Erro horizontal total:'};
 for k = 1:3
     tot = sqrt(ea(k)^2 + eb(k)^2);
-    s{end+1} = sprintf('%-4s %7.3f m (%.3f %% R)', sis{k}, tot, 100*tot/R.r_usbl); %#ok<AGROW>
+    s{end+1} = sprintf('%-4s %6.2f m (vies %5.2f m)', sis{k}, tot, eb(k)); %#ok<AGROW>
 end
 lam = 1500/(P.f*1e3);
 if P.d_usbl > lam/2
@@ -195,6 +198,10 @@ end
 if any([R.snr_lbl R.snr_sbl R.snr_usbl] < 10)
     s{end+1} = '';
     s{end+1} = 'ATENCAO: SNR < 10 dB -> sem detecao fiavel!';
+end
+if ~R.ray_ok
+    s{end+1} = '';
+    s{end+1} = 'ATENCAO: raio rasante desviado por ducto superficial!';
 end
 s{end+1} = '';
 s{end+1} = 'Aleatorio = limite teorico (CRLB).';

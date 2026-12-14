@@ -13,15 +13,20 @@ function R = modelo_posicionamento(P)
 %               false = assume linha reta (opcional, por omissao true)
 %
 % Modelo:
-%   aleatorio  : limite de Cramer-Rao do tempo de chegada com o SNR do
-%                orcamento do enlace (Thorp + ruido de Urick/Knudsen)
+%   aleatorio  : limite de Cramer-Rao do tempo de chegada (TWTT com ruido
+%                independente na ida e na volta: sr = c*st/sqrt(2)) e da
+%                diferenca de fase no USBL (su = lam/(2*pi*d)/sqrt(SNR_out))
+%                com o SNR do enlace (Thorp + ruido de Urick/Knudsen)
 %   sistematico: (1) velocidade do som usada vs perfil real (Argo)
 %                (2) refracao no USBL: o raio verdadeiro e curvo (Snell no
 %                    perfil real); o sistema usa linha reta ou ray tracing
-%                    com o perfil que tem
+%                    com o perfil que tem (assume c(0) local conhecido no
+%                    transceiver; se c(0) tambem usasse c_usado, haveria
+%                    um fator adicional c_usado/c(0) no angulo)
 %                (3) erro de heading do navio (SBL e USBL)
-%   Nao inclui: multipercurso, erro do GNSS, erros de calibracao. No LBL e
-%   no SBL a refracao so muda a distancia em 2.a ordem (Fermat) e e ignorada.
+%   Nao inclui: multipercurso, erro do GNSS, erros de calibracao, roll/pitch,
+%   correlacao do percurso de ida no SBL ou correlacao entre pares no USBL.
+%   No LBL e no SBL a refracao so muda a distancia em 2.a ordem (Fermat) e e ignorada.
 
 zt = P.D - 20;                                   % alvo 20 m acima do fundo
 pt = [P.alvo(:)' -zt];
@@ -54,15 +59,16 @@ H = [-L/2 -L/(2*sqrt(3)) 0; L/2 -L/(2*sqrt(3)) 0; 0 L/sqrt(3) 0];
 % ---------- USBL: transceiver na origem ----------
 r = norm(pt);  u = pt / r;
 [sr, snr] = sigma_r(r);  R.snr_usbl = snr;
-su = lam/(2*pi*P.d_usbl) * sqrt(2 / 10^(snr/10));      % por eixo (cosseno diretor)
+su = lam/(2*pi*P.d_usbl) / sqrt(10^(snr/10));             % por eixo (cosseno diretor)
 J  = [u(1) r 0; u(2) 0 r];                               % d(x,y)/d(r,ux,uy)
 Cu = J * diag([sr^2 su^2 su^2]) * J';
 if ~isfield(P, 'raio'), P.raio = true; end
 xh_v = norm(pt(1:2));                              % distancia horizontal real
 az   = atan2(pt(2), pt(1));
 [th, tv] = tracar_raio(P.zv, P.cv, zt, xh_v);      % raio verdadeiro (curvo)
+ray_ok = true;
 if P.raio
-    xh = posicao_por_raio(P.zc, P.cc, th, tv);     % ray tracing com o perfil usado
+    [xh, ~, ray_ok] = posicao_por_raio(P.zc, P.cc, th, tv);  % ray tracing com o perfil usado
 else
     xh = c_media(P.zc, P.cc, 0, zt) * tv * cos(th);   % linha reta no angulo medido
 end
@@ -71,22 +77,25 @@ a = P.hdg*pi/180;  Rz = [cos(a) -sin(a); sin(a) cos(a)];
 bias = bias + (Rz*pt(1:2)' - pt(1:2)');
 R.USBL = struct('C', Cu, 'b', bias, 'r', r);
 R.r_usbl = r;
+R.ray_ok = ray_ok;
 
 R.NL = NL;  R.G = G;
 end
 
 function [S, snr_min] = trilat_erro(Bref, pt, fsig, fvies, hdg)
-% Erro de trilateracao 2D (profundidade conhecida) por linearizacao.
-N = size(Bref,1);  J = zeros(N,2);  sr = zeros(N,1);  db = zeros(N,1);  snr = zeros(N,1);
+% Erro aleatorio (linearizado) e vies sistematico (trilateracao 2D nao linear).
+N = size(Bref,1);  J = zeros(N,2);  sr = zeros(N,1);  db = zeros(N,1);  snr = zeros(N,1);  r_true = zeros(N,1);
 for i = 1:N
     d = pt - Bref(i,:);  r = norm(d);
+    r_true(i) = r;
     J(i,:) = d(1:2) / r;
     [sr(i), snr(i)] = fsig(r);
     db(i) = fvies(r, -Bref(i,3), -pt(3));
 end
 W  = diag(1 ./ sr.^2);
 C  = inv(J' * W * J);
-b  = C * J' * W * db;
+pe = trilateracao(Bref, r_true + db, pt, pt(3), W);
+b  = (pe(1:2) - pt(1:2))';
 if hdg ~= 0                                   % referencia no navio: roda com o heading
     a = hdg*pi/180;  Rz = [cos(a) -sin(a); sin(a) cos(a)];
     b = b + (Rz*pt(1:2)' - pt(1:2)');

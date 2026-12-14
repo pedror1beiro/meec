@@ -14,14 +14,14 @@ sig_r = 0.5;  p_out = 0.10;  % ruido LBL [m] e prob. de outlier (multipercurso)
 z = -450;  B = [0 0 -495; 1000 0 -495; 1000 1000 -495; 0 1000 -495];
 
 % Trajetoria real: vaivem a 1 m/s
-P = []; V = [];
+P = [];
 for k = 1:4
     yk = 200*k; xs = 100:1:900; if mod(k,2)==0, xs = fliplr(xs); end
     P = [P; xs' yk*ones(numel(xs),1)];
-    V = [V; sign(xs(end)-xs(1))*ones(numel(xs),1) zeros(numel(xs),1)];
-    if k < 4, ys = (yk+1:yk+199)'; P = [P; xs(end)*ones(numel(ys),1) ys]; V = [V; zeros(numel(ys),1) ones(numel(ys),1)]; end
+    if k < 4, ys = (yk+1:yk+199)'; P = [P; xs(end)*ones(numel(ys),1) ys]; end
 end
 N = size(P,1);
+V = diff(P) / dt;            % velocidade exata de cada troco (N-1 x 2)
 
 % (a) dead reckoning
 dr = zeros(N,2); dr(1,:) = P(1,:);
@@ -44,7 +44,9 @@ for n = 2:N
             H = [d(1:2)/h 0 0];
             S = H*Pc*H' + sig_r^2; nu = r(i) - h;
             if nu^2/S > 6.63, nrej = nrej + 1; continue; end
-            K = Pc*H'/S;  x = x + K*nu;  Pc = (eye(4) - K*H)*Pc;
+            K = Pc*H'/S;  x = x + K*nu;
+            I_KH = eye(4) - K*H;
+            Pc = I_KH*Pc*I_KH' + (K*sig_r)*(K*sig_r)';
         end
     end
     ekf(n,:) = x(1:2)';

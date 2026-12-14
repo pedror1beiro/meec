@@ -40,7 +40,7 @@ eh2 = sqrt(sum((est2D(:,1:2)-P(:,1:2)).^2, 2));
 fprintf('Erro horizontal RMS (so acustica, 3D)   = %.3f m\n', sqrt(mean(eh3.^2)));
 fprintf('Erro horizontal RMS (acustica + depth)  = %.3f m\n', sqrt(mean(eh2.^2)));
 fprintf('Erro vertical RMS   (so acustica, 3D)   = %.3f m\n', sqrt(mean((est3D(:,3)-P(:,3)).^2)));
-fprintf('Erro vertical RMS   (acustica + depth)  = %.3f m  (= sensor de pressao)\n', sigma_z);
+fprintf('Erro vertical RMS   (acustica + depth)  = %.3f m  (sensor: %.3f m)\n', sqrt(mean((est2D(:,3)-P(:,3)).^2)), sigma_z);
 % Nota: com os transponders todos ao mesmo nivel, a geometria vertical e
 % fraca -> o sensor de profundidade resolve a componente z.
 

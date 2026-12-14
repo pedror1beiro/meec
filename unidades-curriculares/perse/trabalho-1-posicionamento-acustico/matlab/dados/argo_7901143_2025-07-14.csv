@@ -1,5 +1,5 @@
 # Perfil Argo real: boia 7901143, 2025-07-14T23:45:20Z, 38.8310N 10.5999W; data_mode R (real-time, QC automatico)
-# Fonte: Argo (doi:10.17882/42182), via ERDDAP Ifremer ArgoFloats; todos os niveis (original n=96)
+# Fonte: Argo (doi:10.17882/42182), via ERDDAP Ifremer ArgoFloats; subamostrado 1 em 4 niveis (original n=96)
 pres_dbar,temp_C,psal_PSU
 6.9,20.496,35.76
 15.2,20.482,35.757
