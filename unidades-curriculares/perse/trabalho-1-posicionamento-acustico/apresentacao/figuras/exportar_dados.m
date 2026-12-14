@@ -1,7 +1,11 @@
 % Exporta os dados usados nas figuras dos slides para apresentacao/figuras/dados/.
 % Correr a partir da pasta matlab/:  run('../apresentacao/figuras/exportar_dados.m')
 set(0,'defaultfigurevisible','off');
-O = fullfile('..','apresentacao','figuras','dados', filesep);
+aqui = fileparts(mfilename('fullpath'));
+matlab_dir = fullfile(aqui, '..', '..', 'matlab');
+old_pwd = cd(matlab_dir);
+cleanup_pwd = onCleanup(@() cd(old_pwd));
+O = fullfile(aqui, 'dados', filesep);
 % perfis Argo
 fs = {'argo_6901998_2025-07-20','argo_6901998_2025-07-30','argo_6901998_2025-08-09','argo_7901143_2025-07-14','argo_7901143_2025-07-24'};
 for k = 1:numel(fs), [z,c] = carregar_argo(['dados/' fs{k} '.csv']); csvwrite([O 'c_' fs{k} '.csv'], [z c]); end

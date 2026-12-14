@@ -34,13 +34,13 @@ Os três sistemas medem o mesmo: o tempo de ida e volta de um impulso até um tr
 
 **Francisco**
 
-Porquê 10 a 30 kHz? Pela absorção, que cresce com o quadrado da frequência: a 25 kHz são 6 dB por quilómetro, a 100 kHz já são 34. Fizemos o balanço do enlace com a equação do sonar, com o nível de fonte da Sonardyne e ruído do mar medido. O alcance dá 6,3 km a 25 kHz; a Sonardyne especifica 7 km nessa banda — o modelo bate com o fabricante. Descer na frequência dá mais alcance, mas transdutores maiores e menos largura de banda. Nota: não inclui o ruído do próprio navio, que na prática reduz o alcance.
+Porquê 10 a 30 kHz? Pela absorção, que cresce rapidamente com a frequência — quase com o quadrado até cerca de 30 kHz, e depois mais devagar por saturação da relaxação química: a 25 kHz são 6 dB por quilómetro, a 100 kHz já são 34. Fizemos o balanço do enlace com a equação do sonar, com o nível de fonte da Sonardyne, chirp de 10 kHz e 5 ms (17 dB de ganho), espalhamento esférico e ruído do mar medido. O alcance dá 6,3 km a 25 kHz; a Sonardyne especifica 7 km nessa banda — o modelo bate com o fabricante. Descer na frequência dá mais alcance, mas transdutores maiores e menos largura de banda. Nota: não inclui o ruído do próprio navio, que na prática reduz o alcance.
 
 ## 05 · O sensor: um transdutor piezoelétrico que emite e ouve
 
 **Francisco**
 
-O sensor destes sistemas é um transdutor piezoelétrico: o mesmo elemento emite e recebe. Perto da ressonância comporta-se como este circuito — a massa faz de bobina, a elasticidade de condensador, e a resistência representa a energia irradiada. Daqui saem três características. Trabalha perto da ressonância, e há um compromisso entre nível e largura de banda. A diretividade depende do tamanho face ao comprimento de onda. E os níveis: emite cerca de 190 dB, mas o sinal que chega ao recetor dá microvolts, por isso o pré-amplificador fica junto ao elemento.
+O sensor destes sistemas é um transdutor piezoelétrico: o mesmo elemento emite e recebe. Perto da ressonância comporta-se como este circuito — a massa faz de bobina, a elasticidade de condensador, e a resistência representa a energia irradiada. Daqui saem três características. Trabalha perto da ressonância, e há um compromisso entre nível e largura de banda. A diretividade depende do tamanho face ao comprimento de onda. E os níveis: emite cerca de 190 dB, mas num hidrofone com sensibilidade de −200 dB re 1 V/µPa, 120 dB dão apenas 100 microvolts, por isso o pré-amplificador fica junto ao elemento.
 
 *Passagem:* "Agora o Henrique mostra como estes tempos se transformam em posição nos três sistemas."
 
@@ -80,13 +80,13 @@ O que o transceiver mede está no referencial dele, preso a um navio que se mexe
 
 **Pedro**
 
-O som não anda em linha reta: num mar estratificado curva para onde é mais lento. Fizemos ray tracing no perfil Argo real e comparámos com a linha reta: o erro chega a 40 metros a 3 km, entre 0,35 e 1,1 por cento da distância — a mesma gama dos USBL comerciais típicos. Com ray tracing, mesmo usando um perfil de dez dias depois, cai dez vezes. Afeta sobretudo o USBL, porque o que muda é o ângulo de chegada; a distância quase não muda.
+O som não anda em linha reta: num mar estratificado curva para onde é mais lento. Fizemos ray tracing no perfil Argo real e comparámos com a linha reta: nos casos oblíquos o erro chega a 40 metros a 3 km, entre 0,35 e 1,1 por cento da distância — a mesma gama dos USBL comerciais típicos (perto da vertical cai abaixo de 0,1 %). Com ray tracing, mesmo usando um perfil de dez dias depois, cai até dez vezes — e cerca de 4,6 vezes nos percursos mais rasantes (500 m × 3 km). Afeta sobretudo o USBL, porque o que muda é o ângulo de chegada (θ medido à horizontal); a distância quase não muda.
 
-## 12 · O ruído quase nunca é o problema: os erros sistemáticos são
+## 12 · Sem calibração nem perfil medido, mandam os erros sistemáticos
 
 **Pedro**
 
-Este é o slide central. Num cenário fixo — alvo a cerca de 1000 m de profundidade e 1800 m na horizontal — ligámos uma fonte de erro de cada vez, com o mesmo modelo da demo. O ruído é o mínimo teórico, o limite de Cramér-Rao: no LBL e no SBL é desprezável; no USBL de 3 cm dá 6 m, por isso os sistemas comerciais usam arrays maiores. Nos sistemas reais o ruído de distância anda nos 10 cm, mas mesmo assim é pequeno ao pé do resto: não medir o perfil de velocidade custa 9 a 13 m, ignorar a refração custa 22 m ao USBL e um grau de heading custa 31 m. No terreno mandam os erros sistemáticos — é isso que separa os 0,04 % das fichas técnicas dos 0,5 a 2 % reais.
+Este é o slide central. Num cenário fixo — alvo a 980 m de profundidade e 1800 m na horizontal (LBL 1 km com alvo fora da rede; SBL 30 m; USBL 3 cm, 25 kHz) — ligámos uma fonte de erro de cada vez, com o mesmo modelo da demo. O ruído teórico (Cramér-Rao) é mínimo no LBL e no SBL, mas num USBL de apenas 3 cm já chega a 4,7 m, por isso os sistemas comerciais usam arrays maiores. Com 10 cm de ruído de distância realista, o LBL fica nos 0,2 m, mas no SBL a 1,8 km já dá 9,6 m. Mesmo assim, sem calibração nem perfil medido, os erros sistemáticos dominam: não medir o perfil custa 9 a 13 m (e no USBL os 11 m escondem um cancelamento entre +22 m de refração e −11 m de escala, assumindo c(0) local conhecido; sem c(0) seriam −21 m), ignorar a refração custa 22 m ao USBL e 1 grau de heading custa 31 m — é isso que separa os 0,04 % das fichas técnicas dos 0,5 a 2 % reais. (Nota Q&A: o LBL dá 9,4 m porque o alvo está fora da rede de 1 km; dentro dela, em (300, 200), dá 1,2 m.)
 
 ## 13 · Onde se usa: quase todo o trabalho subaquático com posição
 
@@ -98,13 +98,13 @@ Onde é que isto se usa? Em quase todo o trabalho subaquático que precisa de po
 
 **Pedro**
 
-Agora a demo, ao vivo no MATLAB — também corre no Octave. São as três linhas mais importantes do quadro de erros. Primeiro, trocar o perfil Argo medido pelo valor de 1500: os três sistemas afastam-se 9 a 13 metros. Segundo, voltar ao perfil certo e passar de raio curvo para linha reta: só o USBL se mexe, cerca de 22 metros. Terceiro, subir o heading de 0,1 para 1 grau: o LBL fica igual, o SBL e o USBL passam de 3 para 31 metros.
+Agora a demo, ao vivo no MATLAB — também corre no Octave. Já arranca no cenário do quadro anterior: alvo em (1500, 1000) m, perfil Argo exato e ray tracing ativo. Primeiro, trocar o perfil exato pelo valor de 1500 m/s: os três sistemas ganham 9 a 13 metros. Segundo, voltar ao perfil certo e passar de raio curvo para linha reta: só o USBL se mexe, cerca de 22 metros. Terceiro, subir o heading de 0,1 para 1 grau: o LBL fica igual, o viés do SBL e do USBL passa de 3 para 31 metros (no painel, o erro total do USBL passa de 5,6 para 31,8 m por incluir o ruído).
 
-## 15 · conclusoes
+## 15 · Conclusões
 
 **Pedro**
 
-Três ideias para fechar. Primeira: os três medem tempos de voo, por isso a velocidade do som é tão importante como o hardware. Segunda: a baseline decide a geometria — o LBL tem precisão constante, o SBL e o USBL pioram com a distância, e a escolha é entre precisão e logística. Terceira: no terreno mandam os erros sistemáticos, não o ruído. Obrigado; ficamos abertos a perguntas.
+Três ideias para fechar. Primeira: os três medem tempos de voo, por isso a velocidade do som é tão importante como o hardware. Segunda: a baseline decide a geometria — o LBL tem precisão constante, o SBL e o USBL pioram com a distância, e a escolha é entre precisão e logística. Terceira: sem calibração nem perfil medido, mandam os erros sistemáticos (refração, heading, velocidade do som), muito acima do ruído típico. Obrigado; ficamos abertos a perguntas.
 
 ## A1 · Filtro adaptado: o pico dá o tempo, a fase dá o ângulo
 
@@ -122,7 +122,7 @@ Se perguntarem como se comparam com números: Monte Carlo com o mesmo ruído de 
 
 **Pedro**
 
-Os fixes acústicos são lentos e têm outliers, mas não derivam; o DVL, que mede a velocidade em relação ao fundo, é rápido e suave mas deriva. Um filtro de Kalman junta os dois — foi o que o WHOI mostrou com o ROV Jason. Na nossa simulação, um veículo em vaivém durante cerca de uma hora: só com DVL, com um pequeno viés, acaba 29 metros fora. O LBL ponto a ponto tem mediana de 60 centímetros, mas com 10 por cento de respostas por multipercurso o RMS sobe para 10 metros. O filtro estendido, com um teste qui-quadrado sobre a inovação para rejeitar outliers, fica em 29 centímetros e ainda estima o viés do DVL.
+Os fixes acústicos são lentos e têm outliers, mas não derivam; o DVL, que mede a velocidade em relação ao fundo, é rápido e suave mas deriva. Um filtro de Kalman junta os dois — foi o que o WHOI mostrou com o ROV Jason. Na nossa simulação, um veículo em vaivém durante cerca de uma hora: só com DVL, com um pequeno viés, acaba 23 metros fora. O LBL ponto a ponto tem mediana de 64 centímetros, mas com 10 por cento de respostas por multipercurso o RMS sobe para 9,8 metros. O filtro estendido, com um teste qui-quadrado sobre a inovação para rejeitar outliers, fica em 21 centímetros e ainda estima o viés do DVL.
 
 ## A4 · Variantes: inverter quem emite e quem ouve
 
@@ -130,7 +130,7 @@ Os fixes acústicos são lentos e têm outliers, mas não derivam; o DVL, que me
 
 Se houver perguntas sobre variantes. No GIB, o LBL fica à superfície: quatro bóias com GPS ouvem um pinger no alvo e mandam os tempos por rádio — foi estudado aqui em Portugal, no IST. No OWTT, com relógios sincronizados, mede-se só o tempo de ida: o veículo apenas ouve, por isso um farol serve quantos veículos se quiser. No USBL invertido, o array vai no veículo, que calcula a sua própria posição, o que é útil para docking e, com relógios atómicos de chip, para frotas de AUVs pequenos. As tendências são sinais de banda larga codificados, localização cooperativa entre veículos, USBL de baixo custo — já há um baseado em Raspberry Pi com precisões de 0,1 por cento — e calibração automática.
 
-## A5 · referencias
+## A5 · Referências
 
 **Pedro**
 

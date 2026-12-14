@@ -56,7 +56,8 @@ f=fig(700,700); ax=f.add_axes([0.13,0.11,0.84,0.84]); ax.grid(False)
 lv=[1,1.2,1.5,2,3,5]
 cs=ax.contourf(G[:,0],G[:,1],H,levels=[0.9,1.2,1.5,2,3,5,50],colors=['#D6ECE7','#B6DDD4','#8FCABD','#63B2A2','#36978A','#1A7568'])
 cl=ax.contour(G[:,0],G[:,1],H,levels=[1.2,1.5,2,3,5],colors=PAPER,linewidths=1)
-cl2=ax.contour(G[:,0],G[:,1],H,levels=[1.5],colors=PAPER,linewidths=0); ax.clabel(cl2,fmt=lambda v:'HDOP '+f'{v:g}'.replace('.',','),fontsize=px(17),colors=INK,manual=[(1400,1400)])
+cl2=ax.contour(G[:,0],G[:,1],H,levels=[1.2,1.5,2,3],colors=PAPER,linewidths=0); ax.clabel(cl2,fmt=lambda v:'HDOP '+f'{v:g}'.replace('.',','),fontsize=px(16),colors=INK,manual=[(1050,1050),(1280,1280),(1430,1430),(1540,1540)])
+lab(ax,500,500,'HDOP ≈ 1',ha='center',va='center',fs=px(18),color=INK,fontweight='medium')
 ax.plot(T[:,0],T[:,1],color=INK,lw=1.4)
 B=np.array([[0,0],[1000,0],[1000,1000],[0,1000]]); ax.plot(B[:,0],B[:,1],'s',ms=13,color=INK,mec=PAPER,mew=2)
 ax.set_aspect('equal'); ax.set_xlabel('x  [m]'); ax.set_ylabel('y  [m]')
@@ -83,7 +84,7 @@ save(f,'ambiguidade.png'); print('sols',sols)
 E=np.loadtxt(D+'raio_erro.csv',delimiter=','); xs=E[:,0]
 f=fig(1000,620); ax=f.add_axes([0.09,0.13,0.76,0.82])
 for k,(zt,a) in enumerate([(500,0.45),(1000,0.7),(1900,1.0)]):
-    ax.plot(xs,E[:,1+2*k],color=USBL,lw=2.4,alpha=a); lab(ax,xs[-1]+40,E[-1,1+2*k],f'alvo a {zt} m'.replace('1900','1900'),va='center',fs=px(21),color=USBL)
+    ax.plot(xs,E[:,1+2*k],color=USBL,lw=2.4,alpha=a); lab(ax,xs[-1]+40,E[-1,1+2*k],f'alvo a {zt} m',va='center',fs=px(21),color=USBL)
     ax.plot(xs,E[:,2+2*k],color=LBL,lw=2.0,alpha=a,ls=(0,(4,2)))
 lab(ax,900,32,'linha reta (sem ray tracing)',fs=px(22),color=USBL,fontweight='medium')
 lab(ax,1600,8,'ray tracing com perfil de 10 dias depois',fs=px(22),color=LBL,fontweight='medium')
