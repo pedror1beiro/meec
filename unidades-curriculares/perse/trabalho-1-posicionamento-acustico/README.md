@@ -10,7 +10,7 @@ processamento e aplicações, com exemplos didáticos em MATLAB.
 ```text
 trabalho-1-posicionamento-acustico/
 ├── README.md
-├── apresentacao/              slides v0 (DESATUALIZADOS, vão ser alterados)
+├── apresentacao/              slides v1 (rascunho PDF + PPTX), notas e figuras
 ├── docs/
 │   ├── base-tecnica.md        documento técnico completo (com referências)
 │   └── img/                   diagrama da arquitetura USBL e captura da demo
@@ -37,9 +37,7 @@ trabalho-1-posicionamento-acustico/
 
 ## Apresentação
 
-Os slides em [`apresentacao/`](apresentacao/) são uma **versão antiga e
-desatualizada** (v0), que vai ser alterada para refletir o documento técnico
-atual.
+A apresentação em [`apresentacao/`](apresentacao/) (`slides-v1-rascunho.pdf` / `.pptx`, notas de orador e figuras) está alinhada com o documento técnico atual e com a demo em [`matlab/`](matlab/).
 
 ## Demo interativa
 
@@ -54,7 +52,9 @@ demo_interativa
 Clicar na vista de cima move o alvo; os sliders mudam profundidade,
 frequência, estado do mar, nível de fonte, geometria das redes e erro de
 heading; os menus escolhem a velocidade do som que o sistema usa e se o USBL
-corrige a refração (ray tracing) ou assume linha reta. O perfil verdadeiro é
+corrige a refração (ray tracing) ou assume linha reta. Por omissão arranca no
+cenário da apresentação (`[1500 1000]` m, perfil exato, ray tracing), mas aceita
+qualquer posição inicial (`demo_interativa([x y])`). O perfil verdadeiro é
 sempre um perfil Argo real medido a oeste de Lisboa (20/07/2025).
 
 Também corre em [GNU Octave](https://octave.org) (gratuito, sem licença), com

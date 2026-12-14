@@ -22,6 +22,8 @@ Os três sistemas (LBL, SBL e USBL) medem **tempos de propagação de som** e co
 
 O canal impõe três limites a qualquer sistema: a **velocidade do som** fixa a conversão tempo→distância, a **absorção** fixa o alcance para cada frequência, e a **refração e o multipercurso** distorcem o percurso medido.
 
+Porque não se usa rádio (GNSS) nem luz? A água do mar é condutora ($\sigma \approx 4\ \mathrm{S/m}$, NICT), pelo que a profundidade de penetração eletromagnética $\delta = 1/\sqrt{\pi f \mu_0 \sigma}$ é de apenas $\approx 2{,}5\text{–}3\text{ m}$ a 10 kHz ([arXiv:2102.08828](https://arxiv.org/abs/2102.08828)) e milímetros às frequências do GNSS; a luz limita-se a dezenas de metros em água limpa. Apenas o som se propaga a quilómetros.
+
 ### 1.1 Velocidade do som
 
 A velocidade depende da temperatura T, da salinidade S e da profundidade D. A equação de 9 termos de [Mackenzie (1981)](https://doi.org/10.1121/1.386920) é válida para 2–30 °C, 25–40 ‰ e 0–8000 m ([NPL](https://resource.npl.co.uk/acoustics/techguides/soundseawater/underlying-phys.html)):
@@ -40,11 +42,11 @@ O erro de distância é proporcional ao erro de velocidade: Δr = r · Δc / c. 
 | 0–1000 m | 1507–1509 m/s | ≈ +8 m/s (0,54 %) | 0,5 m/s |
 | 0–1950 m | 1507–1509 m/s | ≈ +7,5 m/s (0,50 %) | 0,9 m/s |
 
-Leitura: não medir o perfil e assumir 1500 m/s custa ≈ 0,5 % em todas as distâncias (5 m a 1 km); um perfil de outro dia ou de outra bóia próxima reduz o erro para ≈ 0,03–0,1 %. A profundidade foi aproximada pela pressão (1 dbar ≈ 1 m, diferença < 1 %).
+Leitura: não medir o perfil e assumir 1500 m/s custa ≈ 0,5 % em todas as distâncias (5 m a 1 km); um perfil de outro dia ou de outra bóia próxima reduz o erro para ≈ 0,03–0,1 %. A profundidade foi aproximada pela pressão (1 dbar ≈ 1 m, diferença ≈ 1 % na coluna analisada: 1,0 % a 1000 dbar e 1,2 % a 2000 dbar a 39°N).
 
 ### 1.2 Refração
 
-Num meio estratificado o raio obedece à lei de Snell, cos θ / c(z) = constante (θ medido à horizontal): o raio curva para a zona de menor velocidade. Para percursos quase verticais o efeito é pequeno; para percursos oblíquos e longos o ângulo de chegada deixa de apontar para o alvo, o que afeta sobretudo o USBL, que mede ângulos. Os sistemas comerciais corrigem com *ray tracing* sobre o SVP medido.
+Num meio estratificado o raio obedece à lei de Snell, cos θ / c(z) = constante (**θ medido à horizontal**, *grazing angle*): o raio curva para a zona de menor velocidade. Para percursos quase verticais o efeito é pequeno; para percursos oblíquos e longos o ângulo de chegada deixa de apontar para o alvo, o que afeta sobretudo o USBL, que mede ângulos. Os sistemas comerciais corrigem com *ray tracing* sobre o SVP medido.
 
 **Quanto custa ignorar a refração: traçado de raios no perfil Argo real.** Em cada camada de espessura dz o raio avança dx = dz/tan θ e demora dt = dz/(c sin θ), com cos θ = p·c(z) e p constante (lei de Snell). O ângulo de lançamento que acerta no alvo encontra-se por bissecção (`tracar_raio.m`). Para alvos a oeste de Lisboa (perfil de 20/07/2025), o ângulo de chegada é menor do que o da linha reta, e um sistema que assume linha reta coloca o alvo longe demais:
 
@@ -57,9 +59,9 @@ Num meio estratificado o raio obedece à lei de Snell, cos θ / c(z) = constante
 
 Três conclusões:
 
-- **O erro por ignorar a refração (0,35–1,1 % do *slant range*) está na gama de 0,5–2 % típica dos USBL** ([Unique Group](https://www.uniquegroup.com/media-centre/blog-articles/usbl-vs-lbl-systems/)). É por isso que os sistemas comerciais medem o perfil e fazem *ray tracing*.
+- **O erro por ignorar a refração nos casos oblíquos da tabela (0,35–1,1 % do *slant range*) está na gama de 0,5–2 % típica dos USBL** ([Unique Group](https://www.uniquegroup.com/media-centre/blog-articles/usbl-vs-lbl-systems/)). Perto da vertical desce abaixo de 0,1 %. É por isso que os sistemas comerciais medem o perfil e fazem *ray tracing*.
 - **A distância quase não muda.** Para um alvo a 980 m de profundidade e 2000 m na horizontal, a distância ao longo do raio curvo dá 2227,22 m contra 2227,20 m em linha reta: pelo princípio de Fermat, o tempo de percurso é estacionário e o erro é de 2.ª ordem. A refração estraga o **ângulo**, por isso afeta muito o USBL e quase nada o LBL e o SBL, que só usam distâncias.
-- **Corrigir com um perfil de outro dia funciona.** Com *ray tracing* e o perfil da mesma bóia 10 dias depois, o erro desce cerca de 10 vezes (de 12 m para 1,2 m a 1000 m de distância horizontal).
+- **Corrigir com um perfil de outro dia funciona.** Com *ray tracing* e o perfil da mesma bóia 10 dias depois, o erro desce cerca de 5–10 vezes (de 12 m para 1,2 m a 1000 m; em percursos muito rasantes como 500 m × 3000 m, onde o raio atravessa a termoclina a ≈ 9,5°, a redução é de ≈ 4,6×).
 
 O script `demo7_refracao.m` reproduz estes números e desenha o raio verdadeiro contra a linha reta.
 
@@ -217,7 +219,7 @@ O pico de |y| dá o tempo de chegada; a fase de y no pico dá a fase para o âng
 \sigma_\tau \ge \frac{1}{\pi\sqrt{8}\,\beta_{\mathrm{rms}}\sqrt{E/N_0}}, \qquad \beta_{\mathrm{rms}} = B/\sqrt{12}\ \text{(espectro retangular)}
 ```
 
-Exemplo: B = 10 kHz e E/N₀ = 20 dB dão σ\_τ ≈ 3,9 µs, ou seja cerca de 3 mm em distância (TWTT). Na prática a precisão fica muito pior por causa de c, multipercurso, movimento e atrasos internos — o limite mostra que o problema raramente é o hardware de medida de tempo.
+Exemplo: B = 10 kHz e E/N₀ = 20 dB dão σ\_τ ≈ 3,9 µs, ou seja ≈ 2,9 mm em distância para jitter num único sentido ($c\sigma_\tau/2$), ou $\approx 4{,}1\text{ mm}$ em TWTT com deteção independente na ida e na volta ($c\sigma_\tau/\sqrt{2}$, usado em `modelo_posicionamento.m`). Na prática a precisão fica muito pior por causa de c, multipercurso, movimento e atrasos internos — o limite mostra que o problema raramente é o hardware de medida de tempo.
 
 ### 4.4 Efeito de Doppler e movimento
 
@@ -310,7 +312,7 @@ Com r₁ e as diferenças rⱼ − r₁ resolve-se a posição como no LBL (sec�
 
 ### 6.3 Geometria: porque piora com a profundidade
 
-Para um alvo a distância R ≫ L, a diferença de tempo entre dois hidrofones separados por L é Δt ≈ L·sin θ / c. O erro angular e o erro lateral são então:
+Para um alvo a distância R ≫ L, a diferença de tempo entre dois hidrofones separados por L é Δt ≈ L·sin θ / c (**θ medido à vertical**, 0° no nadir). O erro angular e o erro lateral são então:
 
 ```math
 \sigma_\theta \approx \frac{c\,\sigma_{\Delta t}}{L\cos\theta}, \qquad \sigma_{\mathrm{lateral}} \approx R\,\sigma_\theta \approx \frac{R}{L}\cdot\frac{c\,\sigma_{\Delta t}}{\cos\theta}
@@ -351,17 +353,17 @@ Com dois pares ortogonais (eixos x e y do transceiver) obtêm-se os cossenos dir
 u_x = \frac{\lambda\,\Delta\varphi_x}{2\pi d}, \qquad u_y = \frac{\lambda\,\Delta\varphi_y}{2\pi d}, \qquad u_z = -\sqrt{1 - u_x^2 - u_y^2}, \qquad \mathbf{p}_t = R\,[u_x,\,u_y,\,u_z]^{\mathsf T}
 ```
 
-**Precisão.** O erro de fase por elemento após o filtro adaptado é σ\_φ ≈ 1/√SNR\_out \[rad\]; na diferença de dois elementos soma-se em quadratura:
+**Precisão.** Para um sinal real passa-banda com razão sinal-ruído após o filtro adaptado $\mathrm{SNR_{out}} = E/N_0$, o limite de Cramér–Rao da fase por elemento é $\sigma_\varphi \approx 1/\sqrt{2\,\mathrm{SNR_{out}}}$ \[rad\]; na diferença de dois elementos soma-se em quadratura ($\sigma_{\Delta\varphi} = 1/\sqrt{\mathrm{SNR_{out}}}$):
 
 ```math
-\sigma_{u} \approx \frac{\lambda}{2\pi d}\sqrt{\frac{2}{\mathrm{SNR_{out}}}}
+\sigma_{u} \approx \frac{\lambda}{2\pi d\sqrt{\mathrm{SNR_{out}}}}
 ```
 
-Com d = λ/2 e SNR\_out = 20 dB, σ\_u ≈ 0,045 — cerca de 2,6°, ou 2,6 % do *slant range*. É a ordem de grandeza que o `demo3_usbl.m` obtém com 3 elementos e um único ping (1,6 % a 0 dB por amostra, secção 11). Os 0,04° dos sistemas comerciais vêm de três fatores: **abertura** muito maior que λ/2 (o erro cai com 1/d), **muitos elementos** (média sobre N pares) e **sinais wideband** com SNR alto.
+Com d = λ/2 e SNR\_out = 20 dB, σ\_u ≈ 0,032 — cerca de 1,8°, ou 1,8 % do *slant range*. É a ordem de grandeza que o `demo3_usbl.m` obtém com 3 elementos e um único ping (1,6 % a 0 dB por amostra, secção 11). Os 0,04° dos sistemas comerciais vêm de três fatores: **abertura** muito maior que λ/2 (o erro cai com 1/d), **muitos elementos** (média sobre N pares) e **sinais wideband** com SNR alto.
 
 ### 7.3 Ambiguidade de fase e a sua resolução
 
-A fase é medida módulo 2π, por isso se d > λ/2 vários ângulos dão a mesma Δφ:
+A fase é medida módulo 2π, por isso se d > λ/2 vários ângulos (com **θ medido à vertical**) dão a mesma Δφ:
 
 ```math
 \Delta\varphi_{\mathrm{med}} = \frac{2\pi d}{\lambda}\sin\theta - 2\pi k, \qquad k \in \mathbb{Z}
@@ -474,7 +476,7 @@ Monte Carlo com o mesmo ruído de distância (σ\_r = 0,1 m) em todas as arquite
 | 1000 m | 0,10 | 7,4 | 3,5 | 2,4 | 11,5 |
 | 3000 m | 0,10 | 24 | 10 | 7,4 | 36 |
 
-Leitura: o LBL é constante; SBL e USBL crescem linearmente com a profundidade. O SBL de 20 m perde para um USBL de topo porque mede tempo com 0,1 m de ruído sobre 20 m (≈ 0,29°), enquanto o USBL mede fase; com mais baseline ou TDOA mais preciso o SBL melhora na razão L. O modelo omite refração, atitude e filtragem.
+Leitura: o LBL é constante; SBL e USBL crescem linearmente com a profundidade. O SBL de 20 m perde para um USBL de topo porque mede tempo com 0,1 m de ruído sobre 20 m (≈ 0,29°), enquanto o USBL mede fase; com mais baseline ou TDOA mais preciso o SBL melhora na razão L. O modelo omite refração, atitude e filtragem (e aplica `sangs` por eixo ortogonal no USBL, correspondendo a erro angular 2D RMS de $\sqrt{2}\times 0{,}1^\circ \approx 0{,}14^\circ$).
 
 ### Quando usar cada um
 
@@ -528,46 +530,47 @@ Uma demo interativa com dados reais e sete scripts de apoio, um conceito cada, s
 | Erro aleatório | limite de Cramér–Rao (secção 4.3) | fórmula teórica |
 | Banda, duração, geometria | B ≤ 10 kHz, T = 5 ms, rede, baseline, abertura | parâmetros de projeto (sliders) |
 
-**Resultados no cenário de referência** (alvo a (300, 200) m, fundo a 1000 m, 25 kHz, estado do mar 3, heading 0,1°). Erro horizontal total em metros:
+**Resultados no cenário de referência** (alvo a (300, 200) m, fundo a 1000 m, 25 kHz, estado do mar 3, heading 0,1°; a demo arranca por omissão no cenário da apresentação `(1500, 1000)` m com perfil exato). Erro horizontal total em metros:
 
 | Velocidade do som usada pelo sistema | LBL | SBL (30 m) | USBL (3 cm), ray tracing | USBL (3 cm), linha reta |
 | --- | --- | --- | --- | --- |
-| 1500 m/s constante | 1,19 | 17,4 | 2,50 | 2,50 |
-| Perfil Argo 6 dias antes, \~170 km | 0,38 | 2,57 | 1,06 | 4,21 |
-| Perfil Argo 10 dias depois, \~70 km | 0,04 | 0,74 | 1,13 | 4,45 |
-| Perfil exato | 0,00 | 0,63 | 1,05 | 4,50 |
-| Perfil exato, heading de 1° | 0,00 | 6,29 | 6,35 | — |
-| Perfil exato, alvo a (1500, 1000) m | 0,00 | 3,15 | 7,29 | 22,9 |
+| 1500 m/s constante | 1,19 | 17,8 | 2,43 | 2,43 |
+| Perfil Argo 6 dias antes, \~170 km | 0,38 | 2,58 | 0,88 | 4,16 |
+| Perfil Argo 10 dias depois, \~70 km | 0,04 | 0,74 | 0,96 | 4,41 |
+| Perfil exato | 0,00 | 0,63 | 0,87 | 4,46 |
+| Perfil exato, heading de 1° | 0,00 | 6,29 | 6,32 | — |
+| Perfil exato, alvo a (1500, 1000) m | 0,00 | 3,15 | 5,62 | 22,5 |
 
-Com 1500 m/s constante as duas colunas do USBL coincidem, porque com c constante o raio é mesmo reto.
+Com 1500 m/s constante as duas colunas do USBL coincidem, porque com c constante o raio é mesmo reto. Repare-se também que em `(300, 200)` m o USBL com `1500 m/s` erra `2,43 m` (menor que os `4,46 m` com perfil exato em linha reta) devido a um **cancelamento fortuito de sinais opostos**: ignorar a refração empurra o alvo para longe, enquanto `1500 m/s` encurta a distância. O mesmo acontece em `(1500, 1000)` m: `+21,75 m` (refração) − `10,51 m` (escala) = `+11,24 m` de viés (assumindo $c(0)$ conhecido na face do transdutor; se o ângulo também usasse `1500 m/s`, o erro seria `-20,7 m`).
 
 O que a demo ensina:
 
-- **O ruído aleatório não é o limite.** Com SNR ≈ 58 dB, o limite de Cramér–Rao dá erros de milímetros no LBL; quem manda são os erros sistemáticos: velocidade do som, refração e atitude do navio.
+- **Sem calibração nem perfil medido, mandam os erros sistemáticos.** Com SNR ≈ 58 dB em `(300, 200)`, o limite de Cramér–Rao dá erros de milímetros no LBL (`< 0,01 m` também em `(1500, 1000)`). No USBL compacto (3 cm), contudo, o CRLB já atinge `0,59 m` em `(300, 200)` e `4,65 m` em `(1500, 1000)` — pelo que a maioria dos sistemas comerciais usa arrays maiores e média sobre dezenas/centenas de pares. Além disso, o modelo omite erros de *roll/pitch* (que escalam com a profundidade mesmo na vertical do navio), correlação do percurso de ida no SBL e correlação entre pares no USBL.
+- **O LBL degrada fora da rede.** Dentro do quadrado de 1 km (`(300, 200)`), o erro de `1500 m/s` é apenas `1,19 m` (compensação parcial entre transponders em lados opostos); fora da rede (`(1500, 1000)`), sobe para `9,40 m`.
 - **O SBL com sensor de profundidade amplifica o erro de c.** Com a profundidade fixa, uma distância 0,5 % curta só pode ser explicada movendo o alvo na horizontal. O deslocamento é ≈ δr·R/ρ (R = slant range, ρ = distância horizontal), três vezes o erro de distância neste cenário.
-- **A refração é o problema do USBL.** Mesmo com o perfil exato, assumir linha reta custa 4,5 m no cenário de referência e 22,9 m (1,1 %) com o alvo a 1,8 km; com *ray tracing* desaparece. No LBL e no SBL a refração quase não conta, porque só usam distâncias.
+- **A refração é o problema do USBL.** Mesmo com o perfil exato, assumir linha reta custa 4,5 m em `(300, 200)` e 22,0 m de viés (22,5 m total, ≈ 1,1 % de R) com o alvo a 1,8 km; com *ray tracing* desaparece. No LBL e no SBL a refração quase não conta, porque só usam distâncias.
 - **O heading pesa igual no SBL e no USBL**, porque ambos medem a partir do navio; o LBL não o sente.
-- **A diferença para os valores medidos** (por exemplo 0,1–10 m no LBL de 12 kHz) mostra o custo do que a demo não modela: multipercurso, erro do GNSS e calibração da rede e da montagem.
+- **A diferença para os valores medidos** (por exemplo 0,1–10 m no LBL de 12 kHz) mostra o custo do que a demo não modela: multipercurso, erro do GNSS, *roll/pitch* e calibração da rede e da montagem.
 
 | Script | Conceito | Resultado principal |
 | --- | --- | --- |
-| `demo1_velocidade_som.m` | Perfil de c (Mackenzie) e Δr = r·Δc/c | c mínimo 1481 m/s a 660 m; 10 m/s de erro → 6,7 m a 1000 m |
-| `demo2_lbl.m` | Trilateração Gauss–Newton, HDOP, sensor de profundidade | erro horizontal 0,10 m; vertical 0,66 m → 0,05 m com sensor de pressão |
-| `demo3_usbl.m` | Chirp + filtro adaptado + fase; ambiguidade; erro vs distância e heading | ver tabela abaixo; a 1000 m: 2,3 m RMS (0,1°) e 8,8 m com 1° de heading |
+| `demo1_velocidade_som.m` | Perfil de c (Mackenzie) e Δr = r·Δc/c | c mínimo 1481 m/s (sintético) vs 1504 m/s (termoclina Argo); 10 m/s de erro → 6,7 m a 1000 m |
+| `demo2_lbl.m` | Trilateração Gauss–Newton, HDOP, sensor de profundidade | erro horizontal 0,10 m; vertical 0,72 m → 0,05 m com sensor de pressão |
+| `demo3_usbl.m` | Chirp + filtro adaptado + fase; ambiguidade; erro vs distância e heading | ver tabela abaixo; a 1000 m: 2,3 m RMS (0°) e 9,1 m com 1° de heading |
 | `demo4_comparacao.m` | Monte Carlo LBL vs SBL vs USBL vs profundidade | tabela da secção 9 |
 | `demo5_orcamento_enlace.m` | Absorção de Thorp e equação do sonar | alcance com SNR ≥ 10 dB: 12 km a 15 kHz, 6,3 km a 25 kHz, 2,9 km a 50 kHz (bate com as especificações MF/LMF) |
-| `demo6_kalman_lbl_dvl.m` | EKF LBL + DVL com rejeição de outliers | erro RMS: 17 m só DVL, 10 m LBL ponto a ponto, 0,29 m EKF |
-| `demo7_refracao.m` | Traçado de raios (Snell) no perfil Argo real | ignorar a refração: 0,35–1,1 % do *slant range*; ray tracing com perfil de 10 dias depois: \~10× menos |
+| `demo6_kalman_lbl_dvl.m` | EKF LBL + DVL com rejeição de outliers | erro RMS: 13,1 m só DVL (22,9 m no fim), 9,8 m LBL ponto a ponto (mediana 0,64 m), 0,21 m EKF |
+| `demo7_refracao.m` | Traçado de raios (Snell) no perfil Argo real | ignorar a refração: 0,35–1,1 % do *slant range* (casos oblíquos); ray tracing com perfil de 10 dias depois: \~5–10× menos |
 
 ### USBL: efeito do SNR e do par longo (demo3)
 
-Transponder a 687 m; par curto d = λ/2 = 3 cm; par longo d₂ = 2λ = 12 cm com resolução de ambiguidade; 20 pings por linha.
+Transponder a 687 m; par curto d = λ/2 = 3 cm; par longo d₂ = 2λ = 12 cm com resolução de ambiguidade; 20 pings por linha (MATLAB R2023b, `rng(2)`). Note-se que os valores reportam **média** para o par curto e **mediana** para o par longo (para isolar o ganho sem eventuais saltos de ambiguidade), e que `SNRdB` é definido por amostra na largura de banda de Nyquist (250 kHz), pelo que o ganho total até ao pico inclui filtragem de banda + ganho `BT = 50`.
 
-| SNR por amostra | Só par curto | Com par longo |
+| SNR por amostra | Só par curto (média) | Com par longo (mediana) |
 | --- | --- | --- |
-| −10 dB | 6,1 % de R | 1,2 % de R |
-| 0 dB | 1,6 % de R | 0,5 % de R |
-| +10 dB | 0,6 % de R | 0,1 % de R |
+| −10 dB | 5,4 % de R | 1,1 % de R |
+| 0 dB | 1,6 % de R | 0,35 % de R |
+| +10 dB | 0,57 % de R | 0,11 % de R |
 
 O par longo melhora a precisão cerca de 4 vezes (= d₂/d₁), como prevê a secção 7.3. Nenhum ping escolheu o inteiro k errado nestas condições; com SNR mais baixo ou d₂ maior começam a aparecer saltos.
 
@@ -594,7 +597,7 @@ Respostas curtas, cada uma apoiada numa secção deste documento.
 11. **Com que frequência se obtém uma posição?** Limitada pelo tempo de propagação: um ciclo TWTT a 1000 m demora > 1,3 s; LBL de 12 kHz pode ter períodos de 20 s ou mais. Por isso se funde com INS/DVL (secções 4.1, 5.1 e 8).
 12. **Os 0,04 % dos fabricantes são reais?** São especificações em condições ótimas (SNR alto, sistema calibrado, array grande). Valores típicos de campo são 0,5–2 % (secção 7.6).
 
-13) **Porque é que os sistemas reais são piores do que a teoria?** O erro aleatório teórico é pequeno; o que domina são os erros sistemáticos. Só ignorar a refração no perfil real ao largo de Lisboa custa 0,35–1,1 % do *slant range*, na gama de 0,5–2 % dos USBL típicos; somam-se a velocidade do som, a atitude, o multipercurso e a calibração (secção 1.2, demo7).
+13. **Porque é que os sistemas reais são piores do que a teoria?** O erro aleatório teórico é pequeno (exceto no USBL com array minúsculo ou SBL longo alcance com ruído realista); sem calibração nem perfil medido, o que domina são os erros sistemáticos. Só ignorar a refração no perfil real ao largo de Lisboa custa 0,35–1,1 % do *slant range* em percursos oblíquos, na gama de 0,5–2 % dos USBL típicos; somam-se a velocidade do som, a atitude, o multipercurso e a calibração (secção 1.2, demo7).
 
 ## Referências
 
@@ -632,3 +635,4 @@ Respostas curtas, cada uma apoiada numa secção deste documento.
 
 22. Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE ([doi:10.17882/42182](https://doi.org/10.17882/42182)); perfis das bóias 6901998 e 7901143, julho–agosto de 2025, obtidos do ERDDAP do Ifremer.
 23. N. Kurahashi, G. Gratta, “Oceanic ambient noise as a background to acoustic neutrino detection”, Stanford, Phys. Rev. D — ajuste do ruído ambiente de Urick/Knudsen ([arXiv:0712.1833](https://arxiv.org/pdf/0712.1833)).
+24. Atenuação eletromagnética na água do mar: condutividade $\sigma \approx 4\ \mathrm{S/m}$ (NICT) e profundidade de penetração ([arXiv:2102.08828](https://arxiv.org/abs/2102.08828)); modelo BVD de transdutores ([arXiv:2103.00471](https://arxiv.org/pdf/2103.00471)).

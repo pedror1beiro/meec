@@ -7,6 +7,7 @@
 | Ficheiro | O que é |
 |---|---|
 | [`slides-v1-rascunho.pdf`](slides-v1-rascunho.pdf) | 15 slides + 5 de apêndice (A1–A5) |
+| [`slides-v1-rascunho.pptx`](slides-v1-rascunho.pptx) | versão editável em PowerPoint (sincronizada com o PDF) |
 | [`notas-orador.md`](notas-orador.md) | texto a dizer em cada slide (≈ 10 min + ≈ 2 min de demo) |
 | [`figuras/`](figuras) | scripts e dados que geram as figuras dos slides |
 
@@ -32,4 +33,4 @@ run('../apresentacao/figuras/exportar_dados.m')
 python3 gerar_figuras.py
 ```
 
-A versão editável dos slides está no artefacto Claude (Slides); este PDF é uma exportação.
+A versão editável dos slides encontra-se em [`slides-v1-rascunho.pptx`](slides-v1-rascunho.pptx); o PDF é exportado a partir dela.
