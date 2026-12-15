@@ -48,7 +48,7 @@ O sensor destes sistemas é um transdutor piezoelétrico: o mesmo elemento emite
 
 **Henrique**
 
-A classificação faz-se pela baseline, a distância entre as referências — de centímetros a quilómetros, por isso o eixo é logarítmico. O USBL tem os hidrofones a centímetros uns dos outros, num transceiver no casco: mede distância e ângulo, e o erro cresce com a distância. O SBL espalha os hidrofones pelo navio, a dezenas de metros: o erro cresce com a razão entre a distância e a baseline. O LBL usa transponders no fundo, a centenas de metros ou quilómetros: só mede distâncias e a precisão não depende da profundidade. Quanto maior a baseline, melhor a precisão — e mais trabalho a instalar. A última linha resume quando se usa cada um.
+A classificação faz-se pela baseline, a distância entre as referências — de quilómetros a centímetros, por isso o eixo é logarítmico. O LBL usa transponders no fundo, a centenas de metros ou quilómetros: só mede distâncias e a precisão não depende da profundidade. O SBL espalha os hidrofones pelo navio, a dezenas de metros: o erro cresce com a razão entre a distância e a baseline. O USBL tem os hidrofones a centímetros uns dos outros, num transceiver no casco: mede distância e ângulo, e o erro cresce com a distância. Quanto maior a baseline, melhor a precisão — e mais trabalho a instalar. A última linha resume quando se usa cada um.
 
 ## 07 · LBL: distâncias a uma rede fixa no fundo
 
