@@ -18,7 +18,7 @@ Porquê marcas e não libertar cheiro para o ar: uma nuvem desaparece em segundo
 | Tarefa | Mantê-las fora de uma zona e mudar a cerca de sítio | Junta contenção e pastoreio |
 | Forma de libertar | Marcas no terreno | Dura mais do que no ar |
 | Cheiro | Definir as propriedades necessárias e comparar 2 ou 3 candidatos da literatura | Não temos de inventar um químico |
-| Locomoção | Comparar rodas 4×4 e lagartas | As lagartas podem ser desnecessárias |
+| Locomoção | **Decidido: UGV de quatro rodas motrizes** | Leva mais carga e trabalha mais tempo do que um drone, com menos ruído; as lagartas gastam mais e estragam o solo ao virar |
 | Número de robôs | Um | Mantém a dificuldade controlada |
 
 ## Quem faz o quê
@@ -89,9 +89,11 @@ A simulação pesa mais no lado B; quando a plataforma estiver fechada, A ajuda 
 
 ## Começar por aqui
 
-- [ ] Confirmar com o professor: língua do relatório e se capa e referências contam nas 8 páginas
-- [ ] Cada um desenha o robô à mão, em separado
-- [ ] A: comparar rodas e lagartas para o terreno
+- [x] Páginas: são 8 só de conteúdo, a capa não conta
+- [ ] Confirmar com o professor a língua do relatório e se o template pode ser compactado
+- [ ] Cada um desenha a sua versão do robô à mão ([esboço base](esbocos/esboco-base.svg))
+- [x] Tipo de robô: UGV de quatro rodas; drone e lagartas ficam como alternativas rejeitadas
+- [ ] A: definir inclinação máxima, obstáculos e tipo de solo
 - [x] Procurar que cheiros afastam cabras e quanto tempo duram ([`cheiros.md`](cheiros.md))
 - [ ] B: escolher os sensores para localizar o robô e as cabras
 - [ ] Juntos: fechar a tabela de decisões
