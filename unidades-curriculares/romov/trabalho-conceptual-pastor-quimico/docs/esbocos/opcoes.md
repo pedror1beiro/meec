@@ -32,7 +32,7 @@ Os mais frágeis são R1 (não há dados de alcance) e R5 (falta escolher o terr
 | R5 | 196 W a subir 15°; tomba a 41° | Sim |
 | R6 | Sobe cerca de 0,065 m; 0,22 m livres | Sim, à justa |
 | R7 | Gasta 793 de 960 Wh úteis | Sim, com 17% de folga |
-| R8 | Só está calculado o erro do tiro: 0,35 m a 4 m | **Por fechar:** falta o erro de localização |
+| R8 | Com GNSS: 0,34 m em 95% das marcas, sem contar com o rolar da bola. Sem GNSS: deixa de lançar ao fim de 7 m ([contas](../movimento/movimento.md)) | Sim, lançando das clareiras; falta medir quanto rola a bola |
 | R9 | Câmara até cerca de 40 m; para-choques; tomba a 27° com cabra em cima | Sim, no papel |
 | R10 | O cheiro ocupa cerca de 3% do campo com 2 m de alcance, e 14% com 10 m | Sim |
 
@@ -147,7 +147,7 @@ Com atrito de 0,6 entre pneu e solo, o robô sobe degraus até cerca de **0,065 
 
 ### Por onde anda
 
-**Decidido pelo Francisco:** o robô é capaz de andar por dentro e por fora da cerca. O normal é por fora, a lançar para a linha; entra para encurtar caminho ou contornar um obstáculo, a 5 m ou mais das cabras.
+**Decidido pelo Francisco:** o robô é capaz de andar por dentro e por fora da cerca. O normal é por fora, a lançar para a linha; entra para encurtar caminho, contornar um obstáculo ou lançar de uma clareira, a 5 m ou mais das cabras. Anda onde tem GNSS e lança para debaixo das oliveiras, em vez de lá entrar.
 
 ### O que faz
 
