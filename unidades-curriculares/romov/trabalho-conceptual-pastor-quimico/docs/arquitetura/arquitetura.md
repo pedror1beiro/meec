@@ -44,6 +44,6 @@ Se a pessoa estiver no caminho do robô, conta como obstáculo: ele para ou cont
 
 ## A regra dos 2 m atrapalha?
 
-Não lançar a menos de 2 m de uma cabra podia impedir o reforço quando ela já está junto à linha. Testámos na [simulação](../../simulacao/README.md): adia cerca de 3 tiros por dia e a contenção fica igual (0,1 ± 1,0 passagens). O robô reforça enquanto a cabra ainda está longe e, se um alvo estiver ocupado, vai marcar outro.
+Não lançar a menos de 2 m de uma cabra podia impedir o reforço quando ela já está junto à linha. Testámos na [simulação](../../simulacao/README.md): adia cerca de 3 tiros por dia e a contenção fica igual (0,2 ± 0,8 passagens). O robô reforça enquanto a cabra ainda está longe e, se um alvo estiver ocupado, vai marcar outro.
 
 A regra das pessoas não está na simulação, que não tem pessoas.

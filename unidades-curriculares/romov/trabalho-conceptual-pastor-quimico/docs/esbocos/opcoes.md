@@ -10,7 +10,7 @@ Versão de 29 de dezembro de 2026. **O Francisco escolheu a opção 2 com partes
 |---|---|---|---|
 | R1 | Fechar a cerca de 8 ha (1131 m) com marcas a 4 m ou menos | Duas marcas com 2 m de alcance tocam-se a 4 m (**S**: alcance; **C**: perímetro de um quadrado) | Simulação: maior falha na cerca |
 | R2 | Renovar em 5 h ou menos as marcas que têm cabras por perto | Mais de 5 h de efeito num comedouro (**F**), não numa cerca; longe das cabras, renovar só gasta cheiro | Simulação: tentativas em marcas com mais de 5 h |
-| R3 | Levar cheiro para um dia de 8 h: 3 kg | O pior de 120 dias simulados gasta 2,7 kg (**C**; **S**: 5 g por marca e modelo das cabras) | Simulação: cheiro gasto no pior dia |
+| R3 | Levar cheiro para um dia de 8 h: 3 kg | O pior de 120 dias simulados gasta 2,6 kg (**C**; **S**: 5 g por marca e modelo das cabras) | Simulação: cheiro gasto no pior dia |
 | R4 | Usar dois cheiros, com menos de 1% de mistura | Alternar pode atrasar a habituação (**S**: benefício e 1%) | Análise do percurso de cada cheiro; num protótipo, grânulos de duas cores |
 | R5 | Subir 15° a 0,5 m/s e não tombar de lado até 30° | Encosta de olival, com o dobro como margem (**S**) | Contas de potência e de centro de massa |
 | R6 | Passar obstáculos de 0,06 m, com 0,20 m livres por baixo; contornar os maiores | Era 0,10 m; baixado a 29 dez, porque a conta dá cerca de 0,065 m (**C**, com atrito 0,6 **S**) | Desenho e conta de binário ao subir um degrau |
@@ -32,7 +32,7 @@ Os mais frágeis são R1 (não há dados de alcance) e R5 (falta escolher o terr
 | R5 | 196 W a subir 15°; tomba a 41° | Sim |
 | R6 | Sobe cerca de 0,065 m; 0,22 m livres | Sim, à justa |
 | R7 | Gasta 793 de 960 Wh úteis | Sim, com 17% de folga |
-| R8 | Com GNSS: 0,34 m em 95% das marcas, sem contar com o rolar da bola. Sem GNSS: deixa de lançar ao fim de 7 m ([contas](../movimento/movimento.md)) | Sim, lançando das clareiras; falta medir quanto rola a bola |
+| R8 | Com GNSS: 0,34 m em 95% das marcas, sem contar com o rolar da bola. Sem GNSS: deixa de lançar ao fim de 7 m ([contas](../movimento/movimento.md)) | Sim, lançando das clareiras e depois de [acertar o tiro](../lancador/lancador.md); falta medir quanto rola a bola e o efeito das rajadas |
 | R9 | Câmara até cerca de 40 m; para-choques; tomba a 27° com cabra em cima | Sim, no papel |
 | R10 | O cheiro ocupa cerca de 3% do campo com 2 m de alcance, e 14% com 10 m | Sim |
 
@@ -133,7 +133,7 @@ Notas de 1 a 5; são opinião, para discutir. Na dificuldade, 5 é o mais fácil
 | Tombar de lado / com cabra de 50 kg em cima | 41° / 27° |
 | Potência no plano / a subir 15° | 55 / 196 W |
 | Binário por roda: subir 15° / rodar no lugar / degrau de 0,065 m | 12 / 18 / 24 Nm |
-| Gasto em 8 h, com 7,1 km (média da simulação) | 793 de 960 Wh |
+| Gasto em 8 h, com 7,1 km (a média simulada, com paragens, é 6,7 km) | 793 de 960 Wh |
 | Autonomia sempre a andar | 6,9 h |
 | Erro do tiro a 4 m / 5 m (5% na velocidade) | 0,35 / 0,44 m |
 

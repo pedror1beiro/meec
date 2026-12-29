@@ -36,6 +36,7 @@ class Caso:
     duracao: float = 5          # h até a marca perder metade da força
     habito: float = 0.10        # perda de efeito por exposição a esse cheiro
     regra_2m: bool = True       # não lança com uma cabra a menos de 2 m do alvo
+    parar: float = 4            # s parado em cada tiro (múltiplo de DT)
     renovar: float = 0          # h até renovar uma marca; 0 = 80% da duração
     forca: float = 0.95         # probabilidade de uma marca nova travar uma cabra
 
@@ -85,7 +86,7 @@ def simular(c, semente, filme=None):
     t_marca = np.full(N, -np.inf); tipo = np.zeros(N, int)
     s = 0.0; atravessa = None; alvo = None; procura = False;
     rob = np.array(ponto(s, POR_FORA)); est = np.full((CABRAS, 2), np.nan); visto = np.full(CABRAS, -np.inf)
-    a_ver = 0
+    a_ver = 0; pausa = 0.0
     r = dict(tentativas=0, sem_marca=0, ignorou=0, marcas=0, trocas=0, pass_teimosas=0, velhas=0, adiados=0, dist=0.0, perto=0.0, travessias=0, falha=0.0)
     renovar = (c.renovar or 0.8 * c.duracao) * 3600; raras = 0
     for i in range(int(HORAS * 3600 / DT)):
@@ -152,7 +153,8 @@ def simular(c, semente, filme=None):
         if atravessa is not None and procura and urgente.any():               # encontrou-as: larga a procura e vai marcar
             k = np.where(urgente, dc + np.sqrt(((CENTROS - rob) ** 2).sum(1)), np.inf).argmin()
             alvo = (k + .5) * PASSO; procura = False; atravessa = (rob.copy(), np.array(ponto(alvo, POR_FORA)), 0.0, 0.0)
-        if atravessa is not None:
+        if pausa > 0: pausa -= DT
+        elif atravessa is not None:
             a, b, feito, espera = atravessa
             tam = max(hypot(*(b - a)), 1e-6); rob = a + (b - a) * feito / tam
             m = np.sqrt(((pos - rob) ** 2).sum(1)).min()
@@ -188,7 +190,7 @@ def simular(c, semente, filme=None):
                 r["adiados"] += bool(cabra)
                 if falta[k] and not cabra and hypot(*(CENTROS[k] - rob)) <= ALCANCE_TIRO:
                     r["trocas"] += bool(trocar[k]); trocar[k] = False
-                    t_marca[k] = t; tipo[k] = melhor[k]; r["marcas"] += 1
+                    t_marca[k] = t; tipo[k] = melhor[k]; r["marcas"] += 1; pausa = c.parar
         # --- maior falha na cerca, junto às cabras (média do máximo de cada minuto)
         if i % 15 == 0:
             aberto = np.isinf(t - t_marca) & (real < 20); raras += 1
@@ -209,9 +211,10 @@ VISTAS = Caso("Só onde vê cabras, 2 cheiros", base=False, v_ronda=0.5)
 FINAL = replace(BASE, nome="Ronda e vigia, 2 cheiros", vigia="perto")       # comportamento escolhido
 COMPLETA = Caso("Cerca completa", completa=True, base=False, por_dentro=False)
 SEM_CHEIRO = replace(COMPLETA, nome="Sem cheiro", completa=False, visao=0, v_ronda=0)
-POUCO = replace(COMPLETA, nome="Cerca completa, renova tarde", renovar=7.8)   # renova tarde, para gastar o mesmo
+POUCO = replace(COMPLETA, nome="Cerca completa, renova tarde", renovar=7.7)   # renova tarde, para gastar o mesmo
 ESTRATEGIAS = [SEM_CHEIRO, POUCO, FINAL, COMPLETA, VISTAS, BASE,
-               replace(FINAL, nome="Ronda e vigia, sem a regra dos 2 m", regra_2m=False)]    # as quatro primeiras vão para a figura
+               replace(FINAL, nome="Ronda e vigia, sem a regra dos 2 m", regra_2m=False),
+               replace(FINAL, nome="Ronda e vigia, lança a andar", parar=0)]    # as quatro primeiras vão para a figura
 SUPOSICOES = [FINAL, replace(FINAL, nome="Ronda e vigia, 1 cheiro", alternar=False),
               replace(FINAL, nome="Só por fora", por_dentro=False), VISTAS,
               replace(VISTAS, nome="Só onde vê, procura pelo meio", procura_dentro=True),
@@ -233,8 +236,8 @@ def _teimosas():
         yield replace(c, nome=f"{n} teimosas: brinco", vigia="brinco", v_vigia=0.5)
 
 
-TEIMOSAS = [replace(c, regra_2m=False) for c in _teimosas()]                    # testes feitos antes da regra dos 2 m
-BRINCO = [replace(c, regra_2m=False) for c in BRINCO]
+TEIMOSAS = [replace(c, regra_2m=False, parar=0) for c in _teimosas()]                    # testes feitos antes da regra dos 2 m e da paragem
+BRINCO = [replace(c, regra_2m=False, parar=0) for c in BRINCO]
 COLUNAS = ["tentativas", "passagens", "sem_marca", "ignorou", "falha", "cheiro_kg", "dist_km", "travessias", "perto_min", "a_ver_pct", "trocas", "pass_teimosas", "velhas_pct", "adiados"]
 
 

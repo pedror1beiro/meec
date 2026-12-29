@@ -34,38 +34,39 @@ Médias de 120 dias, diferentes dos usados para afinar o robô. Todos os casos c
 | Caso | Passagens | Cheiro | Distância |
 |---|---|---|---|
 | Sem cheiro, robô parado (controlo) | 326 ± 21 | 0 | 0 |
-| Cerca completa que renova tarde, às 7,8 h (controlo: quase o mesmo cheiro da vigia) | 160 ± 12 | 1,83 kg | 1,5 km |
-| **Ronda e vigia** | **125 ± 10** | **1,93 kg** | **7,1 km** |
-| Cerca completa (renova às 4 h) | 118 ± 9 | 2,83 kg | 2,4 km |
-| Só onde vê cabras: sem cerca base | 164 ± 13 | 1,0 kg | 9,1 km |
-| Ronda e reforço: sem vigiar uma cabra | 134 ± 10 | 1,8 kg | 6,4 km |
+| Cerca completa que renova tarde, às 7,7 h (controlo: quase o mesmo cheiro da vigia) | 161 ± 12 | 1,85 kg | 1,5 km |
+| **Ronda e vigia** | **129 ± 10** | **1,92 kg** | **6,7 km** |
+| Cerca completa (renova às 4 h) | 121 ± 10 | 2,82 kg | 2,4 km |
+| Só onde vê cabras: sem cerca base | 168 ± 13 | 1,0 kg | 8,9 km |
+| Ronda e reforço: sem vigiar uma cabra | 138 ± 11 | 1,8 kg | 6,1 km |
 
 "Passagem" é cada vez que uma cabra atravessa a linha; a mesma cabra pode contar várias vezes. O ± é o intervalo de confiança de 95%. As diferenças em baixo comparam os mesmos dias, por isso têm um ± mais pequeno.
 
-1. **Com quase o mesmo cheiro, a ronda e vigia evita 34 ± 4 passagens por dia.** Mostra que decidir onde pôr o cheiro ajuda, e não só a quantidade.
-2. **Face à cerca completa, gasta menos 32% de cheiro mas deixa passar mais 7 ± 4 cabras**, e o robô anda cerca de três vezes mais.
+1. **Com quase o mesmo cheiro, a ronda e vigia evita 32 ± 4 passagens por dia.** Mostra que decidir onde pôr o cheiro ajuda, e não só a quantidade.
+2. **Face à cerca completa, gasta menos 32% de cheiro mas deixa passar mais 9 ± 4 cabras**, e o robô anda cerca de três vezes mais.
 3. **Vigiar a cabra mais próxima evita 9 ± 3 passagens** face à ronda e reforço.
-4. **O cheiro ajuda, mas não chega:** as passagens descem 62% face a não ter cheiro, e ainda passa cerca de 43% das tentativas.
-5. **Não lançar a menos de 2 m de uma cabra quase não custa nada:** adia cerca de 3 tiros por dia e a contenção fica igual (0,1 ± 1,0). Os testes do brinco e das teimosas, em baixo, foram feitos antes desta regra.
+4. **O cheiro ajuda, mas não chega:** as passagens descem 60% face a não ter cheiro, e ainda passa cerca de 44% das tentativas.
+5. **Não lançar a menos de 2 m de uma cabra quase não custa nada:** adia cerca de 3 tiros por dia e a contenção fica igual (0,2 ± 0,8).
+6. **Parar 4 s para cada tiro custa 4 ± 2 passagens por dia** (129 em vez de 125), e 8 s custam 7 ± 3. Todos os casos já incluem os 4 s, menos os testes do brinco e das teimosas, em baixo, que são anteriores a esta paragem e à regra dos 2 m.
 
 ![Mapa em três instantes](mapa.png)
 
 ## O que muda quando mudamos as suposições
 
-Ronda e vigia, 40 dias por caso (caso base nestes dias: 124 passagens, 1,9 kg, 7,1 km). Resultados em `resultados_suposicoes.csv`.
+Ronda e vigia, 40 dias por caso (caso base nestes dias: 123 passagens, 1,9 kg, 6,8 km). Resultados em `resultados_suposicoes.csv`.
 
 | Mudança | Passagens | Cheiro | Distância |
 |---|---|---|---|
-| Um só cheiro | 151 | 1,9 kg | 7,1 km |
-| Sem habituação / habituação de 30% | 89 / 174 | 1,9 / 1,9 kg | 7,2 / 7,1 km |
-| Marca dura 1 h em vez de 5 h | 196 | 2,3 kg | 7,9 km |
-| Vê a 20 m / 80 m em vez de 40 m | 126 / 112 | 1,7 / 2,0 kg | 7,4 / 7,2 km |
-| Anda só por fora | 123 | 1,8 kg | 7,1 km |
+| Um só cheiro | 154 | 1,8 kg | 6,9 km |
+| Sem habituação / habituação de 30% | 91 / 174 | 1,8 / 1,9 kg | 6,9 / 6,8 km |
+| Marca dura 1 h em vez de 5 h | 190 | 2,3 kg | 7,5 km |
+| Vê a 20 m / 80 m em vez de 40 m | 130 / 116 | 1,8 / 2,0 kg | 7,0 / 6,8 km |
+| Anda só por fora | 125 | 1,8 kg | 6,8 km |
 
 - A duração da marca e a habituação são o que mais pesa.
-- Alternar dois cheiros evita 27 ± 6 passagens. Isto supõe que habituar-se a um cheiro não habitua ao outro.
-- Andar por dentro não melhora a contenção (0,7 ± 1,4). Procurar o rebanho pelo meio do campo piora.
-- Um robô que soubesse sempre onde estão as cabras teria cerca de 92 passagens com 1,2 kg, mesmo sem cerca base. Ver é o ponto crítico.
+- Alternar dois cheiros evita 31 ± 7 passagens. Isto supõe que habituar-se a um cheiro não habitua ao outro.
+- Andar por dentro quase não melhora a contenção (1,9 ± 1,7). Procurar o rebanho pelo meio do campo piora.
+- Um robô que soubesse sempre onde estão as cabras teria cerca de 96 passagens com 1,2 kg, mesmo sem cerca base. Ver é o ponto crítico.
 
 ## Brinco: vale a pena conhecer cada cabra?
 
@@ -99,8 +100,8 @@ Contar o rebanho e dar pela falta de uma cabra são usos do brinco que esta simu
 
 ## Consequência para o robô
 
-- **Bateria de 1200 Wh** (960 úteis): um dia médio gasta 793 Wh, com 17% de folga além da reserva. O pior de 120 dias gasta cerca de 830 Wh.
-- **3 kg de cheiro:** o pior de 120 dias gasta 2,7 kg.
+- **Bateria de 1200 Wh** (960 úteis): 793 Wh num dia de 7,1 km, com 17% de folga além da reserva. A média simulada, com paragens, é um pouco menor: 6,7 km. O pior de 120 dias gasta cerca de 830 Wh.
+- **3 kg de cheiro:** o pior de 120 dias gasta 2,6 kg.
 - **Ronda lenta (0,25 m/s):** a 0,5 m/s, o robô andava cerca de 9 km, contra 6,5 km.
 
 ## Suposições do modelo
