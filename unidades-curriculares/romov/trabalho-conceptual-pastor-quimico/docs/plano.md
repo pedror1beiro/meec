@@ -1,22 +1,14 @@
 # Pastor Químico: plano de trabalho
 
-## A ideia central (proposta)
+## A ideia central
 
-**Uma cerca de cheiro que se evapora, e um robô que a mantém viva.**
+**Um robô que contém o rebanho com cercas de cheiro.** Deposita pequenas marcas no terreno e decide onde, quando e que cheiro usar, conforme a posição das cabras.
 
-O robô deposita pequenas marcas de cheiro no terreno. Cada marca enfraquece com o tempo, o vento e a chuva. O robô tem de decidir **que marca renovar a seguir**, antes que se abra uma falha por onde as cabras passem.
+**Pergunta do relatório (provisória):** *como conter o rebanho com o mínimo de cheiro, antes que as cabras deixem de lhe ligar?*
 
-**Pergunta do relatório:** *quantos metros de cerca de cheiro consegue um só robô manter, e como muda isso com o vento?*
+Porquê marcas e não libertar cheiro para o ar: uma nuvem desaparece em segundos com vento, enquanto uma marca continua a emitir. A base sobre cheiros, duração e habituação está em [`cheiros.md`](cheiros.md).
 
-Porquê marcas e não libertar cheiro para o ar: uma nuvem desaparece em segundos com vento, enquanto uma marca continua a emitir. A renovação das marcas passa a ser um problema de robótica móvel.
-
-### Primeira conta
-- Marcas a cada 10 m, robô a 0,5 m/s, 10 s por marca: 30 s por marca
-- Se cada marca durar 60 min, o robô mantém 120 marcas, ou seja **1200 m**
-- Um terreno quadrado de 8 ha tem cerca de 1130 m de perímetro: **dá, mas à justa**
-- Com marcas a cada 5 m, só mantém 900 m: **já não dá**
-
-A duração de 60 min é uma suposição. É o número mais importante do projeto, e a simulação deve mostrar o que acontece quando muda.
+**Foco atual: o robô.** A pergunta fecha-se na fase 2; as escolhas da plataforma servem para qualquer versão dela.
 
 ## Decisões a fechar primeiro
 
@@ -35,7 +27,7 @@ A duração de 60 min é uma suposição. É o número mais importante do projet
 |---|---|
 | Locomoção e cinemática | Sensores e localização |
 | Motores, bateria e massa | Modelo do cheiro e do vento |
-| Reservatório e doseador | Escolha da próxima marca |
+| Reservatório e doseador | Decisão: onde, quando e que cheiro |
 | Desenho do robô e arquitetura | Modelo das cabras e simulação |
 
 **Em conjunto:** requisitos, escolha do cheiro, análise de falhas e revisão final. Cada um revê a parte do outro.
@@ -48,7 +40,7 @@ Entrega: **terça-feira, 19 de janeiro de 2027**. O objetivo é ter o relatório
 |---|---|---|---|
 | 1. Bases | 28 dez a 1 jan | Ler 5 a 8 artigos (cheiro e cabras, cercas virtuais, plumas, patrulha persistente); esboços à mão | O conceito cabe numa frase e num esboço |
 | 2. Requisitos | 2 a 4 jan | Fechar as decisões; 8 a 10 requisitos com número, justificação e verificação | Cada número tem fonte ou está marcado como suposição |
-| 3. Versão mínima | 5 a 9 jan | Contas da plataforma (A) e simulação simples (B) | Vê-se uma cerca a enfraquecer e um robô a renová-la |
+| 3. Versão mínima | 5 a 9 jan | Contas da plataforma (A) e simulação simples (B) | Vê-se o robô a pôr cheiro e as cabras a reagir |
 | 4. Resultados | 10 a 12 jan | Comparar estratégias, dimensionar componentes, fechar figuras | Há resposta para a pergunta do relatório, mesmo que negativa |
 | 5. Escrita | 13 a 15 jan | Primeira versão completa e corte até às 8 páginas | Cabe em 8 páginas |
 | 6. Revisão | 16 e 17 jan | Trocar de partes; confirmar contas, fontes e requisitos | Os dois sabem explicar tudo |
@@ -59,15 +51,15 @@ Cada um vai escrevendo notas da sua parte desde a fase 2, para a escrita não co
 ## Simulação: manter simples
 
 Python, vista de cima, sem Gazebo:
-- **Marcas:** a intensidade desce com o tempo; o vento desloca a zona de efeito
+- **Marcas:** a intensidade desce com o tempo; o efeito desce com cada exposição (habituação)
 - **Cabras:** pontos que procuram pasto, ficam em grupo e evitam o cheiro, mas não sempre
-- **Robô:** anda até à marca escolhida e renova-a
+- **Robô:** vê onde estão as cabras, escolhe o ponto e põe a marca
 
-**Comparar três estratégias:** volta fixa, renovar a marca mais fraca, e renovar a que tem maior risco (fraca, com vento desfavorável e cabras perto).
+**Comparar três estratégias:** cerca completa, cheiro só onde as cabras se aproximam, e o mesmo com cheiros alternados.
 
 **Medir:** cabras que passam, maior falha na cerca, distância percorrida e cheiro gasto.
 
-**Se sobrar tempo:** chuva, habituação das cabras, deslocar a cerca.
+**Se sobrar tempo:** vento, chuva, fome das cabras, deslocar a cerca.
 
 ## As 8 páginas
 
@@ -100,5 +92,6 @@ A simulação pesa mais no lado B; quando a plataforma estiver fechada, A ajuda 
 - [ ] Confirmar com o professor: língua do relatório e se capa e referências contam nas 8 páginas
 - [ ] Cada um desenha o robô à mão, em separado
 - [ ] A: comparar rodas e lagartas para o terreno
-- [ ] B: procurar que cheiros afastam cabras e quanto tempo duram
+- [x] Procurar que cheiros afastam cabras e quanto tempo duram ([`cheiros.md`](cheiros.md))
+- [ ] B: escolher os sensores para localizar o robô e as cabras
 - [ ] Juntos: fechar a tabela de decisões
