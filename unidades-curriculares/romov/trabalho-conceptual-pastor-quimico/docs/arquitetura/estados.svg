@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 840" font-family="Arial, sans-serif" font-size="16" fill="none" stroke="#222" stroke-width="2">
+<rect width="1400" height="840" fill="#fff" stroke="none"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222" stroke="none"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b" stroke="none"/></marker></defs>
+<text x="40" y="38" font-size="24" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Como o robô decide</text>
+<text x="40" y="63" font-size="15" fill="#666" stroke="none" text-anchor="start">Em serviço, faz quatro perguntas sempre por esta ordem e fica no primeiro estado em que a resposta é sim</text>
+<rect x="40" y="90" width="860" height="455" rx="16" fill="#fafafa"/>
+<text x="60" y="120" font-size="17" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>EM SERVIÇO</text>
+<rect x="70" y="140" width="410" height="66" rx="33" fill="#fff"/>
+<text x="275" y="179" font-size="16" fill="#222" stroke="none" text-anchor="middle">1. Há uma marca velha com uma cabra por perto?</text>
+<rect x="580" y="140" width="290" height="66" rx="8" fill="#cfe8cf"/><text x="725.0" y="170.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>REFORÇO</text><text x="725.0" y="189.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">vai lá e lança uma marca nova</text>
+<path d="M480 173H578" marker-end="url(#a)"  />
+<text x="530" y="165" font-size="14" fill="#222" stroke="none" text-anchor="middle">sim</text>
+<path d="M275 206V238" marker-end="url(#a)"  />
+<text x="285" y="228" font-size="14" fill="#222" stroke="none" text-anchor="start">não</text>
+<rect x="70" y="240" width="410" height="66" rx="33" fill="#fff"/>
+<text x="275" y="279" font-size="16" fill="#222" stroke="none" text-anchor="middle">2. A cerca base ainda tem falhas?</text>
+<rect x="580" y="240" width="290" height="66" rx="8" fill="#ffe3a3"/><text x="725.0" y="270.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>CERCA BASE</text><text x="725.0" y="289.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">completa-a, com os dois cheiros</text>
+<path d="M480 273H578" marker-end="url(#a)"  />
+<text x="530" y="265" font-size="14" fill="#222" stroke="none" text-anchor="middle">sim</text>
+<path d="M275 306V338" marker-end="url(#a)"  />
+<text x="285" y="328" font-size="14" fill="#222" stroke="none" text-anchor="start">não</text>
+<rect x="70" y="340" width="410" height="66" rx="33" fill="#fff"/>
+<text x="275" y="379" font-size="16" fill="#222" stroke="none" text-anchor="middle">3. Vê ou lembra-se de alguma cabra?</text>
+<rect x="580" y="340" width="290" height="66" rx="8" fill="#cfdcf5"/><text x="725.0" y="370.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>VIGIA</text><text x="725.0" y="389.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">segue a mais próxima da linha</text>
+<path d="M480 373H578" marker-end="url(#a)"  />
+<text x="530" y="365" font-size="14" fill="#222" stroke="none" text-anchor="middle">sim</text>
+<path d="M275 406V438" marker-end="url(#a)"  />
+<text x="285" y="428" font-size="14" fill="#222" stroke="none" text-anchor="start">não</text>
+<rect x="70" y="440" width="410" height="66" rx="33" fill="#fff"/>
+<text x="275" y="479" font-size="16" fill="#222" stroke="none" text-anchor="middle">Nenhuma das anteriores</text>
+<rect x="580" y="440" width="290" height="66" rx="8" fill="#dcd3ef"/><text x="725.0" y="470.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>RONDA</text><text x="725.0" y="489.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">anda junto à cerca, à procura</text>
+<path d="M480 473H578" marker-end="url(#a)"  />
+<rect x="1060" y="120" width="300" height="96" rx="8" fill="#e9eef2"/><text x="1210.0" y="156.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>REGRESSAR</text><text x="1210.0" y="175.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">bateria nos 20% ou cheiro a acabar:</text><text x="1210.0" y="194.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">vai para o ponto de recolha</text>
+<rect x="1060" y="320" width="300" height="96" rx="8" fill="#f3c7bd"/><text x="1210.0" y="365.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>PARADO</text><text x="1210.0" y="384.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">rodas e lançador desligados</text>
+<path d="M900 168H1058" marker-end="url(#a)"  />
+<text x="979" y="158" font-size="14" fill="#222" stroke="none" text-anchor="middle">bateria, cheiro</text>
+<path d="M900 350H1058" marker-end="url(#a)"  />
+<text x="979" y="340" font-size="14" fill="#222" stroke="none" text-anchor="middle">toque, avaria</text>
+<path d="M1058 390H902" marker-end="url(#a)"  />
+<text x="979" y="410" font-size="14" fill="#222" stroke="none" text-anchor="middle">caminho livre*</text>
+<path d="M1210 216V318" marker-end="url(#a)"  />
+<text x="1220" y="272" font-size="14" fill="#222" stroke="none" text-anchor="start">toque, avaria</text>
+<text x="1060" y="445" font-size="14" fill="#222" stroke="none" text-anchor="start">* Depois de um toque, recomeça sozinho ao fim</text>
+<text x="1060" y="464" font-size="14" fill="#222" stroke="none" text-anchor="start">de 30 s. Depois de uma avaria ou do botão de</text>
+<text x="1060" y="483" font-size="14" fill="#222" stroke="none" text-anchor="start">emergência, só o pastor o liga outra vez.</text>
+<rect x="40" y="575" width="1320" height="235" rx="16" fill="#fff"/>
+<text x="60" y="607" font-size="17" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>ANTES DE CADA TIRO, TUDO ISTO TEM DE SER VERDADE</text>
+<rect x="60" y="630" width="630" height="68" rx="8" fill="#e9eef2"/>
+<text x="78" y="659" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Sei onde estou</text>
+<text x="78" y="682" font-size="15" fill="#222" stroke="none" text-anchor="start">tem GNSS, ou perdeu-o há menos de 7 m</text>
+<rect x="710" y="630" width="630" height="68" rx="8" fill="#e9eef2"/>
+<text x="728" y="659" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>O caminho da bola está livre</text>
+<text x="728" y="682" font-size="15" fill="#222" stroke="none" text-anchor="start">sem ramos nem obstáculos</text>
+<rect x="60" y="715" width="630" height="68" rx="8" fill="#e9eef2"/>
+<text x="78" y="744" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Nenhuma cabra no caminho</text>
+<text x="78" y="767" font-size="15" fill="#222" stroke="none" text-anchor="start">nem a menos de 2 m do alvo</text>
+<rect x="710" y="715" width="630" height="68" rx="8" fill="#e9eef2"/>
+<text x="728" y="744" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Nenhuma pessoa nessa direção</text>
+<text x="728" y="767" font-size="15" fill="#222" stroke="none" text-anchor="start">até 10 m, e 30° para cada lado</text>
+</svg>

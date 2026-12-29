@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 740" font-family="Arial, sans-serif" font-size="16" fill="none" stroke="#222" stroke-width="2">
+<rect width="1400" height="740" fill="#fff" stroke="none"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222" stroke="none"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b" stroke="none"/></marker></defs>
+<text x="40" y="38" font-size="24" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Arquitetura do Pastor Químico</text>
+<text x="40" y="63" font-size="15" fill="#666" stroke="none" text-anchor="start">Da esquerda para a direita: o que mede, o que percebe, o que decide e o que faz</text>
+<text x="140.0" y="98" font-size="18" fill="#444" stroke="none" text-anchor="middle" font-weight='bold'>Sensores</text>
+<text x="415.0" y="98" font-size="18" fill="#444" stroke="none" text-anchor="middle" font-weight='bold'>Perceção</text>
+<text x="755.0" y="98" font-size="18" fill="#444" stroke="none" text-anchor="middle" font-weight='bold'>Decisão</text>
+<text x="1055.0" y="98" font-size="18" fill="#444" stroke="none" text-anchor="middle" font-weight='bold'>Controlo</text>
+<text x="1275.0" y="98" font-size="18" fill="#444" stroke="none" text-anchor="middle" font-weight='bold'>Atuadores</text>
+<rect x="40" y="115" width="200" height="42" rx="8" fill="#cfdcf5"/><text x="140.0" y="142.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>GNSS-RTK</text>
+<rect x="40" y="170" width="200" height="42" rx="8" fill="#cfdcf5"/><text x="140.0" y="197.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>IMU</text>
+<rect x="40" y="225" width="200" height="42" rx="8" fill="#cfdcf5"/><text x="140.0" y="252.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Rodas (odometria)</text>
+<rect x="40" y="305" width="200" height="42" rx="8" fill="#cfdcf5"/><text x="140.0" y="332.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Câmara de cor</text>
+<rect x="40" y="360" width="200" height="42" rx="8" fill="#cfdcf5"/><text x="140.0" y="387.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Câmara térmica</text>
+<rect x="40" y="430" width="200" height="42" rx="8" fill="#cfdcf5"/><text x="140.0" y="457.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>LiDAR</text>
+<rect x="40" y="525" width="200" height="42" rx="8" fill="#cfdcf5"/><text x="140.0" y="552.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Bateria e cheiros</text>
+<rect x="300" y="150" width="230" height="84" rx="8" fill="#cfe8cf"/><text x="415.0" y="180.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Localização (EKF)</text><text x="415.0" y="199.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">onde estou e</text><text x="415.0" y="218.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">para onde aponto</text>
+<rect x="300" y="305" width="230" height="84" rx="8" fill="#cfe8cf"/><text x="415.0" y="335.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Cabras e pessoas</text><text x="415.0" y="354.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">o que é, onde está,</text><text x="415.0" y="373.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">para onde vai</text>
+<rect x="300" y="415" width="230" height="72" rx="8" fill="#cfe8cf"/><text x="415.0" y="448.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Obstáculos</text><text x="415.0" y="467.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">e caminho da bola</text>
+<rect x="630" y="115" width="250" height="72" rx="8" fill="#dcd3ef"/><text x="755.0" y="148.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Mapa das marcas</text><text x="755.0" y="167.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">onde, que cheiro, há quanto tempo</text>
+<rect x="630" y="250" width="250" height="96" rx="8" fill="#dcd3ef"/><text x="755.0" y="286.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Máquina de estados</text><text x="755.0" y="305.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">reforço, cerca base,</text><text x="755.0" y="324.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">vigia ou ronda</text>
+<rect x="630" y="415" width="250" height="72" rx="8" fill="#dcd3ef"/><text x="755.0" y="448.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Posso lançar?</text><text x="755.0" y="467.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">GNSS, ramos, cabras, pessoas</text>
+<rect x="960" y="115" width="190" height="60" rx="8" fill="#e9eef2"/><text x="1055.0" y="142.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Avisos ao pastor</text><text x="1055.0" y="161.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">bateria, cabra em falta</text>
+<rect x="960" y="250" width="190" height="96" rx="8" fill="#e9eef2"/><text x="1055.0" y="286.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Seguir a linha</text><text x="1055.0" y="305.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">velocidade do robô</text><text x="1055.0" y="324.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">e de cada roda</text>
+<rect x="960" y="405" width="190" height="92" rx="8" fill="#e9eef2"/><text x="1055.0" y="439.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Pontaria</text><text x="1055.0" y="458.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">ângulo da torre</text><text x="1055.0" y="477.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">e força do tiro</text>
+<rect x="1200" y="250" width="150" height="96" rx="8" fill="#ffe3a3"/><text x="1275.0" y="295.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>4 motores</text><text x="1275.0" y="314.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">das rodas</text>
+<rect x="1200" y="405" width="150" height="92" rx="8" fill="#ffe3a3"/><text x="1275.0" y="448.0" font-size="16" fill="#222" stroke="none" text-anchor="middle" font-weight='bold'>Lançador</text><text x="1275.0" y="467.0" font-size="14" fill="#222" stroke="none" text-anchor="middle">torre e dois canos</text>
+<path d="M240 136H270"/>
+<path d="M240 191H270"/>
+<path d="M240 246H270"/>
+<path d="M270 136V246"/>
+<path d="M270 191H298" marker-end="url(#a)"  />
+<path d="M240 326H270"/>
+<path d="M240 381H270"/>
+<path d="M270 326V381"/>
+<path d="M270 347H298" marker-end="url(#a)"  />
+<path d="M240 451H298" marker-end="url(#a)"  />
+<path d="M285 451V368"/>
+<path d="M285 368H298" marker-end="url(#a)"  />
+<path d="M530 170H628" marker-end="url(#a)"  />
+<path d="M565 170V275"/>
+<path d="M565 275H628" marker-end="url(#a)"  />
+<path d="M530 347H595"/>
+<path d="M530 451H595"/>
+<path d="M595 320V451"/>
+<path d="M595 320H628" marker-end="url(#a)"  />
+<path d="M595 451H628" marker-end="url(#a)"  />
+<path d="M240 546H610V338H628" marker-end="url(#a)"  />
+<path d="M755 187V248" marker-end="url(#a)" marker-start='url(#a)' />
+<path d="M755 346V413" marker-end="url(#a)"  />
+<text x="765" y="385" font-size="14" fill="#222" stroke="none" text-anchor="start">quero marcar ali</text>
+<path d="M880 298H958" marker-end="url(#a)"  />
+<path d="M880 270H920"/>
+<path d="M920 270V145H958" marker-end="url(#a)"  />
+<path d="M880 451H958" marker-end="url(#a)"  />
+<text x="919" y="443" font-size="14" fill="#222" stroke="none" text-anchor="middle">sim</text>
+<path d="M1150 298H1198" marker-end="url(#a)"  />
+<path d="M1150 451H1198" marker-end="url(#a)"  />
+<path d="M1250 497V550H1055V499" marker-end="url(#a)"  stroke-dasharray="6 5"/>
+<text x="1240" y="572" font-size="14" fill="#222" stroke="none" text-anchor="end">o sensor à saída mede a velocidade e corrige o próximo tiro</text>
+<rect x="40" y="620" width="1310" height="70" rx="8" fill="#f3c7bd" stroke="#c0392b"/>
+<text x="60" y="650" font-size="17" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Segurança, independente do computador</text>
+<text x="60" y="674" font-size="15" fill="#222" stroke="none" text-anchor="start">Para-choques e botão de emergência cortam logo os motores e o lançador.</text>
+<path d="M1310 620V499" marker-end="url(#r)"  stroke="#c0392b"/>
+<path d="M1350 655H1380V298" stroke="#c0392b"/>
+<path d="M1380 298H1352" marker-end="url(#r)"  stroke="#c0392b"/>
+</svg>

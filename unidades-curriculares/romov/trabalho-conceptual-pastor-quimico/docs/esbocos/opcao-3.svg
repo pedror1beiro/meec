@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" font-family="Arial, sans-serif" font-size="16" fill="none" stroke="#222" stroke-width="2">
+<rect width="1400" height="1010" fill="#fff" stroke="none"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666" stroke="none"/></marker></defs>
+<text x="40" y="40" font-size="24" font-weight="bold" fill="#222" stroke="none">Opção 3: Põe e recolhe</text>
+<text x="40" y="65" fill="#666" stroke="none">Coloca cápsulas furadas com grânulos e volta para as buscar: o cheiro só fica onde e quando faz falta.</text>
+<text x="300" y="100" font-size="19" font-weight="bold" fill="#222" stroke="none" text-anchor="middle">Vista de lado</text>
+<text x="1035" y="100" font-size="19" font-weight="bold" fill="#222" stroke="none" text-anchor="middle">Vista de cima</text>
+<path d="M30 545H640"/><path d="M40 557l10-12M85 557l10-12M130 557l10-12M175 557l10-12M220 557l10-12M265 557l10-12M310 557l10-12M355 557l10-12M400 557l10-12M445 557l10-12M490 557l10-12M535 557l10-12M580 557l10-12M625 557l10-12" stroke="#999"/>
+<circle cx="209.0" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="209.0" cy="477.0" r="17.0" fill="#ddd" />
+<circle cx="481.0" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="481.0" cy="477.0" r="17.0" fill="#ddd" />
+<rect x="141.0" y="375.0" width="176.8" height="102.0" rx="8" fill="#e9eef2" />
+<rect x="372.2" y="443.0" width="136.0" height="34.0" rx="6" fill="#e9eef2" />
+<rect x="202.2" y="422.6" width="102.0" height="47.6" rx="4" fill="#ffe3a3" stroke-dasharray="5 4"/>
+<circle cx="209.0" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="209.0" cy="477.0" r="17.0" fill="#ddd" />
+<circle cx="481.0" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="481.0" cy="477.0" r="17.0" fill="#ddd" />
+<rect x="317.8" y="429.4" width="54.4" height="23.8" rx="4" fill="#bbb" />
+<circle cx="345.0" cy="441.3" r="15.3" fill="#eee" />
+<rect x="390.9" y="424.3" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="390.9" y="403.9" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="390.9" y="383.5" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="390.9" y="363.1" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="390.9" y="342.7" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="390.9" y="322.3" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="419.8" y="424.3" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="419.8" y="403.9" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="419.8" y="383.5" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="419.8" y="363.1" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="419.8" y="342.7" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="419.8" y="322.3" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="448.7" y="424.3" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="448.7" y="403.9" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="448.7" y="383.5" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="448.7" y="363.1" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="448.7" y="342.7" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="448.7" y="322.3" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="477.6" y="424.3" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="477.6" y="403.9" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="477.6" y="383.5" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="477.6" y="363.1" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="477.6" y="342.7" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<rect x="477.6" y="322.3" width="23.8" height="18.7" rx="3" fill="#dcd3ef" stroke-width="1.2"/>
+<path d="M379.0 318.9L447.0 303.6L515.0 318.9Z" fill="#ddd" />
+<path d="M528.6 504.2L528.6 313.8" fill="none" stroke-width="7" stroke="#777"/>
+<path d="M511.6 313.8L528.6 313.8" fill="none" stroke-width="5" stroke="#777"/>
+<rect x="532.0" y="502.5" width="30.6" height="11.9" rx="3" fill="#e07a5f" />
+<rect x="535.4" y="514.4" width="23.8" height="20.4" rx="3" fill="#dcd3ef" />
+<path d="M243.0 375.0L243.0 239.0" fill="none" stroke-width="5"/>
+<rect x="220.9" y="252.6" width="44.2" height="27.2" rx="4" fill="#cfdcf5" />
+<rect x="226.0" y="222.0" width="34.0" height="17.0" rx="5" fill="#ddd" />
+<rect x="124.0" y="395.4" width="17.0" height="68.0" rx="8" fill="#f3c7bd" />
+<rect x="61.1" y="524.6" width="23.8" height="20.4" rx="3" fill="#dcd3ef" />
+<rect x="831.0" y="421.7" width="136.0" height="40.8" rx="7" fill="#fff" />
+<rect x="831.0" y="207.5" width="136.0" height="40.8" rx="7" fill="#fff" />
+<rect x="1103.0" y="421.7" width="136.0" height="40.8" rx="7" fill="#fff" />
+<rect x="1103.0" y="207.5" width="136.0" height="40.8" rx="7" fill="#fff" />
+<rect x="831.0" y="251.7" width="176.8" height="166.6" rx="8" fill="#e9eef2" />
+<rect x="1062.2" y="251.7" width="142.8" height="166.6" rx="8" fill="#e9eef2" />
+<rect x="892.2" y="352.0" width="102.0" height="40.8" rx="4" fill="#ffe3a3" stroke-dasharray="5 4"/>
+<rect x="1007.8" y="321.4" width="54.4" height="27.2" rx="4" fill="#bbb" />
+<circle cx="1035.0" cy="335.0" r="15.3" fill="#eee" />
+<circle cx="1133.6" cy="335.0" r="64.6" fill="#eee" />
+<circle cx="1178.9" cy="320.3" r="11.9" fill="#cfe8cf" />
+<circle cx="1161.6" cy="296.5" r="11.9" fill="#cfe8cf" />
+<circle cx="1133.6" cy="287.4" r="11.9" fill="#cfe8cf" />
+<circle cx="1105.6" cy="296.5" r="11.9" fill="#cfe8cf" />
+<circle cx="1088.3" cy="320.3" r="11.9" fill="#cfe8cf" />
+<circle cx="1088.3" cy="349.7" r="11.9" fill="#dcd3ef" />
+<circle cx="1105.6" cy="373.5" r="11.9" fill="#dcd3ef" />
+<circle cx="1133.6" cy="382.6" r="11.9" fill="#dcd3ef" />
+<circle cx="1161.6" cy="373.5" r="11.9" fill="#dcd3ef" />
+<circle cx="1178.9" cy="349.7" r="11.9" fill="#dcd3ef" />
+<rect x="1205.0" y="321.4" width="17.0" height="27.2" rx="3" fill="#777" />
+<circle cx="1237.3" cy="335.0" r="15.3" fill="#e07a5f" />
+<circle cx="953.4" cy="335.0" r="10.2" fill="#cfdcf5" />
+<rect x="814.0" y="260.2" width="17.0" height="149.6" rx="8" fill="#f3c7bd" />
+<path d="M124 579L566 579" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="345" y="599" fill="#444" stroke="none" text-anchor="middle">1,30 m</text>
+<path d="M648 222L648 544" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="656" y="384" fill="#444" stroke="none" text-anchor="start">0,95 m</text>
+<path d="M345 477L345 544" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="0" y="0" fill="#444" stroke="none" text-anchor="middle"></text>
+<text x="352" y="534.8" fill="#222" stroke="none" font-size="14">0,20 m</text>
+<path d="M814 492L1256 492" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1035" y="512" fill="#444" stroke="none" text-anchor="middle">1,30 m</text>
+<path d="M1305 208L1305 462" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1313" y="340" fill="#444" stroke="none" text-anchor="start">0,75 m</text>
+<path d="M899 186L1171 186" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1035" y="178" fill="#444" stroke="none" text-anchor="middle">entre eixos 0,80 m</text>
+<path d="M1000 590H1050" stroke-width="3" marker-end="url(#a)"/>
+<text x="1060" y="595" fill="#222" stroke="none" >frente</text>
+<path d="M40 622H1360" stroke="#ccc"/>
+<text x="40" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Legenda</text>
+<text x="40" y="680" fill="#222" stroke="none" font-size="15">1  Carrossel de cápsulas: metade A, metade B</text>
+<text x="40" y="705" fill="#222" stroke="none" font-size="15">2  Elevador com íman elétrico</text>
+<text x="40" y="730" fill="#222" stroke="none" font-size="15">3  Bateria e eletrónica, no módulo de trás</text>
+<text x="40" y="755" fill="#222" stroke="none" font-size="15">4  Articulação: dobra 35° e torce 15°</text>
+<text x="40" y="780" fill="#222" stroke="none" font-size="15">5  Câmaras (cor e térmica) e LiDAR, no mastro</text>
+<text x="40" y="805" fill="#222" stroke="none" font-size="15">6  Antena GNSS</text>
+<text x="40" y="830" fill="#222" stroke="none" font-size="15">7  Cápsula deixada no terreno (na realidade, a 4 m)</text>
+<text x="40" y="855" fill="#222" stroke="none" font-size="15">8  Para-choques atrás</text>
+<text x="490" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Pormenor: a cápsula</text>
+<path d="M480 865H880"/><rect x="500" y="805" width="84" height="58" rx="5" fill="#cfe8cf"/><rect x="508" y="796" width="68" height="10" rx="3" fill="#999"/><path d="M514 822H570M514 836H570M514 850H570" stroke-dasharray="4 5" stroke="#4b8b4b" stroke-width="3"/><rect x="514" y="756" width="56" height="18" rx="3" fill="#e07a5f"/><path d="M542 756V715" stroke-width="7" stroke="#777"/><path d="M600 790V735" stroke="#666" marker-start="url(#a)" marker-end="url(#a)"/><text x="618" y="700" fill="#222" stroke="none" font-size="14">Íman elétrico: agarra pela tampa de aço.</text><text x="618" y="735" fill="#222" stroke="none" font-size="14">Cápsula com furos: 7 cm de largura</text><text x="618" y="753" fill="#222" stroke="none" font-size="14">e 6 cm de altura, 15 g de grânulos.</text><text x="618" y="788" fill="#222" stroke="none" font-size="14">O robô passa por cima sem lhe</text><text x="618" y="806" fill="#222" stroke="none" font-size="14">tocar (0,20 m livres).</text><text x="618" y="841" fill="#222" stroke="none" font-size="14">60 cápsulas a cada 4 m = 236 m.</text><text x="490" y="890" fill="#222" stroke="none" font-size="14">Quando as cabras saem dali, a cápsula é recolhida</text><text x="490" y="908" fill="#222" stroke="none" font-size="14">para se habituarem menos ao cheiro (hipótese).</text>
+<text x="900" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Respostas</text>
+<text x="900" y="680" fill="#222" stroke="none" font-size="15" font-weight="bold">Onde cai a marca?</text>
+<text x="900" y="699" fill="#222" stroke="none" font-size="15">À frente, pousada pelo elevador no ponto escolhido.</text>
+<text x="900" y="725" fill="#222" stroke="none" font-size="15" font-weight="bold">Como não mistura os cheiros?</text>
+<text x="900" y="744" fill="#222" stroke="none" font-size="15">Os grânulos nunca saem da cápsula. Cada coluna do carrossel tem</text>
+<text x="900" y="763" fill="#222" stroke="none" font-size="15">um só cheiro.</text>
+<text x="900" y="789" fill="#222" stroke="none" font-size="15" font-weight="bold">E se uma cabra bater ou subir?</text>
+<text x="900" y="808" fill="#222" stroke="none" font-size="15">Recolhe o elevador, para e cede passagem. A articulação ajuda a</text>
+<text x="900" y="827" fill="#222" stroke="none" font-size="15">manter as quatro rodas no chão.</text>
+<text x="900" y="853" fill="#222" stroke="none" font-size="15" font-weight="bold">O que o torna diferente?</text>
+<text x="900" y="872" fill="#222" stroke="none" font-size="15">É o único que também retira o cheiro.</text>
+<path d="M40 935H1360" stroke="#ccc"/>
+<text x="40" y="962" fill="#222" stroke="none" font-weight="bold">Contas: 67 kg | tomba de lado a 43° (25° com uma cabra de 50 kg em cima) | 195 W a subir 15° a 0,5 m/s | 8 h gastam 499 de 560 Wh úteis</text>
+<text x="40" y="988" fill="#222" stroke="none" font-size="14">Medidas, massas e potências são suposições de partida. As duas vistas estão à mesma escala.</text>
+<circle cx="447" cy="395" r="12" fill="#222" stroke="none"/><text x="447" y="400" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+<path d="M549 280L529 317" stroke="#222" stroke-width="1.2"/>
+<circle cx="549" cy="280" r="12" fill="#222" stroke="none"/><text x="549" y="285" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="291" cy="446" r="12" fill="#222" stroke="none"/><text x="291" y="451" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">3</text>
+<path d="M345 392L345 426" stroke="#222" stroke-width="1.2"/>
+<circle cx="345" cy="392" r="12" fill="#222" stroke="none"/><text x="345" y="397" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">4</text>
+<path d="M185 266L221 266" stroke="#222" stroke-width="1.2"/>
+<circle cx="185" cy="266" r="12" fill="#222" stroke="none"/><text x="185" y="271" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">5</text>
+<path d="M291 229L260 230" stroke="#222" stroke-width="1.2"/>
+<circle cx="291" cy="229" r="12" fill="#222" stroke="none"/><text x="291" y="234" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">6</text>
+<path d="M73 484L73 525" stroke="#222" stroke-width="1.2"/>
+<circle cx="73" cy="484" r="12" fill="#222" stroke="none"/><text x="73" y="489" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">7</text>
+<path d="M107 368L131 399" stroke="#222" stroke-width="1.2"/>
+<circle cx="107" cy="368" r="12" fill="#222" stroke="none"/><text x="107" y="373" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">8</text>
+<circle cx="1134" cy="335" r="12" fill="#222" stroke="none"/><text x="1134" y="340" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+<path d="M1239 287L1239 321" stroke="#222" stroke-width="1.2"/>
+<circle cx="1239" cy="287" r="12" fill="#222" stroke="none"/><text x="1239" y="292" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="943" cy="372" r="12" fill="#222" stroke="none"/><text x="943" y="377" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">3</text>
+<path d="M1035 287L1035 321" stroke="#222" stroke-width="1.2"/>
+<circle cx="1035" cy="287" r="12" fill="#222" stroke="none"/><text x="1035" y="292" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">4</text>
+<path d="M977 277L957 325" stroke="#222" stroke-width="1.2"/>
+<circle cx="977" cy="277" r="12" fill="#222" stroke="none"/><text x="977" y="282" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="822" cy="376" r="12" fill="#222" stroke="none"/><text x="822" y="381" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">8</text>
+</svg>

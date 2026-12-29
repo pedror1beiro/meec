@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" font-family="Arial, sans-serif" font-size="16" fill="none" stroke="#222" stroke-width="2">
+<rect width="1400" height="780" fill="#fff" stroke="none"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222" stroke="none"/></marker></defs>
+<text x="40" y="38" font-size="24" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Lançador de duas rodas</text>
+<text x="40" y="63" font-size="15" fill="#666" stroke="none" text-anchor="start">Percurso de uma bola, visto em corte. Cada cheiro tem o seu, completo: depósito, disco, tubo, rodas e cano.</text>
+<path d="M40 500L110 420H560L640 500" stroke="#7c8f5a" stroke-width="4"/>
+<text x="480" y="446" font-size="14" fill="#5d6e3e" stroke="none" text-anchor="start">carapaça</text>
+<rect x="195" y="384" width="150" height="34" rx="6" fill="#ddd"/>
+<path d="M85 460H243V530L228 578H192L85 530Z" fill="#dcd3ef"/>
+<circle cx="210" cy="650" r="76" fill="#f4f4f4"/>
+<path d="M270 650V400Q270 340 312 298L362 248" stroke-width="32"/>
+<path d="M270 650V400Q270 340 312 298L362 248" stroke="#fff" stroke-width="28"/>
+<path d="M432 178L492 118" stroke-width="32"/>
+<path d="M432 178L492 118" stroke="#fff" stroke-width="28"/>
+<circle cx="210" cy="650" r="60" fill="#ffe3a3"/><circle cx="210" cy="650" r="5" fill="#222"/>
+<circle cx="270.0" cy="650.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="210.0" cy="590.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="167.6" cy="607.6" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="150.0" cy="650.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="167.6" cy="692.4" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="210.0" cy="710.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="252.4" cy="692.4" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="626.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="602.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="578.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="554.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="530.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="506.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="482.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="458.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="434.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.0" cy="410.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="270.6" cy="385.9" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="276.1" cy="357.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="286.1" cy="332.5" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="301.1" cy="310.1" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="320.0" cy="290.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="337.0" cy="273.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="354.0" cy="256.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="108.0" cy="518.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="132.0" cy="522.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="156.0" cy="530.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="180.0" cy="540.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="204.0" cy="545.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="222.0" cy="526.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="120.0" cy="498.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="144.0" cy="500.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="168.0" cy="508.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="192.0" cy="518.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="210.0" cy="502.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="228.0" cy="488.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="108.0" cy="478.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="133.0" cy="476.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="158.0" cy="484.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="183.0" cy="494.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="205.0" cy="478.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="198.0" cy="566.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="216.0" cy="562.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="365" cy="175" r="38" fill="#cfdcf5"/><circle cx="365" cy="175" r="5" fill="#222"/><path d="M388 160A28 28 0 0 0 347 154" marker-end="url(#a)"/>
+<circle cx="435" cy="245" r="38" fill="#cfdcf5"/><circle cx="435" cy="245" r="5" fill="#222"/><path d="M460 258A28 28 0 0 1 419 267" marker-end="url(#a)"/>
+<circle cx="400.0" cy="210.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<circle cx="456.0" cy="154.0" r="11" fill="#b9a2dc" stroke-width="1.5"/>
+<rect x="455" y="112" width="14" height="14" fill="#f3c7bd" transform="rotate(45 462 119)"/><rect x="484" y="141" width="14" height="14" fill="#f3c7bd" transform="rotate(45 491 148)"/>
+<path d="M506 104Q560 60 640 78" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<path d="M186 668A30 30 0 0 0 234 668" marker-end="url(#a)"/>
+<path d="M60 560L100 528" stroke="#666" stroke-width="1.5"/><circle cx="60" cy="560" r="13" fill="#222" stroke="none"/><text x="60" y="565" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>1</text>
+<path d="M110 700L160 680" stroke="#666" stroke-width="1.5"/><circle cx="110" cy="700" r="13" fill="#222" stroke="none"/><text x="110" y="705" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>2</text>
+<path d="M330 520L287 520" stroke="#666" stroke-width="1.5"/><circle cx="330" cy="520" r="13" fill="#222" stroke="none"/><text x="330" y="525" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>3</text>
+<path d="M500 290L468 264" stroke="#666" stroke-width="1.5"/><circle cx="500" cy="290" r="13" fill="#222" stroke="none"/><text x="500" y="295" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>4</text>
+<path d="M540 180L502 154" stroke="#666" stroke-width="1.5"/><circle cx="540" cy="180" r="13" fill="#222" stroke="none"/><text x="540" y="185" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>5</text>
+<path d="M390 401L347 401" stroke="#666" stroke-width="1.5"/><circle cx="390" cy="401" r="13" fill="#222" stroke="none"/><text x="390" y="406" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>6</text>
+<text x="720" y="120" font-size="20" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Como funciona</text>
+<circle cx="734" cy="174" r="13" fill="#222" stroke="none"/><text x="734" y="179" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>1</text>
+<text x="760" y="175" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Depósito</text>
+<text x="760" y="195" font-size="15" fill="#222" stroke="none" text-anchor="start">300 bolas de cada cheiro; um braço mexe-as para não prenderem</text>
+<circle cx="734" cy="232" r="13" fill="#222" stroke="none"/><text x="734" y="237" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>2</text>
+<text x="760" y="233" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Disco com covas</text>
+<text x="760" y="253" font-size="15" fill="#222" stroke="none" text-anchor="start">roda uma cova e empurra a coluna uma bola para cima</text>
+<circle cx="734" cy="290" r="13" fill="#222" stroke="none"/><text x="734" y="295" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>3</text>
+<text x="760" y="291" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Tubo sempre cheio</text>
+<text x="760" y="311" font-size="15" fill="#222" stroke="none" text-anchor="start">ao entrar uma bola em baixo, sai uma em cima</text>
+<circle cx="734" cy="348" r="13" fill="#222" stroke="none"/><text x="734" y="353" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>4</text>
+<text x="760" y="349" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Duas rodas a girar</text>
+<text x="760" y="369" font-size="15" fill="#222" stroke="none" text-anchor="start">apertam a bola e atiram-na; mais rotação, mais longe</text>
+<circle cx="734" cy="406" r="13" fill="#222" stroke="none"/><text x="734" y="411" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>5</text>
+<text x="760" y="407" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Sensor à saída</text>
+<text x="760" y="427" font-size="15" fill="#222" stroke="none" text-anchor="start">confirma que a bola saiu e mede a velocidade</text>
+<circle cx="734" cy="464" r="13" fill="#222" stroke="none"/><text x="734" y="469" font-size="14" fill="#fff" stroke="none" text-anchor="middle" font-weight='bold'>6</text>
+<text x="760" y="465" font-size="16" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Torre</text>
+<text x="760" y="485" font-size="15" fill="#222" stroke="none" text-anchor="start">aponta para o lado; o cano está fixo a 45°</text>
+<path d="M720 510H1360" stroke="#ccc"/>
+<text x="720" y="545" font-size="20" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>Números</text>
+<text x="720" y="578" font-size="15" fill="#222" stroke="none" text-anchor="start">Bola</text>
+<text x="1000" y="578" font-size="15" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>17 mm e 5 g</text>
+<text x="720" y="606" font-size="15" fill="#222" stroke="none" text-anchor="start">Velocidade de saída</text>
+<text x="1000" y="606" font-size="15" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>3,7 m/s a 2 m; 6,6 m/s a 5 m</text>
+<text x="720" y="634" font-size="15" fill="#222" stroke="none" text-anchor="start">Rotação das rodas (Ø 60 mm)</text>
+<text x="1000" y="634" font-size="15" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>1300 a 2350 rpm</text>
+<text x="720" y="662" font-size="15" fill="#222" stroke="none" text-anchor="start">Força para acelerar a bola</text>
+<text x="1000" y="662" font-size="15" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>5 N</text>
+<text x="720" y="690" font-size="15" fill="#222" stroke="none" text-anchor="start">Peso da coluna de bolas</text>
+<text x="1000" y="690" font-size="15" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>1,3 N</text>
+<text x="720" y="718" font-size="15" fill="#222" stroke="none" text-anchor="start">Velocidade perdida por tiro</text>
+<text x="1000" y="718" font-size="15" fill="#222" stroke="none" text-anchor="start" font-weight='bold'>5%, reposta entre tiros</text>
+<text x="40" y="765" font-size="14" fill="#666" stroke="none" text-anchor="start">Desenho de princípio, sem escala. Medidas e massas são suposições de partida.</text>
+</svg>

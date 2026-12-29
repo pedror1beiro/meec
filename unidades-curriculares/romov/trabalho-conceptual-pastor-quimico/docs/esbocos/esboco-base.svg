@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" font-family="Arial, sans-serif" font-size="16" fill="none" stroke="#222" stroke-width="2">
+<rect width="1200" height="860" fill="#fff" stroke="none"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666" stroke="none"/></marker></defs>
+<g fill="#222" stroke="none"><text x="40" y="40" font-size="24" font-weight="bold">Pastor Químico: esboço base (versão 0, para alterar)</text>
+<text x="40" y="66" fill="#666">Medidas aproximadas, por confirmar com os cálculos</text>
+<text x="190" y="104" font-size="19" font-weight="bold">Vista de lado</text><text x="830" y="104" font-size="19" font-weight="bold">Vista de cima</text></g>
+<!-- lado -->
+<path d="M30 560H590"/><path d="M40 572l10-12M100 572l10-12M160 572l10-12M220 572l10-12M280 572l10-12M340 572l10-12M400 572l10-12M460 572l10-12M520 572l10-12" stroke="#999"/>
+<rect x="130" y="380" width="360" height="100" rx="12" fill="#e9eef2"/>
+<rect x="274" y="424" width="72" height="50" fill="#ffe3a3" stroke-dasharray="5 4"/>
+<rect x="142" y="308" width="100" height="72" rx="6" fill="#cfe8cf"/>
+<path d="M142 366L85 400V500" stroke-width="7" stroke="#4b8b4b"/>
+<g fill="#4b8b4b" stroke="none"><circle cx="85" cy="554" r="6"/><circle cx="45" cy="554" r="6"/></g>
+<path d="M85 508V540" stroke="#4b8b4b" stroke-dasharray="4 4"/>
+<path d="M330 380V150" stroke-width="5"/><rect x="312" y="172" width="44" height="26" rx="4" fill="#cfdcf5"/><rect x="314" y="134" width="32" height="14" rx="6" fill="#ddd"/>
+<rect x="434" y="350" width="34" height="30" rx="6" fill="#cfdcf5"/>
+<path d="M490 430H514"/><rect x="514" y="395" width="16" height="70" rx="8" fill="#f3c7bd"/>
+<g fill="#fff"><circle cx="190" cy="480" r="80"/><circle cx="430" cy="480" r="80"/></g><g fill="#ddd"><circle cx="190" cy="480" r="20"/><circle cx="430" cy="480" r="20"/></g>
+<!-- cima -->
+<g transform="translate(700 0)">
+<rect x="20" y="280" width="360" height="160" rx="12" fill="#e9eef2"/>
+<g fill="#fff"><rect x="0" y="220" width="160" height="56" rx="8"/><rect x="240" y="220" width="160" height="56" rx="8"/><rect x="0" y="444" width="160" height="56" rx="8"/><rect x="240" y="444" width="160" height="56" rx="8"/></g>
+<rect x="164" y="318" width="72" height="84" fill="#ffe3a3" stroke-dasharray="5 4"/>
+<rect x="32" y="286" width="100" height="70" rx="6" fill="#cfe8cf"/><rect x="32" y="364" width="100" height="70" rx="6" fill="#dcd3ef"/>
+<path d="M32 321L-25 352M32 399L-25 368" stroke-width="6" stroke="#4b8b4b"/>
+<g fill="#4b8b4b" stroke="none"><circle cx="-25" cy="360" r="8"/><circle cx="-65" cy="360" r="6"/></g>
+<circle cx="220" cy="360" r="11" fill="#cfdcf5"/><rect x="324" y="343" width="34" height="34" rx="8" fill="#cfdcf5"/>
+<path d="M380 360H404"/><rect x="404" y="300" width="16" height="120" rx="8" fill="#f3c7bd"/>
+<path d="M428 360H466" stroke-width="3" marker-end="url(#a)"/><text x="424" y="342" fill="#222" stroke="none">frente</text>
+</g>
+<!-- cotas -->
+<g stroke="#666" stroke-width="1.5"><path d="M112 602H508" marker-start="url(#a)" marker-end="url(#a)"/><path d="M565 136V558" marker-start="url(#a)" marker-end="url(#a)"/><path d="M310 484V558" marker-start="url(#a)" marker-end="url(#a)"/><path d="M702 532H1098" marker-start="url(#a)" marker-end="url(#a)"/><path d="M1182 222V498" marker-start="url(#a)" marker-end="url(#a)"/></g>
+<g fill="#444" stroke="none"><text x="286" y="622">1,0 m</text><text x="574" y="340">1,1 m</text><text x="878" y="552">1,0 m</text><text x="1150" y="526">0,7 m</text><text x="317" y="528" font-size="14">0,2 m</text></g>
+<!-- números -->
+<g id="n" font-size="15" font-weight="bold" text-anchor="middle">
+<g fill="#222" stroke="none"><circle cx="192" cy="344" r="13"/><circle cx="60" cy="430" r="13"/><circle cx="310" cy="449" r="13"/><circle cx="190" cy="480" r="13"/><circle cx="386" cy="185" r="13"/><circle cx="451" cy="330" r="13"/><circle cx="370" cy="141" r="13"/><circle cx="545" cy="430" r="13"/>
+<circle cx="782" cy="321" r="13"/><circle cx="782" cy="399" r="13"/><circle cx="655" cy="335" r="13"/><circle cx="890" cy="380" r="13"/><circle cx="780" cy="248" r="13"/><circle cx="920" cy="330" r="13"/><circle cx="1041" cy="325" r="13"/><circle cx="1112" cy="284" r="13"/></g>
+<g fill="#fff" stroke="none"><text x="192" y="349">1</text><text x="60" y="435">2</text><text x="310" y="454">3</text><text x="190" y="485">4</text><text x="386" y="190">5</text><text x="451" y="335">6</text><text x="370" y="146">7</text><text x="545" y="435">8</text>
+<text x="782" y="326">1</text><text x="782" y="404">1</text><text x="655" y="340">2</text><text x="890" y="385">3</text><text x="780" y="253">4</text><text x="920" y="335">5</text><text x="1041" y="330">6</text><text x="1112" y="289">8</text></g></g>
+<!-- legenda -->
+<g fill="#222" stroke="none"><text x="40" y="670" font-size="19" font-weight="bold">Legenda</text>
+<text x="40" y="700">1  Dois depósitos separados, um por cheiro</text><text x="40" y="728">2  Doseador: a marca cai atrás, ao centro</text><text x="40" y="756">3  Bateria, em baixo e ao meio</text><text x="40" y="784">4  Quatro rodas motrizes, 0,4 m de diâmetro</text>
+<text x="420" y="700">5  Câmaras (cor e térmica): cabras</text><text x="420" y="728">6  LiDAR: obstáculos</text><text x="420" y="756">7  Antena GNSS: posição</text><text x="420" y="784">8  Para-choques arredondado</text>
+<text x="780" y="670" font-size="19" font-weight="bold">Para vocês decidirem</text><text x="780" y="700">A)  A marca cai atrás, ao lado ou à frente?</text><text x="780" y="728">B)  Um só tubo mistura os dois cheiros?</text><text x="780" y="756">C)  E se uma cabra bater ou subir para cima?</text><text x="780" y="784">D)  O que o torna diferente dos outros?</text></g>
+</svg>
