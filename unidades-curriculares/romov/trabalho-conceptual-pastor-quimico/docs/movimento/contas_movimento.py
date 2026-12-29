@@ -111,7 +111,7 @@ if __name__ == "__main__":
     from matplotlib.patches import Rectangle
     plt.rcParams.update({"font.family": "Arial", "font.size": 10, "text.color": "#191919"})
     AZ, LA, AQ, CI = "#257de0", "#f47230", "#00b894", "#666666"; vg = lambda t: t.replace(".", ",")
-    fig, ax = plt.subplots(1, 3, figsize=(12, 3.7), gridspec_kw=dict(width_ratios=(1, 1.15, 1.15)))
+    fig, ax = plt.subplots(1, 3, figsize=(9.4, 3.4), gridspec_kw=dict(width_ratios=(1, 1.15, 1.15)))
     a = ax[0]; a.set_aspect("equal"); a.axis("off"); a.set_title("a) Rodar no lugar", loc="left", fontweight="bold", fontsize=11)
     a.add_patch(Rectangle((-.45, -.26), .9, .52, fc="#e9eef2", ec="#191919"))
     for x in (-E / 2, E / 2):
@@ -122,8 +122,8 @@ if __name__ == "__main__":
     a.plot(0, 0, "o", color="#191919"); a.text(0, .06, "centro", ha="center", fontsize=9)
     a.text(0, -.86, "azul: a roda empurra\nlaranja: a roda é arrastada de lado", ha="center", fontsize=9); a.set_xlim(-.8, .8); a.set_ylim(-.9, .75)
     a = ax[1]; a.set_title("b) Voltar à linha da cerca", loc="left", fontweight="bold", fontsize=11)
-    for (c, l), cor, tr in zip(linhas.items(), (LA, AZ, AQ), ("--", "-", ":")): a.plot(l[:, 0], l[:, 1], color=cor, ls=tr, lw=2, label=vg(f"derrapagem real {c:.1f}") + (" (a prevista)" if c == CHI else ""))
-    a.axhline(0, color=CI, lw=.8); a.set_xlabel("distância andada (m)"); a.set_ylabel("distância à linha (m)"); a.legend(frameon=False, fontsize=9)
+    for (c, l), cor, tr in zip(linhas.items(), (LA, AZ, AQ), ("--", "-", ":")): a.plot(l[:, 0], l[:, 1], color=cor, ls=tr, lw=2, label=vg(f"{c:.1f}") + (" (prevista)" if c == CHI else ""))
+    a.axhline(0, color=CI, lw=.8); a.set_xlabel("distância andada (m)"); a.set_ylabel("distância à linha (m)"); a.legend(frameon=False, fontsize=9, title="derrapagem real", title_fontsize=9)
     a = ax[2]; a.set_title("c) Debaixo das oliveiras, sem GNSS", loc="left", fontweight="bold", fontsize=11)
     xs = (np.arange(len(casos["só odometria e IMU"])) + 1) * V * .2
     for (k, er), cor, tr in zip(casos.items(), (LA, AZ), ("--", "-")): a.plot(xs, p95(er[:, :, 0], er[:, :, 1]), color=cor, ls=tr, lw=2, label=k)
@@ -131,4 +131,4 @@ if __name__ == "__main__":
     a.set_xlim(20, 100); a.set_ylim(0, 3.2); a.set_xlabel("posição ao longo da cerca (m)"); a.set_ylabel("erro de posição, percentil 95 (m)"); a.legend(frameon=False, fontsize=9, loc="upper right")
     from matplotlib.ticker import FuncFormatter
     for a in ax[1:]: a.spines[["top", "right"]].set_visible(False); a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: vg(f"{v:.2g}" if abs(v) > 1e-9 else "0")))
-    fig.tight_layout(); fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "movimento.png"), dpi=150)
+    fig.tight_layout(); fig.savefig(os.path.join(os.path.dirname(os.path.abspath(__file__)), "movimento.png"), dpi=220)

@@ -60,21 +60,18 @@ Teste (figura b): rodas mal calibradas em 8% e vento lateral constante de 3 m/s,
 | Com correção, a partir do 5.º | menos de 0,5 m |
 | Com correção, a partir do 10.º | cerca de 0,37 m |
 
-Por isso, cada cano dá cerca de **10 tiros de acerto** no início do dia, para sítios da cerca que vão ser marcados de qualquer forma. Este erro é só do lançador: não inclui a localização nem o rolar da bola.
+Por isso, cada cano dá cerca de **10 tiros de acerto** no início do dia, para terra batida. Este erro é só do lançador: não inclui a localização nem o rolar da bola.
 
 ### E se a bola não se vir na erva?
 
-**Assumimos que muitas vezes não se vê:** tem 17 mm e a cor da terra. A tabela de cima só vale para tiros em que se vê a queda. Há duas soluções, **por escolher**:
+**Assumimos que muitas vezes não se vê:** tem 17 mm e a cor da terra. **Decidido pelo Francisco: acertar em chão limpo.**
 
-| | A. Acertar em chão limpo | B. Ver a bola no ar |
-|---|---|---|
-| Como | No início do dia, lança cerca de 10 bolas por cano para terra batida, onde se veem, e guarda a correção. Depois, o sensor à saída mede a velocidade de cada bola e o robô acerta a rotação | A câmara segue a bola durante o voo e calcula onde ela vai cair. Bola de cor viva |
-| Peças novas | Nenhuma | Câmara rápida virada para o tiro |
-| Corrige as rodas | Sim | Sim |
-| Corrige o vento | Só o que havia no acerto; repete-se se mudar | Sim, em cada tiro |
-| Ponto fraco | Precisa de um sítio limpo. A 4 m, 5 m/s de vento que não estava lá desviam 0,22 m de lado ou 0,43 m de frente | A bola tem cerca de 8 píxeis a 4 m (1920 píxeis para 60°) e pode perder-se contra o fundo |
+1. No início do dia, o robô lança cerca de 10 bolas por cano para terra batida, onde a câmara as vê, e guarda a correção. A tabela de cima vale para estes tiros.
+2. Durante o dia, o sensor à saída mede a velocidade de cada bola e o robô acerta a rotação.
 
-Nenhuma das duas vê a bola a rolar depois de cair.
+Não leva peças novas. **Ponto fraco:** precisa de um sítio limpo e só corrige o vento que havia no acerto. A 4 m, 5 m/s de vento novo desviam 0,22 m de lado ou 0,43 m de frente. Se o vento mudar, repete-se o acerto. A bola a rolar depois de cair também não se vê.
+
+**Alternativa rejeitada:** seguir a bola no ar com uma câmara rápida. Corrigia o vento em cada tiro, mas a 4 m a bola tem só cerca de 8 píxeis.
 
 ## O que pode falhar
 

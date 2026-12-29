@@ -13,12 +13,11 @@ Porquê marcas e não libertar cheiro para o ar: uma nuvem desaparece em segundo
 As fases 1 a 4 estão adiantadas: já há requisitos, robô, contas e simulação. **Não entram mais funcionalidades nem simulações.**
 
 **Falta:**
-- [ ] Escolher como o lançador se corrige quando a bola não se vê na erva ([opções](lancador/lancador.md))
 - [ ] O Pedro validar as decisões
 - [ ] Decidir quem é a pessoa A e a pessoa B
 - [ ] Ler completos os artigos marcados como "resumo" ou "excerto" antes de os citar
 - [ ] Confirmar com o professor a língua, se o template pode ser compactado e se as referências contam nas 8 páginas
-- [ ] Aprovar a estrutura das 8 páginas e escrever
+- [ ] Rever a [primeira versão do relatório](../relatorio/Pastor_Quimico.pdf), com as palavras dos dois
 
 ## Decisões tomadas
 
@@ -30,7 +29,7 @@ As fases 1 a 4 estão adiantadas: já há requisitos, robô, contas e simulaçã
 | Cheiro | Dois, alternados: um inspirado no de tigre e um segundo, por testar em cabras |
 | Robô | Um UGV de quatro rodas motrizes, que vira como um tanque; drone e lagartas rejeitados |
 | Comportamento | Faz a cerca base e depois acompanha a cabra mais próxima da linha |
-| Lançador | Duas rodas a girar, cano fixo a 45°; o robô para para lançar |
+| Lançador | Duas rodas a girar, cano fixo a 45°; o robô para para lançar e acerta o tiro em chão limpo |
 | Debaixo das oliveiras | Fica na clareira, com GNSS, e lança para lá |
 
 ## Quem faz o quê
@@ -66,22 +65,18 @@ Está feita e fechada. Resultados e limites no [README da simulação](../simula
 
 ## As 8 páginas
 
-Distribuição inicial. **Vai ser revista:** a nova estrutura espera aprovação.
+Estrutura aprovada a 29 de dezembro. As referências estão incluídas nas 8.
 
-| Secção | Pág. | Quem |
+| Pág. | Conteúdo | Quem revê |
 |---|---|---|
-| Problema, conceito e requisitos | 1 | Ambos |
-| O que já existe e alternativas rejeitadas | 1 | Ambos |
-| Plataforma: locomoção, energia, doseador | 2 | A |
-| Perceção, localização e arquitetura | 1 | B |
-| Modelo do cheiro e decisão do robô | 1,25 | B |
-| Simulação e resultados | 1 | B |
-| Falhas, segurança e bem-estar animal | 0,5 | A |
-| Conclusão | 0,25 | Ambos |
-
-**Figuras essenciais:** conceito, arquitetura, robô com cinemática, mapa da cerca com vento, gráfico das estratégias.
-
-A simulação pesa mais no lado B; quando a plataforma estiver fechada, A ajuda nas experiências e nas figuras.
+| 1 | Problema, conceito e requisitos | Ambos |
+| 2 | O que já existe, cheiro e alternativas | Ambos |
+| 3 | O robô | A |
+| 4 | Movimento e localização | A e B |
+| 5 | Lançador | A |
+| 6 | Perceção, arquitetura e decisão | B |
+| 7 | Simulação e resultados | B |
+| 8 | Falhas, segurança, bem-estar, conclusão e referências | Ambos |
 
 ## Riscos
 

@@ -25,14 +25,14 @@ Os mais frágeis são R1 (não há dados de alcance) e R5 (falta escolher o terr
 
 | N.º | Resultado | Cumpre? |
 |---|---|---|
-| R1 | 283 marcas a 4 m; a cerca base fica pronta em cerca de 40 min | Sim, depois da primeira volta |
+| R1 | 283 marcas a 4 m; a cerca base fica pronta em cerca de 1 h, com 4 s de paragem por tiro | Sim, depois da primeira volta |
 | R2 | Cerca de 19% das tentativas encontram uma marca com mais de 5 h | **Em parte:** o robô não vê todas as cabras |
 | R3 | Leva 3 kg | Sim |
 | R4 | Um depósito, um tubo e um cano por cheiro | Sim, no desenho |
 | R5 | 196 W a subir 15°; tomba a 41° | Sim |
 | R6 | Sobe cerca de 0,065 m; 0,22 m livres | Sim, à justa |
 | R7 | Gasta 793 de 960 Wh úteis | Sim, com 17% de folga |
-| R8 | Com GNSS: 0,34 m em 95% das marcas, sem contar com o rolar da bola. Sem GNSS: deixa de lançar ao fim de 7 m ([contas](../movimento/movimento.md)) | Sim, lançando das clareiras e depois de [acertar o tiro](../lancador/lancador.md); falta escolher como corrigir quando a bola não se vê, e medir quanto rola e o efeito das rajadas |
+| R8 | Com GNSS: 0,34 m em 95% das marcas, sem contar com o rolar da bola. Sem GNSS: deixa de lançar ao fim de 7 m ([contas](../movimento/movimento.md)) | Sim, lançando das clareiras e depois de [acertar o tiro](../lancador/lancador.md); falta medir quanto rola a bola e o efeito das rajadas |
 | R9 | Câmara até cerca de 40 m; para-choques; tomba a 27° com cabra em cima | Sim, no papel |
 | R10 | O cheiro ocupa cerca de 3% do campo com 2 m de alcance, e 14% com 10 m | Sim |
 

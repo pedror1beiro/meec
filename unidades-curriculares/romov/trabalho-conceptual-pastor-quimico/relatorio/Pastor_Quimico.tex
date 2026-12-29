@@ -1,0 +1,249 @@
+% Relatório do Pastor Químico: versão compacta do template LSA (o original está em Modelo_LaSET.tex)
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,fancyhdr,caption,wrapfig,enumitem,placeins,etoolbox}
+\usepackage[a4paper,top=22mm,bottom=20mm,left=21mm,right=21mm,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{Figuras/}{../docs/movimento/}{../simulacao/}}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{3pt plus 1pt}\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{8pt plus 2pt}\setlength{\floatsep}{8pt plus 2pt}\setlength{\intextsep}{8pt plus 2pt}
+\makeatletter\renewcommand\section{\@startsection{section}{1}{0pt}{8pt plus 2pt}{3pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{5pt plus 1pt}{1pt}{\normalsize\bfseries}}\makeatother
+\linespread{1.07}\renewcommand{\arraystretch}{1.12}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\s}{\,(S)}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Pastor Químico}\fancyhead[R]{\small Robótica Móvel}\fancyfoot[C]{\thepage}
+
+\apptocmd{\thebibliography}{\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}{}{}
+
+\begin{document}
+\input{Outros/Capa_Pastor_Quimico.tex}
+\setcounter{page}{1}
+
+\section{Problema, conceito e requisitos}
+
+Manter cabras num olival exige uma vedação, um pastor ou uma coleira em cada animal. Uma vedação é difícil de mudar de sítio, o pastor não está sempre presente e as coleiras usam choques elétricos. Este trabalho estuda outra hipótese: \textbf{um robô que contém o rebanho com uma linha de marcas de cheiro no chão}.
+
+O Pastor Químico é um veículo terrestre de quatro rodas que lança bolas de argila com cheiro. Primeiro põe uma linha completa à volta do campo. Depois comporta-se como um cão pastor: acompanha a cabra que está mais perto da linha e reforça o cheiro à frente dela (Figura~\ref{fig:mapa}). O cenário é de 40 cabras em 8\,ha de olival e mato, durante 8\,h por dia.
+
+\begin{figure}[h]\centering\includegraphics[width=.8\textwidth]{mapa.png}
+\caption{A ideia, em três momentos de um dia simulado: o robô (quadrado) anda por fora, fecha a linha com dois cheiros alternados e depois reforça-a.}\label{fig:mapa}\end{figure}
+
+O maior problema de um cheiro é a \textbf{habituação}: quanto mais as cabras o encontram sem perigo real, menos lhe ligam. A pergunta do trabalho é, por isso:
+
+\begin{quote}\itshape Como conter o rebanho com o mínimo de cheiro, antes que as cabras deixem de lhe ligar?\end{quote}
+
+O trabalho é conceptual: as contas e a simulação dizem se a ideia é coerente, não provam que funciona no campo. Os valores marcados com (S) são suposições nossas. A Tabela~\ref{tab:req} resume os requisitos e o que a versão final atinge.
+
+\begin{table}[h]\centering\small
+\caption{Requisitos e resultado da versão final.}\label{tab:req}
+\begin{tabularx}{\textwidth}{@{}l>{\hsize=1.1\hsize}Y>{\hsize=.9\hsize}Yl@{}}\toprule
+ & Requisito & Resultado & Cumpre\\\midrule
+R1 & Cerca de 1131\,m, com marcas a 4\,m ou menos\s & 283 marcas; pronta em cerca de 1\,h & Sim\\
+R2 & Junto às cabras, renovar as marcas em 5\,h & 19\% das tentativas em marcas mais velhas & Em parte\\
+R3 & Cheiro para 8\,h: 3\,kg, com 5\,g por marca\s & Pior de 120 dias simulados: 2,6\,kg & Sim\\
+R4 & Dois cheiros, com menos de 1\% de mistura\s & Um percurso completo por cheiro & No desenho\\
+R5 & Subir 15° e não tombar de lado até 30°\s & 196\,W a 0,5\,m/s; tomba a 41° & Sim\\
+R6 & Passar obstáculos de 0,06\,m & Limite de 0,065\,m, com atrito 0,6\s & À justa\\
+R7 & 8\,h, acabando com 20\% de bateria\s & Gasta 793 de 960\,Wh úteis & Sim\\
+R8 & Marca a 0,5\,m ou menos do alvo\s & 0,34\,m a 4\,m, com GNSS e tiro acertado & Falta medir\\
+R9 & Ver cabras a 20\,m e parar ao contacto & Câmara até 40\,m\s; para-choques & No papel\\
+R10 & Metade do campo sem cheiro\s & O cheiro ocupa 3 a 14\% & Sim\\\bottomrule
+\end{tabularx}\end{table}
+
+O espaço de 4\,m entre marcas supõe que cada uma se sente a 2\,m. Não encontrámos medições desse alcance, por isso R1 é o requisito mais frágil. Em R8 falta medir quanto a bola rola depois de cair.
+
+\section{O que já existe e o que propomos}
+
+A Tabela~\ref{tab:arte} compara as soluções mais próximas que encontrámos.
+
+\begin{table}[h]\centering\small
+\caption{Soluções existentes.}\label{tab:arte}
+\begin{tabularx}{\textwidth}{@{}>{\hsize=.62\hsize}Y>{\hsize=1.25\hsize}Y>{\hsize=1.13\hsize}Y@{}}\toprule
+Solução & O que se sabe & Limite\\\midrule
+Coleira com som e choque~\cite{wilms2025} & Eficácia de 90,8\% e 100\% em dois períodos de ensaio com 20 cabras & Uma coleira de 505\,g por animal; choque; falhas de GPS\\
+Robôs pastores~\cite{quadrupede2024,shepherding2019} & Movem o rebanho com a sua presença & Não deixam barreira; num ensaio, as ovelhas passaram de fugir a 60\,m para fugir a 10\,m\\
+Cerca de cheiro para lobos, feita à mão~\cite{ausband2013} & 65\,km de urina e fezes; quase sem travessias no primeiro ano & No segundo ano falhou; duas pessoas só renovavam 7,7\,km por dia\\
+Robô com vários dissuasores (patente)~\cite{patente2026} & Prevê pulverizar cheiros e trocá-los com frequência & Afasta pragas e predadores; não descreve conter um rebanho com marcas\\\bottomrule
+\end{tabularx}\end{table}
+
+A cerca de cheiro, o robô que liberta cheiros e a troca de cheiros já existem em separado. Não encontrámos um sistema que junte o que propomos: \textbf{(i)}~conter um rebanho com marcas no chão, sem coleiras; \textbf{(ii)}~lançá-las à distância; \textbf{(iii)}~guardar um mapa com a idade de cada uma; e \textbf{(iv)}~reforçar à frente da cabra que se aproxima. Os autores da cerca para lobos apontam a manutenção contínua como o que mais pode limitar a técnica~\cite{ausband2013}. É esse trabalho que entregamos ao robô.
+
+\textbf{Cheiro.} Em cabras, a melhor evidência que encontrámos é a do extrato de fezes de tigre: junto a um comedouro, atrasou a alimentação mais de 5\,h, e misturado com argila foi mais eficaz~\cite{murray2006}. O mesmo estudo mostra que o efeito diminui com o uso repetido. Propomos por isso uma versão sintética em argila, alternada com um segundo cheiro, ainda por testar em cabras. As 5\,h foram medidas num comedouro, não numa cerca.
+
+\textbf{Alternativas rejeitadas.} Um drone leva menos carga, voa pouco tempo e faz mais ruído. As lagartas gastam mais e estragam o solo ao virar. Dentro dos veículos de rodas comparámos três ideias: uma ``tartaruga'' que carimba o chão, um lançador e um robô que põe e recolhe cápsulas. A primeira suja os pneus com cheiro e a terceira só cobre 236\,m com 60 cápsulas. Escolhemos o lançador, com a carapaça da tartaruga.
+
+\clearpage
+\section{O robô}
+
+\begin{figure}[h]\centering\includegraphics[width=.94\textwidth]{robo.pdf}
+\caption{Versão final. 1:~depósitos dos dois cheiros; 2:~torre giratória com dois canos; 3:~bateria; 4:~rodas motrizes; 5:~câmaras e LiDAR; 6:~antena GNSS; 7:~carapaça; 8:~para-choques com sensor de toque.}\label{fig:robo}\end{figure}
+
+O robô (Figura~\ref{fig:robo}) tem quatro rodas motrizes de 0,4\,m e vira como um tanque. Isto dispensa motores de direção, mas gasta mais os pneus e o solo. A carapaça inclinada tapa as rodas e tira às cabras um apoio fácil para subir. O mastro põe as câmaras acima do mato. A bateria fica em baixo, para baixar o centro de massa. A Tabela~\ref{tab:robo} resume as medidas.
+
+\textbf{Estabilidade.} Com meia via de 0,34\,m e o centro de massa a 0,39\,m do chão, o robô parado tomba de lado a
+\begin{equation}\alpha=\arctan\frac{0{,}34}{0{,}39}\approx 41^\circ .\end{equation}
+Com uma cabra de 50\,kg em cima, o ângulo desce para 27°, ainda acima dos 15° de trabalho.
+
+\textbf{Potência.} Para uma massa $m=67{,}5$\,kg, atrito de rolamento de 0,1\s\ e rendimento de 60\%\s:
+\begin{equation}P=\frac{m\,g\,(\sin\theta+0{,}1\cos\theta)\,v}{0{,}6}\end{equation}
+A 0,5\,m/s são 55\,W no plano e 196\,W a subir 15°. O caso mais exigente para os motores não é a subida (12\,Nm por roda), nem rodar no lugar (18\,Nm), mas subir um degrau de 0,065\,m (24\,Nm). Escolhemos por isso motores com cerca de 30\,Nm de pico por roda.
+
+\textbf{Energia.} Num dia de 7,1\,km, um pouco acima da média simulada de 6,7\,km, o robô gasta 313\,Wh a andar e 480\,Wh nos sensores e no computador (60\,W durante 8\,h\s). O total de 793\,Wh cabe numa bateria de 1200\,Wh, com 20\% de reserva e 17\% de folga. \textbf{Cerca de 60\% da energia não vai para andar}: poupar na eletrónica rende mais do que aliviar o robô.
+
+\begin{table}[h]\centering\small
+\caption{Resumo da plataforma.}\label{tab:robo}
+\begin{tabular}{@{}llll@{}}\toprule
+Dimensões & $1{,}25\times0{,}80\times1{,}25$\,m & Velocidade & 0,5\,m/s\\
+Via / entre eixos & 0,68 / 0,70\,m & Bateria & 1200\,Wh\\
+Massa & 67,5\,kg & Carga de cheiro & 3\,kg (600 bolas)\\
+Altura livre & 0,22\,m & Motores & 4, com 30\,Nm de pico\\\bottomrule
+\end{tabular}\end{table}
+
+\clearpage
+\section{Movimento e localização}
+
+\textbf{Cinemática.} Como as rodas não viram, ao rodar são arrastadas de lado (Figura~\ref{fig:mov}a). O robô roda menos do que rodaria sem derrapar, como se fosse mais largo. Usar uma via efetiva $B_{ef}$ para representar isto é uma abordagem conhecida~\cite{mandow2007}. Com raio $r=0{,}20$\,m:
+\begin{equation}\omega_{dir,esq}=\frac{v\pm\omega\,B_{ef}/2}{r},\qquad B_{ef}=B+\frac{E^2}{B}=0{,}68+\frac{0{,}70^2}{0{,}68}=1{,}40\ \text{m}\end{equation}
+em que $B$ é a via e $E$ a distância entre eixos. A expressão de $B_{ef}$ é uma estimativa nossa: iguala o momento do empurrão das rodas ao do arrasto lateral, a rodar no lugar, com peso e atrito iguais nas quatro rodas. A via efetiva é 2,1 vezes a real. Sem a correção, pedir 90° daria só 44°. No terreno, o valor mede-se com voltas no lugar.
+
+\begin{figure}[h]\centering\includegraphics[width=\textwidth]{movimento.png}
+\caption{a)~Forças e arrasto ao rodar no lugar. b)~Regresso à linha a partir de 1\,m, para três derrapagens. c)~Erro de posição durante 40\,m sem GNSS (1000 simulações).}\label{fig:mov}\end{figure}
+
+\textbf{Seguir a cerca.} O robô anda numa linha paralela à cerca. Mede a distância a essa linha, $e$, e o ângulo em relação a ela, $\theta$, e corrige os dois:
+\begin{equation}\omega=-v\,(\kappa^2 e+2\kappa\,\theta),\qquad \kappa=1\ \text{m}^{-1}\end{equation}
+O primeiro termo puxa-o para a linha e o segundo endireita-o antes de lá chegar. O fator $2\kappa$ dá amortecimento crítico: o regresso mais rápido sem passar para o outro lado. De 1\,m de desvio, fica a menos de 5\,cm ao fim de 5\,m, mesmo que a derrapagem real seja 1,5 ou 2,5 (Figura~\ref{fig:mov}b).
+
+\textbf{Saber onde está.} Um filtro de Kalman estendido estima a posição e o rumo, $\mathbf{x}=(x,y,\theta)$. As rodas e a IMU servem para prever; o GNSS-RTK, com 2\,cm de erro\s, serve para corrigir:
+\begin{equation}\mathbf{P}^-=\mathbf{F}\mathbf{P}\mathbf{F}^{\!\top}+\mathbf{Q},\qquad \mathbf{K}=\mathbf{P}^-\mathbf{H}^{\!\top}(\mathbf{H}\mathbf{P}^-\mathbf{H}^{\!\top}+\mathbf{R})^{-1},\qquad \mathbf{x}=\mathbf{x}^-+\mathbf{K}(\mathbf{z}-\mathbf{H}\mathbf{x}^-)\end{equation}
+A incerteza $\mathbf{P}$ cresce em cada previsão e desce em cada correção. Debaixo de árvores, o RTK pode deixar de ser fiável~\cite{forvis2026}, e só fica a previsão. Com 3\% de erro na distância medida pelas rodas\s, o erro cresce com o caminho: em 30\,m são 0,9\,m de desvio-padrão, ou seja, cerca de 1,8\,m no percentil 95 (Figura~\ref{fig:mov}c).
+
+\textbf{Consequência para o desenho.} Quem tem de ficar debaixo da oliveira é a marca, não o robô. Ele anda pelas clareiras, onde tem GNSS, e lança dali. Se perder o sinal, deixa de lançar ao fim de 7\,m, quando o erro da marca chega ao limite de R8. Em olivais fechados, o LiDAR poderia usar os troncos como referência, o que fica como trabalho futuro.
+
+\clearpage
+\section{O lançador}
+
+\begin{wrapfigure}{r}{.42\textwidth}\centering\vspace{-10pt}
+\includegraphics[width=.40\textwidth]{lancador.pdf}
+\caption{Percurso da bola. 1:~depósito; 2:~disco com covas; 3:~tubo; 4:~rodas; 5:~sensor à saída; 6:~torre.}\label{fig:lan}\vspace{-8pt}\end{wrapfigure}
+
+\textbf{Mecanismo.} A bola tem 17\,mm e 5\,g. É atirada por duas rodas a girar em sentidos opostos, como nas máquinas de bolas de ténis (Figura~\ref{fig:lan}). Escolhemos este princípio, em vez de mola ou ar comprimido, porque a força muda só com a rotação, e aqui muda de tiro para tiro.
+
+O tubo está sempre cheio: o disco avança uma cova, entra uma bola em baixo e sai outra em cima. Cada cheiro tem o seu conjunto completo, para não se misturarem. A torre não dá a volta toda, por causa do mastro, e por isso o tubo pode ser flexível, sem junta rotativa.
+
+\textbf{Calcular o tiro.} Com o cano fixo a 45° e a saída a $h=0{,}90$\,m, a velocidade para cair à distância $d$, sem ar, é
+\begin{equation}v=d\sqrt{\frac{g}{d+h}}\end{equation}
+A 4\,m são 5,7\,m/s; com a resistência do ar são 5,8\,m/s. Com rodas de 30\,mm de raio e a bola a sair a 90\% da velocidade da borda\s, isto dá cerca de 2050\,rpm. O ângulo fixo poupa um motor, e um erro de 1° muda o alcance só 2\,cm.
+
+\textbf{Parar para lançar.} A andar a 0,5\,m/s, a bola levaria a velocidade do robô e cairia 0,5\,m mais à frente, num tiro de 4\,m. O robô para em cada tiro. Com 4\,s por paragem\s, isso custa $4\pm2$ passagens de cabras por dia na simulação.
+
+\textbf{Acertar o tiro.} Na erva, a bola pode não se ver. Por isso, no início do dia, o robô lança cerca de 10 bolas por cano para terra batida, onde a câmara as vê, e corrige 30\% do erro em cada tiro. Numa simulação com rodas mal calibradas em 8\% e vento lateral de 3\,m/s, o erro a 4\,m desceu de 1,0 para 0,37\,m (percentil 95). Durante o dia, o sensor à saída mede a velocidade de cada bola e o robô acerta a rotação. O vento que mudar depois não é corrigido: 5\,m/s de frente encurtam um tiro de 4\,m em 0,43\,m.
+
+\textbf{Erro total.} Supondo erros de 2,5\% na velocidade e 1° na mira\s, e somando a localização com GNSS, obtém-se o erro da Tabela~\ref{tab:tiro}. Fica abaixo do limite de R8, 0,5\,m, em todas as distâncias. O que manda é o tiro, não a localização. Estes valores não incluem o vento nem a bola a rolar.
+
+\begin{table}[h]\centering\small
+\caption{Tiro a cada distância. O erro é o valor abaixo do qual ficam 95\% das marcas, com GNSS.}\label{tab:tiro}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Distância & Velocidade & Rotação & Tempo no ar & Altura máxima & Erro da marca\\\midrule
+2\,m & 3,7\,m/s & 1300\,rpm & 0,8\,s & 1,2\,m & 0,16\,m\\
+3\,m & 4,8\,m/s & 1700\,rpm & 0,9\,s & 1,5\,m & 0,25\,m\\
+4\,m & 5,8\,m/s & 2050\,rpm & 1,0\,s & 1,7\,m & 0,34\,m\\
+5\,m & 6,6\,m/s & 2350\,rpm & 1,1\,s & 2,0\,m & 0,44\,m\\\bottomrule
+\end{tabular}\end{table}
+
+Num tiro mais curto, a bola sobe menos e acerta melhor. Por isso, com ramos ou vento, o robô prefere aproximar-se.
+
+\clearpage
+\section{Perceção, arquitetura e decisão}
+
+\begin{figure}[h]\centering\includegraphics[width=.93\textwidth]{blocos.pdf}
+\caption{Arquitetura, dos sensores aos atuadores.}\label{fig:blocos}\end{figure}
+
+\textbf{Ver as cabras.} Não há coleiras, por isso o robô tem de as encontrar. A câmara de cor diz o que é, a térmica ajuda à sombra e atrás de mato ralo, e o LiDAR dá a distância. A 40\,m, uma cabra ocupa cerca de 27 píxeis de altura, o que tomámos como limite de visão\s. O robô lembra-se durante 20\,min de onde viu cada uma. Um brinco com um código serve só para contar o rebanho e dizer ao pastor qual falta.
+
+\textbf{Mapa das marcas.} Na Figura~\ref{fig:blocos}, a peça que distingue este robô é o mapa das marcas. Para cada troço da cerca, guarda que cheiro lá está e há quanto tempo. É ele que permite renovar só o que faz falta.
+
+\begin{figure}[h]\centering\includegraphics[width=.93\textwidth]{estados.pdf}
+\caption{Decisão. Em serviço (à esquerda), o robô faz as perguntas por ordem e fica na primeira com resposta ``sim''.}\label{fig:estados}\end{figure}
+
+\textbf{Decidir o que fazer.} As perguntas da Figura~\ref{fig:estados} repetem-se sempre pela mesma ordem. Uma marca é velha com mais de 4\,h e uma cabra a menos de 40\,m, ou com mais de 1,5\,h à frente da cabra vigiada. Essa cabra é a que está mais perto da linha, e o robô acompanha-a a 0,2\,m/s. Com 20\% de bateria ou o cheiro a acabar, regressa.
+
+\textbf{Decidir se pode lançar.} É uma decisão separada. O tiro só sai se quatro condições forem verdadeiras:
+\begin{enumerate}
+\item sabe onde está: tem GNSS, ou perdeu-o há menos de 7\,m;
+\item o caminho da bola está livre de ramos e obstáculos;
+\item não há cabras no caminho nem a menos de 2\,m do alvo;
+\item não há pessoas nessa direção, até 10\,m e 30° para cada lado\s.
+\end{enumerate}
+Se uma falhar, o robô escolhe outro alvo ou muda de sítio.
+
+\clearpage
+\section{Simulação e resultados}
+
+\textbf{Modelo.} A simulação, em Python, vê o campo de cima. As cabras procuram pasto em grupo, em pontos que mudam a cada 45\,min e às vezes ficam fora da cerca. Uma marca nova trava 95\% das tentativas de passar e perde metade da força em 5\,h. Cada encontro com um cheiro tira-lhe 10\% do efeito nessa cabra. O robô só sabe o que vê. \textbf{O comportamento das cabras é inventado}: os resultados servem para comparar estratégias, não para prever quantas cabras fogem.
+
+\textbf{Comparação.} Simulámos os mesmos 120 dias com quatro estratégias (Figura~\ref{fig:res}). A ``cerca completa'' renova todas as marcas ao fim de 4\,h. A ``renova tarde'' faz o mesmo ao fim de 7,7\,h, para gastar quase o mesmo cheiro que a nossa. A nossa, ``ronda e vigia'', é a da Figura~\ref{fig:estados}.
+
+\begin{figure}[h]\centering\includegraphics[width=.95\textwidth]{estrategias.png}
+\caption{Quatro estratégias com as mesmas cabras. Uma passagem é cada vez que uma cabra atravessa a linha; a mesma pode contar várias vezes.}\label{fig:res}\end{figure}
+
+\begin{itemize}
+\item \textbf{Decidir onde pôr o cheiro ajuda.} Com quase o mesmo cheiro, a ronda e vigia evita $32\pm4$ passagens por dia face a renovar tudo por igual (intervalo de confiança de 95\%).
+\item \textbf{Há uma troca.} Face à cerca completa, gasta menos 32\% de cheiro, mas deixa passar mais $9\pm4$ cabras e anda quase três vezes mais.
+\item \textbf{Não chega para conter sozinha.} As passagens descem 60\% face a não ter cheiro, mas ainda passam 44\% das tentativas.
+\end{itemize}
+
+\textbf{O que mais pesa.} Repetimos 40 dias a mudar uma suposição de cada vez (Tabela~\ref{tab:sup}). A duração da marca e a habituação são o que mais muda o resultado, e são também o que menos se conhece. Alternar dois cheiros evita $31\pm7$ passagens, se habituar-se a um não habituar ao outro. Um robô que soubesse sempre onde estão as cabras teria cerca de 96 passagens: \textbf{ver é o ponto crítico}.
+
+\begin{table}[h]\centering\small
+\caption{Passagens por dia ao mudar uma suposição (caso base nestes 40 dias: 123).}\label{tab:sup}
+\begin{tabular}{@{}lc@{\hspace{10mm}}lc@{}}\toprule
+Mudança & Passagens & Mudança & Passagens\\\midrule
+Marca dura 1\,h, em vez de 5\,h & 190 & Um só cheiro & 154\\
+Habituação de 30\%, em vez de 10\% & 174 & Vê a 20\,m, em vez de 40\,m & 130\\
+Sem habituação & 91 & Vê a 80\,m, em vez de 40\,m & 116\\\bottomrule
+\end{tabular}\end{table}
+
+Também testámos usar o brinco para escolher o cheiro de cada cabra ou para vigiar as mais teimosas. O primeiro quase não ajudou (cerca de 1\%) e o segundo foi pior do que seguir a cabra mais próxima da linha.
+
+\textbf{Limites do modelo.} Não há vento, chuva, encosta nem árvores, a câmara nunca se engana e o tiro acerta sempre. Os resultados reais seriam provavelmente piores.
+
+\clearpage
+\enlargethispage{2\baselineskip}
+\section{Falhas, segurança e bem-estar animal}
+
+A Tabela~\ref{tab:falhas} junta as falhas mais prováveis.
+
+\begin{table}[h]\centering\small
+\caption{Principais falhas e resposta do robô.}\label{tab:falhas}
+\begin{tabularx}{\textwidth}{@{}>{\hsize=.7\hsize}Y>{\hsize=1.3\hsize}Y@{}}\toprule
+Falha ou perigo & Resposta\\\midrule
+Perde o GNSS & Deixa de lançar ao fim de 7\,m e volta ao último sítio com sinal\\
+Câmaras ou LiDAR avariados & Para e avisa o pastor: não sabe se há pessoas ou cabras\\
+O computador bloqueia & Botão de emergência e para-choques cortam tudo sem passar por ele\\
+Bola presa & O disco recua e tenta de novo; ao fim de três vezes, avisa\\
+Cabra come uma bola & Só ingredientes seguros para ingestão, a confirmar por um veterinário\\\bottomrule
+\end{tabularx}\end{table}
+
+\textbf{Um cheiro que funciona por medo.} Conter sem choque não quer dizer conter sem stress. Ovelhas expostas a cheiro de predadores comeram menos e vigiaram mais; o cortisol, porém, foi mais baixo com o cheiro de tigre~\cite{wang2023}. O estudo não prova nem afasta que haja stress, e não encontrámos nenhum com cabras expostas durante semanas. A lei portuguesa manda evitar sofrimentos desnecessários~\cite{dl64}. As nossas regras são:
+\begin{itemize}
+\item cheiro só na linha, com água, comida e sombra sempre na zona livre;
+\item saída sempre aberta: o robô não cerca, não persegue e não lança para o rebanho;
+\item se as cabras deixarem de ligar, não se aumenta a dose: para-se e avisa-se o pastor;
+\item cabras prenhes, crias e animais doentes ficam de fora, por precaução.
+\end{itemize}
+Antes de qualquer uso, seria preciso um ensaio com aprovação ética que comparasse dias com e sem cheiro. Se houvesse stress continuado, este cheiro não devia ser usado. O robô serve para outro que seja desagradável sem lembrar um predador.
+
+\section{Conclusão}
+
+À pergunta inicial, a simulação responde que compensa gastar o cheiro à frente das cabras que se aproximam, em vez de renovar tudo por igual. O robô é viável no papel: aguenta 8\,h, segue a cerca, sabe onde está nas clareiras e põe as marcas a menos de 0,5\,m do alvo, se a bola não rolar muito.
+
+A ideia tem limites claros. Não substitui uma vedação onde uma fuga seja perigosa, como junto a uma estrada, e a coleira contém melhor. Faz sentido quando não se quer mexer em cada animal, ou como reforço de outra solução. Os próximos passos seriam medir o que hoje supomos: o alcance e a duração do cheiro, quanto a bola rola e, antes de tudo, como as cabras reagem.
+
+{\footnotesize\setlength{\parskip}{0pt}\bibliographystyle{unsrt}\bibliography{pastor}}
+\end{document}

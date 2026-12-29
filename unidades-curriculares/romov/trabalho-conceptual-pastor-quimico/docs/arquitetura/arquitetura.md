@@ -9,7 +9,7 @@
 - **Sensores e perceção:** o EKF diz onde está o robô. As câmaras reconhecem cabras e pessoas, e o LiDAR dá a distância e vê se a bola tem o caminho livre.
 - **Mapa das marcas:** a memória do robô. Guarda onde lançou, que cheiro usou e há quanto tempo.
 - **Decisão:** a máquina de estados escolhe para onde ir e que marca renovar. Outro bloco, separado, diz se pode lançar.
-- **Correção do tiro:** a câmara vê onde a bola caiu e a pontaria acerta o tiro seguinte.
+- **Correção do tiro:** de manhã, a câmara vê a queda em terra batida e a pontaria acerta-se. Durante o dia, conta a velocidade medida à saída.
 - **Segurança:** o para-choques e o botão de emergência cortam os motores e o lançador sem passar pelo computador. Funcionam mesmo que o programa bloqueie.
 
 ## Estados
@@ -38,7 +38,7 @@ Se a pessoa estiver no caminho do robô, conta como obstáculo: ele para ou cont
 | Câmaras tapadas ou avariadas | Não lança, porque não sabe se há pessoas ou cabras; para e avisa (**S**) |
 | LiDAR avariado | Para e avisa (**S**) |
 | Acaba um cheiro | Regressa; não continua só com um, porque a habituação aumenta (**S**) |
-| Tiro sempre desviado | Corrige; se falhar 5 vezes seguidas, para e avisa (**S**) |
+| Velocidade de saída sempre errada | Corrige; se falhar 5 vezes seguidas, para e avisa (**S**) |
 | Toque no para-choques | Corta tudo; recomeça ao fim de 30 s se o caminho estiver livre (**S**) |
 | Capota ou fica preso | Corta tudo e avisa o pastor |
 
