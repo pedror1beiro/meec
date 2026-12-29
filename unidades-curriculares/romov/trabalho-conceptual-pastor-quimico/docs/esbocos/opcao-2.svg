@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" font-family="Arial, sans-serif" font-size="16" fill="none" stroke="#222" stroke-width="2">
+<rect width="1400" height="1010" fill="#fff" stroke="none"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666" stroke="none"/></marker></defs>
+<text x="40" y="40" font-size="24" font-weight="bold" fill="#222" stroke="none">Opção 2: Lançador</text>
+<text x="40" y="65" fill="#666" stroke="none">Uma torre giratória atira bolas de argila com cheiro até 6 m, sem o robô ter de chegar ao sítio.</text>
+<text x="300" y="100" font-size="19" font-weight="bold" fill="#222" stroke="none" text-anchor="middle">Vista de lado</text>
+<text x="1035" y="100" font-size="19" font-weight="bold" fill="#222" stroke="none" text-anchor="middle">Vista de cima</text>
+<path d="M30 545H640"/><path d="M40 557l10-12M85 557l10-12M130 557l10-12M175 557l10-12M220 557l10-12M265 557l10-12M310 557l10-12M355 557l10-12M400 557l10-12M445 557l10-12M490 557l10-12M535 557l10-12M580 557l10-12M625 557l10-12" stroke="#999"/>
+<path d="M277.0 341.0L277.0 137.0" fill="none" stroke-width="5"/>
+<rect x="307.6" y="398.8" width="74.8" height="71.4" rx="4" fill="#e9eef2" />
+<rect x="209.0" y="341.0" width="272.0" height="61.2" rx="10" fill="#e9eef2" />
+<rect x="314.4" y="410.7" width="61.2" height="51.0" rx="4" fill="#ffe3a3" stroke-dasharray="5 4"/>
+<rect x="219.2" y="347.8" width="54.4" height="47.6" rx="4" fill="#dcd3ef" />
+<circle cx="234.5" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="234.5" cy="477.0" r="17.0" fill="#ddd" />
+<circle cx="455.5" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="455.5" cy="477.0" r="17.0" fill="#ddd" />
+<path d="M234.5 477.0L234.5 402.2" fill="none" stroke-width="5" stroke="#777"/>
+<path d="M455.5 477.0L455.5 402.2" fill="none" stroke-width="5" stroke="#777"/>
+<circle cx="234.5" cy="477.0" r="17.0" fill="#ddd" />
+<circle cx="455.5" cy="477.0" r="17.0" fill="#ddd" />
+<rect x="351.8" y="320.6" width="74.8" height="20.4" rx="4" fill="#ddd" />
+<rect x="362.0" y="276.4" width="54.4" height="44.2" rx="6" fill="#f6d9a8" />
+<path d="M368.8 286.6L385.8 303.6L453.8 235.6L436.8 218.6Z" fill="#b9a2dc" />
+<rect x="254.9" y="150.6" width="44.2" height="27.2" rx="4" fill="#cfdcf5" />
+<rect x="260.0" y="120.0" width="34.0" height="17.0" rx="5" fill="#ddd" />
+<rect x="528.6" y="354.6" width="20.4" height="81.6" rx="8" fill="#f3c7bd" />
+<rect x="141.0" y="354.6" width="20.4" height="81.6" rx="8" fill="#f3c7bd" />
+<path d="M481.0 375.0L528.6 375.0" fill="none" />
+<path d="M209.0 375.0L161.4 375.0" fill="none" />
+<path d="M450 222Q518 154 617 130" stroke="#7b5fb0" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="856.5" y="437.0" width="136.0" height="34.0" rx="7" fill="#fff" />
+<rect x="856.5" y="199.0" width="136.0" height="34.0" rx="7" fill="#fff" />
+<rect x="1077.5" y="437.0" width="136.0" height="34.0" rx="7" fill="#fff" />
+<rect x="1077.5" y="199.0" width="136.0" height="34.0" rx="7" fill="#fff" />
+<rect x="899.0" y="239.8" width="272.0" height="190.4" rx="10" fill="#e9eef2" />
+<rect x="909.2" y="250.0" width="54.4" height="71.4" rx="4" fill="#cfe8cf" />
+<rect x="909.2" y="348.6" width="54.4" height="71.4" rx="4" fill="#dcd3ef" />
+<rect x="1004.4" y="379.2" width="61.2" height="40.8" rx="4" fill="#ffe3a3" stroke-dasharray="5 4"/>
+<circle cx="1079.2" cy="335.0" r="40.8" fill="#ddd" />
+<g transform="rotate(-35 1079.2 335.0)">
+<rect x="1065.6" y="312.9" width="91.8" height="17.0" rx="3" fill="#9fcf9f" />
+<rect x="1065.6" y="340.1" width="91.8" height="17.0" rx="3" fill="#b9a2dc" />
+</g>
+<circle cx="967.0" cy="335.0" r="10.2" fill="#cfdcf5" />
+<rect x="1218.6" y="253.4" width="20.4" height="163.2" rx="8" fill="#f3c7bd" />
+<rect x="831.0" y="253.4" width="20.4" height="163.2" rx="8" fill="#f3c7bd" />
+<path d="M1171.0 335.0L1218.6 335.0" fill="none" />
+<path d="M899.0 335.0L851.4 335.0" fill="none" />
+<circle cx="924.5" cy="454.0" r="6.8" fill="#777" />
+<circle cx="924.5" cy="216.0" r="6.8" fill="#777" />
+<circle cx="1145.5" cy="454.0" r="6.8" fill="#777" />
+<circle cx="1145.5" cy="216.0" r="6.8" fill="#777" />
+<path d="M141 579L549 579" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="345" y="599" fill="#444" stroke="none" text-anchor="middle">1,20 m</text>
+<path d="M648 120L648 544" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="656" y="332" fill="#444" stroke="none" text-anchor="start">1,25 m</text>
+<path d="M345 470L345 544" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="0" y="0" fill="#444" stroke="none" text-anchor="middle"></text>
+<text x="352" y="534.8" fill="#222" stroke="none" font-size="14">0,22 m</text>
+<path d="M831 501L1239 501" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1035" y="521" fill="#444" stroke="none" text-anchor="middle">1,20 m</text>
+<path d="M1305 199L1305 471" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1313" y="340" fill="#444" stroke="none" text-anchor="start">0,80 m</text>
+<path d="M924 177L1146 177" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1035" y="169" fill="#444" stroke="none" text-anchor="middle">entre eixos 0,65 m</text>
+<path d="M1000 590H1050" stroke-width="3" marker-end="url(#a)"/>
+<text x="1060" y="595" fill="#222" stroke="none" >frente</text>
+<path d="M40 622H1360" stroke="#ccc"/>
+<text x="40" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Legenda</text>
+<text x="40" y="680" fill="#222" stroke="none" font-size="15">1  Depósitos separados: cheiro A e cheiro B</text>
+<text x="40" y="705" fill="#222" stroke="none" font-size="15">2  Torre giratória com dois canos</text>
+<text x="40" y="730" fill="#222" stroke="none" font-size="15">3  Bateria, em baixo e ao meio</text>
+<text x="40" y="755" fill="#222" stroke="none" font-size="15">4  Quatro rodas motrizes que viram até 45°</text>
+<text x="40" y="780" fill="#222" stroke="none" font-size="15">5  Câmaras (cor e térmica) e LiDAR, no mastro</text>
+<text x="40" y="805" fill="#222" stroke="none" font-size="15">6  Antena GNSS</text>
+<text x="40" y="830" fill="#222" stroke="none" font-size="15">7  Para-choques à frente e atrás</text>
+<text x="490" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Pormenor: o lançamento</text>
+<path d="M480 865H880"/><rect x="490" y="838" width="42" height="18" rx="4" fill="#e9eef2"/><circle cx="500" cy="858" r="7" fill="#fff"/><circle cx="522" cy="858" r="7" fill="#fff"/><path d="M515 818L519 814L524 811L528 808L532 805L537 803L541 802L545 801L550 800L554 800L558 801L563 802L567 804L571 806L576 809L580 812L584 816L589 820L593 825L597 830L602 836L606 843L610 850L615 857L619 865" stroke="#4b8b4b" stroke-dasharray="6 5"/><circle cx="619" cy="862" r="4" fill="#4b8b4b" stroke="none"/><text x="609" y="884" fill="#222" stroke="none" font-size="14">2 m</text><path d="M515 818L524 810L532 803L541 796L550 791L558 786L567 782L576 779L584 777L593 776L602 776L610 776L619 778L628 780L636 784L645 788L654 793L662 799L671 806L680 813L688 822L697 831L706 842L714 853L723 865" stroke="#4b8b4b" stroke-dasharray="6 5"/><circle cx="723" cy="862" r="4" fill="#4b8b4b" stroke="none"/><text x="713" y="884" fill="#222" stroke="none" font-size="14">4 m</text><path d="M515 818L528 806L541 795L554 785L567 776L580 769L593 763L606 758L619 754L632 752L645 750L658 751L671 752L684 754L697 758L710 763L723 770L736 777L749 786L762 796L775 807L788 820L801 834L814 849L827 865" stroke="#4b8b4b" stroke-dasharray="6 5"/><circle cx="827" cy="862" r="4" fill="#4b8b4b" stroke="none"/><text x="817" y="884" fill="#222" stroke="none" font-size="14">6 m</text><text x="490" y="682" fill="#222" stroke="none" font-size="14">À escala, a 45°, sem resistência do ar.</text><text x="490" y="702" fill="#222" stroke="none" font-size="14">Para 6 m bastam 7,2 m/s (0,13 J).</text><text x="490" y="722" fill="#222" stroke="none" font-size="14">5% de erro na velocidade: 0,35 m a 4 m, 0,54 m a 6 m.</text><text x="490" y="912" fill="#222" stroke="none" font-size="14">Bola de argila de 5 g, com cerca de 17 mm.</text>
+<text x="900" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Respostas</text>
+<text x="900" y="680" fill="#222" stroke="none" font-size="15" font-weight="bold">Onde cai a marca?</text>
+<text x="900" y="699" fill="#222" stroke="none" font-size="15">Entre 2 e 6 m do robô, para todos os lados menos o do mastro.</text>
+<text x="900" y="725" fill="#222" stroke="none" font-size="15" font-weight="bold">Como não mistura os cheiros?</text>
+<text x="900" y="744" fill="#222" stroke="none" font-size="15">Um depósito, um tubo e um cano para cada cheiro.</text>
+<text x="900" y="770" fill="#222" stroke="none" font-size="15" font-weight="bold">E se uma cabra bater ou subir?</text>
+<text x="900" y="789" fill="#222" stroke="none" font-size="15">Tenta ficar a 5 m ou mais delas. Se tocarem no para-choques,</text>
+<text x="900" y="808" fill="#222" stroke="none" font-size="15">para. Não lança com uma cabra a menos de 2 m do alvo ou na</text>
+<text x="900" y="827" fill="#222" stroke="none" font-size="15">trajetória.</text>
+<text x="900" y="853" fill="#222" stroke="none" font-size="15" font-weight="bold">O que o torna diferente?</text>
+<text x="900" y="872" fill="#222" stroke="none" font-size="15">Marca à distância: calcula o tiro como um jogador de petanca.</text>
+<path d="M40 935H1360" stroke="#ccc"/>
+<text x="40" y="962" fill="#222" stroke="none" font-weight="bold">Contas: 68 kg | tomba de lado a 39° (27° com uma cabra de 50 kg em cima) | 197 W a subir 15° a 0,5 m/s | 8 h gastam 580 de 640 Wh úteis</text>
+<text x="40" y="988" fill="#222" stroke="none" font-size="14">Medidas, massas e potências são suposições de partida. As duas vistas estão à mesma escala.</text>
+<circle cx="246" cy="372" r="12" fill="#222" stroke="none"/><text x="246" y="377" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="389" cy="298" r="12" fill="#222" stroke="none"/><text x="389" y="304" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="345" cy="436" r="12" fill="#222" stroke="none"/><text x="345" y="441" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="456" cy="433" r="12" fill="#222" stroke="none"/><text x="456" y="438" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">4</text>
+<path d="M216 164L255 164" stroke="#222" stroke-width="1.2"/>
+<circle cx="216" cy="164" r="12" fill="#222" stroke="none"/><text x="216" y="169" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">5</text>
+<path d="M325 130L294 128" stroke="#222" stroke-width="1.2"/>
+<circle cx="325" cy="130" r="12" fill="#222" stroke="none"/><text x="325" y="135" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">6</text>
+<path d="M569 314L542 361" stroke="#222" stroke-width="1.2"/>
+<circle cx="569" cy="314" r="12" fill="#222" stroke="none"/><text x="569" y="319" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">7</text>
+<circle cx="936" cy="287" r="12" fill="#222" stroke="none"/><text x="936" y="292" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="936" cy="383" r="12" fill="#222" stroke="none"/><text x="936" y="388" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="1066" cy="335" r="12" fill="#222" stroke="none"/><text x="1066" y="340" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="1035" cy="400" r="12" fill="#222" stroke="none"/><text x="1035" y="405" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="1178" cy="216" r="12" fill="#222" stroke="none"/><text x="1178" y="221" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">4</text>
+<path d="M1001 277L970 328" stroke="#222" stroke-width="1.2"/>
+<circle cx="1001" cy="277" r="12" fill="#222" stroke="none"/><text x="1001" y="282" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="1229" cy="335" r="12" fill="#222" stroke="none"/><text x="1229" y="340" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">7</text>
+</svg>

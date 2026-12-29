@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" font-family="Arial, sans-serif" font-size="16" fill="none" stroke="#222" stroke-width="2">
+<rect width="1400" height="1010" fill="#fff" stroke="none"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666" stroke="none"/></marker></defs>
+<text x="40" y="40" font-size="24" font-weight="bold" fill="#222" stroke="none">Pastor Químico, versão 1: Lançador com carapaça</text>
+<text x="40" y="65" fill="#666" stroke="none">A opção 2, com a carapaça e a forma de virar da opção 1. Atira bolas de argila com cheiro até cerca de 5 m.</text>
+<text x="300" y="100" font-size="19" font-weight="bold" fill="#222" stroke="none" text-anchor="middle">Vista de lado</text>
+<text x="1035" y="100" font-size="19" font-weight="bold" fill="#222" stroke="none" text-anchor="middle">Vista de cima</text>
+<path d="M30 545H640"/><path d="M40 557l10-12M85 557l10-12M130 557l10-12M175 557l10-12M220 557l10-12M265 557l10-12M310 557l10-12M355 557l10-12M400 557l10-12M445 557l10-12M490 557l10-12M535 557l10-12M580 557l10-12M625 557l10-12" stroke="#999"/>
+<path d="M260.0 334.2L260.0 137.0" fill="none" stroke-width="5"/>
+<circle cx="226.0" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="226.0" cy="477.0" r="17.0" fill="#ddd" />
+<circle cx="464.0" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="464.0" cy="477.0" r="17.0" fill="#ddd" />
+<rect x="175.0" y="402.2" width="340.0" height="68.0" rx="6" fill="#e9eef2" />
+<rect x="294.0" y="417.5" width="102.0" height="47.6" rx="4" fill="#ffe3a3" stroke-dasharray="5 4"/>
+<circle cx="226.0" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="226.0" cy="477.0" r="17.0" fill="#ddd" />
+<circle cx="464.0" cy="477.0" r="68.0" fill="#fff" />
+<circle cx="464.0" cy="477.0" r="17.0" fill="#ddd" />
+<path d="M149.5 443.0L149.5 398.8L231.1 334.2L458.9 334.2L540.5 398.8L540.5 443.0Z" fill="#dfe7d3" fill-opacity=".88"/>
+<rect x="195.4" y="375.0" width="68.0" height="54.4" rx="4" fill="#dcd3ef" stroke-dasharray="5 4"/>
+<rect x="348.4" y="313.8" width="74.8" height="20.4" rx="4" fill="#ddd" />
+<rect x="358.6" y="269.6" width="54.4" height="44.2" rx="6" fill="#f6d9a8" />
+<path d="M365.4 279.8L382.4 296.8L450.4 228.8L433.4 211.8Z" fill="#b9a2dc" />
+<rect x="237.9" y="150.6" width="44.2" height="27.2" rx="4" fill="#cfdcf5" />
+<rect x="243.0" y="120.0" width="34.0" height="17.0" rx="5" fill="#ddd" />
+<rect x="540.5" y="395.4" width="17.0" height="51.0" rx="8" fill="#f3c7bd" />
+<rect x="132.5" y="395.4" width="17.0" height="51.0" rx="8" fill="#f3c7bd" />
+<path d="M447 215Q518 151 617 130" stroke="#7b5fb0" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<rect x="848.0" y="430.2" width="136.0" height="40.8" rx="7" fill="#fff" />
+<rect x="848.0" y="199.0" width="136.0" height="40.8" rx="7" fill="#fff" />
+<rect x="1086.0" y="430.2" width="136.0" height="40.8" rx="7" fill="#fff" />
+<rect x="1086.0" y="199.0" width="136.0" height="40.8" rx="7" fill="#fff" />
+<path d="M839.5 471.0L1230.5 471.0L1230.5 199.0L839.5 199.0Z" fill="#dfe7d3" fill-opacity=".72"/>
+<rect x="848.0" y="430.2" width="136.0" height="40.8" rx="7" fill="#fff" stroke-dasharray="5 4" stroke="#777"/>
+<rect x="848.0" y="199.0" width="136.0" height="40.8" rx="7" fill="#fff" stroke-dasharray="5 4" stroke="#777"/>
+<rect x="1086.0" y="430.2" width="136.0" height="40.8" rx="7" fill="#fff" stroke-dasharray="5 4" stroke="#777"/>
+<rect x="1086.0" y="199.0" width="136.0" height="40.8" rx="7" fill="#fff" stroke-dasharray="5 4" stroke="#777"/>
+<path d="M921.1 389.4L839.5 471.0" fill="none" stroke="#7d8f63"/>
+<path d="M921.1 280.6L839.5 199.0" fill="none" stroke="#7d8f63"/>
+<path d="M1148.9 389.4L1230.5 471.0" fill="none" stroke="#7d8f63"/>
+<path d="M1148.9 280.6L1230.5 199.0" fill="none" stroke="#7d8f63"/>
+<rect x="921.1" y="280.6" width="227.8" height="108.8" rx="2" fill="#eef2e6" stroke="#7d8f63"/>
+<rect x="885.4" y="267.0" width="68.0" height="51.0" rx="4" fill="#cfe8cf" stroke-dasharray="5 4"/>
+<rect x="885.4" y="352.0" width="68.0" height="51.0" rx="4" fill="#dcd3ef" stroke-dasharray="5 4"/>
+<rect x="984.0" y="301.0" width="102.0" height="68.0" rx="4" fill="#ffe3a3" stroke-dasharray="5 4"/>
+<circle cx="1075.8" cy="335.0" r="40.8" fill="#ddd" />
+<g transform="rotate(-35 1075.8 335.0)">
+<rect x="1062.2" y="312.9" width="91.8" height="17.0" rx="3" fill="#9fcf9f" />
+<rect x="1062.2" y="340.1" width="91.8" height="17.0" rx="3" fill="#b9a2dc" />
+</g>
+<circle cx="950.0" cy="335.0" r="10.2" fill="#cfdcf5" />
+<rect x="1230.5" y="219.4" width="17.0" height="231.2" rx="8" fill="#f3c7bd" />
+<rect x="822.5" y="219.4" width="17.0" height="231.2" rx="8" fill="#f3c7bd" />
+<path d="M132 579L558 579" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="345" y="599" fill="#444" stroke="none" text-anchor="middle">1,25 m</text>
+<path d="M648 120L648 544" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="656" y="332" fill="#444" stroke="none" text-anchor="start">1,25 m</text>
+<path d="M345 470L345 544" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="0" y="0" fill="#444" stroke="none" text-anchor="middle"></text>
+<text x="352" y="534.8" fill="#222" stroke="none" font-size="14">0,22 m</text>
+<path d="M822 501L1248 501" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1035" y="521" fill="#444" stroke="none" text-anchor="middle">1,25 m</text>
+<path d="M1305 199L1305 471" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1313" y="340" fill="#444" stroke="none" text-anchor="start">0,80 m</text>
+<path d="M916 177L1154 177" stroke="#666" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/><text x="1035" y="169" fill="#444" stroke="none" text-anchor="middle">entre eixos 0,70 m</text>
+<path d="M1000 590H1050" stroke-width="3" marker-end="url(#a)"/>
+<text x="1060" y="595" fill="#222" stroke="none" >frente</text>
+<path d="M40 622H1360" stroke="#ccc"/>
+<text x="40" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Legenda</text>
+<text x="40" y="680" fill="#222" stroke="none" font-size="15">1  Depósitos: cheiro A à esquerda, B à direita</text>
+<text x="40" y="705" fill="#222" stroke="none" font-size="15">2  Torre giratória com dois canos</text>
+<text x="40" y="730" fill="#222" stroke="none" font-size="15">3  Bateria, em baixo e ao meio</text>
+<text x="40" y="755" fill="#222" stroke="none" font-size="15">4  Quatro rodas motrizes (vira como um tanque)</text>
+<text x="40" y="780" fill="#222" stroke="none" font-size="15">5  Câmaras (cor e térmica) e LiDAR, no mastro</text>
+<text x="40" y="805" fill="#222" stroke="none" font-size="15">6  Antena GNSS</text>
+<text x="40" y="830" fill="#222" stroke="none" font-size="15">7  Carapaça lisa, inclinada a cerca de 38°</text>
+<text x="40" y="855" fill="#222" stroke="none" font-size="15">8  Para-choques com sensor de toque</text>
+<text x="490" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Vista de frente e ciclo de marcação</text>
+<path d="M480 880H670"/><path d="M509 880L529 880L529 814L509 814Z" fill="#fff" /><path d="M621 880L641 880L641 814L621 814Z" fill="#fff" /><path d="M532 844L618 844L618 811L532 811Z" fill="#e9eef2" /><path d="M509 830L509 809L549 778L601 778L641 809L641 830Z" fill="#dfe7d3" fill-opacity=".88"/><path d="M542 824L567 824L567 798L542 798Z" fill="#dcd3ef" stroke-dasharray="4 3" stroke-width="1.5"/><path d="M583 824L608 824L608 798L583 798Z" fill="#cfe8cf" stroke-dasharray="4 3" stroke-width="1.5"/><path d="M573 778L577 778L577 682L573 682Z" fill="#222" stroke="none"/><path d="M564 702L586 702L586 689L564 689Z" fill="#cfdcf5" /><path d="M567 682L583 682L583 674L567 674Z" fill="#ddd" /><path d="M555 778L595 778L595 768L555 768Z" fill="#ddd" /><path d="M560 768L590 768L590 746L560 746Z" fill="#f6d9a8" /><path d="M563 755L571 755L571 722L563 722Z" fill="#b9a2dc" /><path d="M579 755L587 755L587 722L579 722Z" fill="#9fcf9f" /><text x="640" y="797" fill="#222" stroke="none" font-size="14">38°</text><text x="690" y="690" fill="#222" stroke="none" font-size="14">Como põe uma marca:</text><text x="690" y="715" fill="#222" stroke="none" font-size="14">1. escolhe o ponto</text><text x="690" y="737" fill="#222" stroke="none" font-size="14">2. vê se há cabras perto</text><text x="690" y="759" fill="#222" stroke="none" font-size="14">3. aponta e lança</text><text x="690" y="781" fill="#222" stroke="none" font-size="14">4. vê onde caiu</text><text x="690" y="803" fill="#222" stroke="none" font-size="14">5. corrige o próximo tiro</text><text x="690" y="840" fill="#222" stroke="none" font-size="14">A câmara diz: é uma cabra.</text><text x="690" y="858" fill="#222" stroke="none" font-size="14">O LiDAR diz: está a 12 m.</text><text x="490" y="908" fill="#222" stroke="none" font-size="14">Rodas tapadas; topo com 0,32 m de largura, já ocupado.</text>
+<text x="900" y="652" fill="#222" stroke="none" font-size="19" font-weight="bold">Respostas</text>
+<text x="900" y="680" fill="#222" stroke="none" font-size="15" font-weight="bold">Onde cai a marca?</text>
+<text x="900" y="699" fill="#222" stroke="none" font-size="15">Entre 2 e 5 m do robô, para todos os lados menos o do mastro.</text>
+<text x="900" y="725" fill="#222" stroke="none" font-size="15" font-weight="bold">Como não mistura os cheiros?</text>
+<text x="900" y="744" fill="#222" stroke="none" font-size="15">Um depósito, um tubo e um cano para cada cheiro.</text>
+<text x="900" y="770" fill="#222" stroke="none" font-size="15" font-weight="bold">E se uma cabra bater ou subir?</text>
+<text x="900" y="789" fill="#222" stroke="none" font-size="15">Tenta ficar a 5 m ou mais. Se tocarem no para-choques, para. A</text>
+<text x="900" y="808" fill="#222" stroke="none" font-size="15">carapaça desvia a pancada e dificulta a subida. Não lança com</text>
+<text x="900" y="827" fill="#222" stroke="none" font-size="15">uma cabra a menos de 2 m do alvo ou na trajetória.</text>
+<text x="900" y="853" fill="#222" stroke="none" font-size="15" font-weight="bold">O que o torna diferente?</text>
+<text x="900" y="872" fill="#222" stroke="none" font-size="15">Lança a cerca à distância e acompanha a cabra que se aproxima da</text>
+<text x="900" y="891" fill="#222" stroke="none" font-size="15">linha, para a reforçar ali.</text>
+<path d="M40 935H1360" stroke="#ccc"/>
+<text x="40" y="962" fill="#222" stroke="none" font-weight="bold">Contas: 65 kg | tomba de lado a 41° (26° com uma cabra de 50 kg em cima) | 190 W a subir 15° a 0,5 m/s | 8 h gastam 782 de 800 Wh úteis</text>
+<text x="40" y="988" fill="#222" stroke="none" font-size="14">Medidas, massas e potências são suposições de partida. As duas vistas estão à mesma escala.</text>
+<circle cx="229" cy="402" r="12" fill="#222" stroke="none"/><text x="229" y="407" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="386" cy="292" r="12" fill="#222" stroke="none"/><text x="386" y="297" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="345" cy="453" r="12" fill="#222" stroke="none"/><text x="345" y="458" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="464" cy="477" r="12" fill="#222" stroke="none"/><text x="464" y="482" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">4</text>
+<path d="M192 164L238 164" stroke="#222" stroke-width="1.2"/>
+<circle cx="192" cy="164" r="12" fill="#222" stroke="none"/><text x="192" y="169" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">5</text>
+<path d="M311 128L277 128" stroke="#222" stroke-width="1.2"/>
+<circle cx="311" cy="128" r="12" fill="#222" stroke="none"/><text x="311" y="133" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">6</text>
+<path d="M525 314L495 361" stroke="#222" stroke-width="1.2"/>
+<circle cx="525" cy="314" r="12" fill="#222" stroke="none"/><text x="525" y="319" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">7</text>
+<path d="M600 368L549 409" stroke="#222" stroke-width="1.2"/>
+<circle cx="600" cy="368" r="12" fill="#222" stroke="none"/><text x="600" y="373" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">8</text>
+<circle cx="919" cy="292" r="12" fill="#222" stroke="none"/><text x="919" y="298" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="919" cy="378" r="12" fill="#222" stroke="none"/><text x="919" y="382" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+<circle cx="1062" cy="335" r="12" fill="#222" stroke="none"/><text x="1062" y="340" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">2</text>
+<circle cx="1004" cy="352" r="12" fill="#222" stroke="none"/><text x="1004" y="357" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">3</text>
+<circle cx="1154" cy="219" r="12" fill="#222" stroke="none"/><text x="1154" y="224" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">4</text>
+<path d="M994 257L955 328" stroke="#222" stroke-width="1.2"/>
+<circle cx="994" cy="257" r="12" fill="#222" stroke="none"/><text x="994" y="262" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="1185" cy="389" r="12" fill="#222" stroke="none"/><text x="1185" y="394" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">7</text>
+<circle cx="1239" cy="335" r="12" fill="#222" stroke="none"/><text x="1239" y="340" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">8</text>
+</svg>
