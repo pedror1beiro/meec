@@ -62,13 +62,26 @@ Teste (figura b): rodas mal calibradas em 8% e vento lateral constante de 3 m/s,
 
 Por isso, cada cano dá cerca de **10 tiros de acerto** no início do dia, para sítios da cerca que vão ser marcados de qualquer forma. Este erro é só do lançador: não inclui a localização nem o rolar da bola.
 
+### E se a bola não se vir na erva?
+
+**Assumimos que muitas vezes não se vê:** tem 17 mm e a cor da terra. A tabela de cima só vale para tiros em que se vê a queda. Há duas soluções, **por escolher**:
+
+| | A. Acertar em chão limpo | B. Ver a bola no ar |
+|---|---|---|
+| Como | No início do dia, lança cerca de 10 bolas por cano para terra batida, onde se veem, e guarda a correção. Depois, o sensor à saída mede a velocidade de cada bola e o robô acerta a rotação | A câmara segue a bola durante o voo e calcula onde ela vai cair. Bola de cor viva |
+| Peças novas | Nenhuma | Câmara rápida virada para o tiro |
+| Corrige as rodas | Sim | Sim |
+| Corrige o vento | Só o que havia no acerto; repete-se se mudar | Sim, em cada tiro |
+| Ponto fraco | Precisa de um sítio limpo. A 4 m, 5 m/s de vento que não estava lá desviam 0,22 m de lado ou 0,43 m de frente | A bola tem cerca de 8 píxeis a 4 m (1920 píxeis para 60°) e pode perder-se contra o fundo |
+
+Nenhuma das duas vê a bola a rolar depois de cair.
+
 ## O que pode falhar
 
 - **Rajadas:** a correção aprende um vento constante, não uma rajada. A 4 m, 5 m/s de frente encurtam o tiro 0,43 m. Com vento forte, o robô aproxima-se: a 2 m são 0,20 m.
 - **Mudar de direção:** o teste lança sempre para o mesmo lado. O vento tem de ser guardado em relação ao terreno, e não à torre.
 - **Bolas presas:** se o sensor não vir sair a bola, o disco recua uma cova e tenta outra vez. Ao fim de 3 tentativas, avisa (**S**).
 - **Argila a partir ou a sujar as rodas:** só se sabe testando. As rodas são de borracha e o depósito é tapado, para não entrar humidade.
-- **A bola não cair onde a câmara a veja:** esse tiro não conta para a correção.
 
 ## Perguntas prováveis na defesa
 

@@ -71,7 +71,7 @@ As 5 horas foram medidas num comedouro, com outra comida disponível ao lado. N�
 
 ## Bem-estar
 
-O cheiro funciona por medo de predadores. Precisamos de limitar a exposição e deixar sempre uma zona sem cheiro, com água e comida. As fontes que lemos não mediram o stress.
+O cheiro funciona por medo de predadores. Precisamos de limitar a exposição e deixar sempre uma zona sem cheiro, com água e comida. As regras de uso e o que se sabe do stress estão em [segurança e bem-estar](seguranca.md).
 
 ## O que falta
 

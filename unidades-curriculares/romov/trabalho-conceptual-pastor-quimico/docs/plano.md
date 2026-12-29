@@ -2,24 +2,36 @@
 
 ## A ideia central
 
-**Um robô que contém o rebanho com cercas de cheiro.** Deposita pequenas marcas no terreno e decide onde, quando e que cheiro usar, conforme a posição das cabras.
+**Um robô que contém o rebanho com cercas de cheiro.** Lança pequenas marcas para o terreno e decide onde, quando e que cheiro usar, conforme a posição das cabras.
 
 **Pergunta do relatório (provisória):** *como conter o rebanho com o mínimo de cheiro, antes que as cabras deixem de lhe ligar?*
 
 Porquê marcas e não libertar cheiro para o ar: uma nuvem desaparece em segundos com vento, enquanto uma marca continua a emitir. A base sobre cheiros, duração e habituação está em [`cheiros.md`](cheiros.md).
 
-**Foco atual: o robô.** A pergunta fecha-se na fase 2; as escolhas da plataforma servem para qualquer versão dela.
+## Onde estamos (29 de dezembro de 2026)
 
-## Decisões a fechar primeiro
+As fases 1 a 4 estão adiantadas: já há requisitos, robô, contas e simulação. **Não entram mais funcionalidades nem simulações.**
 
-| Decisão | Sugestão de partida | Porquê |
-|---|---|---|
-| Animal e terreno | 40 cabras, 8 ha de olival e mato | Já está no conceito |
-| Tarefa | Mantê-las fora de uma zona e mudar a cerca de sítio | Junta contenção e pastoreio |
-| Forma de libertar | Marcas no terreno | Dura mais do que no ar |
-| Cheiro | Definir as propriedades necessárias e comparar 2 ou 3 candidatos da literatura | Não temos de inventar um químico |
-| Locomoção | **Decidido: UGV de quatro rodas motrizes** | Leva mais carga e trabalha mais tempo do que um drone, com menos ruído; as lagartas gastam mais e estragam o solo ao virar |
-| Número de robôs | Um | Mantém a dificuldade controlada |
+**Falta:**
+- [ ] Escolher como o lançador se corrige quando a bola não se vê na erva ([opções](lancador/lancador.md))
+- [ ] O Pedro validar as decisões
+- [ ] Decidir quem é a pessoa A e a pessoa B
+- [ ] Ler completos os artigos marcados como "resumo" ou "excerto" antes de os citar
+- [ ] Confirmar com o professor a língua, se o template pode ser compactado e se as referências contam nas 8 páginas
+- [ ] Aprovar a estrutura das 8 páginas e escrever
+
+## Decisões tomadas
+
+| Decisão | Escolha |
+|---|---|
+| Animal e terreno | 40 cabras, 8 ha de olival e mato |
+| Tarefa | Manter as cabras dentro de uma linha. Mudar a cerca de sítio fica de fora |
+| Forma de libertar | Bolas de argila de 5 g, lançadas de 2 a 5 m |
+| Cheiro | Dois, alternados: um inspirado no de tigre e um segundo, por testar em cabras |
+| Robô | Um UGV de quatro rodas motrizes, que vira como um tanque; drone e lagartas rejeitados |
+| Comportamento | Faz a cerca base e depois acompanha a cabra mais próxima da linha |
+| Lançador | Duas rodas a girar, cano fixo a 45°; o robô para para lançar |
+| Debaixo das oliveiras | Fica na clareira, com GNSS, e lança para lá |
 
 ## Quem faz o quê
 
@@ -48,20 +60,13 @@ Entrega: **terça-feira, 19 de janeiro de 2027**. O objetivo é ter o relatório
 
 Cada um vai escrevendo notas da sua parte desde a fase 2, para a escrita não começar do zero.
 
-## Simulação: manter simples
+## Simulação
 
-Python, vista de cima, sem Gazebo:
-- **Marcas:** a intensidade desce com o tempo; o efeito desce com cada exposição (habituação)
-- **Cabras:** pontos que procuram pasto, ficam em grupo e evitam o cheiro, mas não sempre
-- **Robô:** vê onde estão as cabras, escolhe o ponto e põe a marca
-
-**Comparar três estratégias:** cerca completa, cheiro só onde as cabras se aproximam, e o mesmo com cheiros alternados.
-
-**Medir:** cabras que passam, maior falha na cerca, distância percorrida e cheiro gasto.
-
-**Se sobrar tempo:** vento, chuva, fome das cabras, deslocar a cerca.
+Está feita e fechada. Resultados e limites no [README da simulação](../simulacao/README.md).
 
 ## As 8 páginas
+
+Distribuição inicial. **Vai ser revista:** a nova estrutura espera aprovação.
 
 | Secção | Pág. | Quem |
 |---|---|---|
@@ -84,16 +89,5 @@ A simulação pesa mais no lado B; quando a plataforma estiver fechada, A ajuda 
 |---|---|
 | Não há dados de cheiro para cabras | Usar ovelhas ou vacas como referência, assumir e variar o valor |
 | Os animais habituam-se | Alternar cheiros e mostrar o limite na simulação |
-| O cheiro causa stress ou contamina o solo | Definir como requisito e deixar sempre uma zona livre |
-| A simulação cresce demasiado | Parar na versão mínima até o texto estar escrito |
-
-## Começar por aqui
-
-- [x] Páginas: são 8 só de conteúdo, a capa não conta
-- [ ] Confirmar com o professor a língua do relatório e se o template pode ser compactado
-- [ ] Cada um desenha a sua versão do robô à mão ([esboço base](esbocos/esboco-base.svg))
-- [x] Tipo de robô: UGV de quatro rodas; drone e lagartas ficam como alternativas rejeitadas
-- [ ] A: definir inclinação máxima, obstáculos e tipo de solo
-- [x] Procurar que cheiros afastam cabras e quanto tempo duram ([`cheiros.md`](cheiros.md))
-- [ ] B: escolher os sensores para localizar o robô e as cabras
-- [ ] Juntos: fechar a tabela de decisões
+| O cheiro causa stress ou contamina o solo | Zona livre (R10) e regras de uso ([segurança](seguranca.md)) |
+| Aparecerem mais ideias a meio da escrita | Ficam como trabalho futuro |
