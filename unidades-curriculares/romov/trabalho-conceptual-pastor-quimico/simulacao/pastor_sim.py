@@ -35,6 +35,7 @@ class Caso:
     aviso: float = 40           # m: marca quando há uma cabra a esta distância do troço
     duracao: float = 5          # h até a marca perder metade da força
     habito: float = 0.10        # perda de efeito por exposição a esse cheiro
+    regra_2m: bool = True       # não lança com uma cabra a menos de 2 m do alvo
     renovar: float = 0          # h até renovar uma marca; 0 = 80% da duração
     forca: float = 0.95         # probabilidade de uma marca nova travar uma cabra
 
@@ -85,7 +86,7 @@ def simular(c, semente, filme=None):
     s = 0.0; atravessa = None; alvo = None; procura = False;
     rob = np.array(ponto(s, POR_FORA)); est = np.full((CABRAS, 2), np.nan); visto = np.full(CABRAS, -np.inf)
     a_ver = 0
-    r = dict(tentativas=0, sem_marca=0, ignorou=0, marcas=0, trocas=0, pass_teimosas=0, velhas=0, dist=0.0, perto=0.0, travessias=0, falha=0.0)
+    r = dict(tentativas=0, sem_marca=0, ignorou=0, marcas=0, trocas=0, pass_teimosas=0, velhas=0, adiados=0, dist=0.0, perto=0.0, travessias=0, falha=0.0)
     renovar = (c.renovar or 0.8 * c.duracao) * 3600; raras = 0
     for i in range(int(HORAS * 3600 / DT)):
         t = i * DT
@@ -162,13 +163,14 @@ def simular(c, semente, filme=None):
                 atravessa = (a, b, feito, espera)
                 if feito >= tam: s = alvo; atravessa = None
         else:
-            cand = np.flatnonzero(urgente); procura = False; vel = V
+            pode = dc >= 2 if c.regra_2m else np.ones(N, bool)              # não escolhe um alvo com uma cabra em cima
+            cand = np.flatnonzero(urgente & pode); procura = False; vel = V
             if len(cand):
                 sc = (cand + .5) * PASSO; frente = (sc - s) % PERIM
                 if c.completa: alvo = sc[frente.argmin()]
                 else: alvo = sc[(np.minimum(frente, PERIM - frente) + dc[cand]).argmin()]
             elif c.completa: alvo = s
-            elif c.base and falta.any(): sc = (np.flatnonzero(falta) + .5) * PASSO; f = (sc - s) % PERIM; alvo = sc[np.minimum(f, PERIM - f).argmin()]
+            elif c.base and (falta & pode).any(): sc = (np.flatnonzero(falta & pode) + .5) * PASSO; f = (sc - s) % PERIM; alvo = sc[np.minimum(f, PERIM - f).argmin()]
             elif foco is not None: alvo = perimetro(*foco); vel = c.v_vigia
             elif np.isfinite(est[:, 0]).any(): alvo = perimetro(*np.nanmean(est, 0))
             else:                                                           # não vê nenhuma: ronda, ou procura pelo meio
@@ -182,7 +184,9 @@ def simular(c, semente, filme=None):
                 anda = max(-vel * DT, min(vel * DT, volta)); s = (s + anda) % PERIM; r["dist"] += abs(anda)
                 rob = np.array(ponto(s, POR_FORA))
                 k = int(s / PASSO) % N                                      # um tiro por passo, para o troço em frente
-                if falta[k] and hypot(*(CENTROS[k] - rob)) <= ALCANCE_TIRO:
+                cabra = c.regra_2m and falta[k] and np.sqrt(((pos - CENTROS[k]) ** 2).sum(1)).min() < 2
+                r["adiados"] += bool(cabra)
+                if falta[k] and not cabra and hypot(*(CENTROS[k] - rob)) <= ALCANCE_TIRO:
                     r["trocas"] += bool(trocar[k]); trocar[k] = False
                     t_marca[k] = t; tipo[k] = melhor[k]; r["marcas"] += 1
         # --- maior falha na cerca, junto às cabras (média do máximo de cada minuto)
@@ -206,7 +210,8 @@ FINAL = replace(BASE, nome="Ronda e vigia, 2 cheiros", vigia="perto")       # co
 COMPLETA = Caso("Cerca completa", completa=True, base=False, por_dentro=False)
 SEM_CHEIRO = replace(COMPLETA, nome="Sem cheiro", completa=False, visao=0, v_ronda=0)
 POUCO = replace(COMPLETA, nome="Cerca completa, renova tarde", renovar=7.8)   # renova tarde, para gastar o mesmo
-ESTRATEGIAS = [SEM_CHEIRO, POUCO, FINAL, COMPLETA, VISTAS, BASE]                # as quatro primeiras vão para a figura
+ESTRATEGIAS = [SEM_CHEIRO, POUCO, FINAL, COMPLETA, VISTAS, BASE,
+               replace(FINAL, nome="Ronda e vigia, sem a regra dos 2 m", regra_2m=False)]    # as quatro primeiras vão para a figura
 SUPOSICOES = [FINAL, replace(FINAL, nome="Ronda e vigia, 1 cheiro", alternar=False),
               replace(FINAL, nome="Só por fora", por_dentro=False), VISTAS,
               replace(VISTAS, nome="Só onde vê, procura pelo meio", procura_dentro=True),
@@ -228,8 +233,9 @@ def _teimosas():
         yield replace(c, nome=f"{n} teimosas: brinco", vigia="brinco", v_vigia=0.5)
 
 
-TEIMOSAS = list(_teimosas())
-COLUNAS = ["tentativas", "passagens", "sem_marca", "ignorou", "falha", "cheiro_kg", "dist_km", "travessias", "perto_min", "a_ver_pct", "trocas", "pass_teimosas", "velhas_pct"]
+TEIMOSAS = [replace(c, regra_2m=False) for c in _teimosas()]                    # testes feitos antes da regra dos 2 m
+BRINCO = [replace(c, regra_2m=False) for c in BRINCO]
+COLUNAS = ["tentativas", "passagens", "sem_marca", "ignorou", "falha", "cheiro_kg", "dist_km", "travessias", "perto_min", "a_ver_pct", "trocas", "pass_teimosas", "velhas_pct", "adiados"]
 
 
 def tarefa(a): return simular(*a)
@@ -246,6 +252,7 @@ def testes():
     assert simular(replace(BASE, visao=np.inf), 4)["a_ver_pct"] == 100 and simular(replace(BASE, visao=0), 4)["a_ver_pct"] == 0
     x, y = simular(replace(BASE, brinco=True, leitura=0), 5), simular(BASE, 5); assert x == y, (x, y)   # sem ler, não muda nada
     cego = simular(replace(BASE, visao=0), 4); assert cego["marcas"] == N, cego     # sem ver, só põe a cerca base
+    assert any(simular(FINAL, s)["adiados"] for s in (3, 4, 5)) and simular(replace(FINAL, regra_2m=False), 3)["adiados"] == 0
     nada = simular(SEM_CHEIRO, 2); assert nada["marcas"] == 0 and nada["passagens"] == nada["tentativas"] and nada["dist"] <= V * HORAS * 3600
     for c in ESTRATEGIAS: assert simular(c, 2)["dist"] <= V * HORAS * 3600 + 1
     print("testes ok")

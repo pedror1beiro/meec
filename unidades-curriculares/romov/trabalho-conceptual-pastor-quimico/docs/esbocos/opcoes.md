@@ -10,7 +10,7 @@ Versão de 29 de dezembro de 2026. **O Francisco escolheu a opção 2 com partes
 |---|---|---|---|
 | R1 | Fechar a cerca de 8 ha (1131 m) com marcas a 4 m ou menos | Duas marcas com 2 m de alcance tocam-se a 4 m (**S**: alcance; **C**: perímetro de um quadrado) | Simulação: maior falha na cerca |
 | R2 | Renovar em 5 h ou menos as marcas que têm cabras por perto | Mais de 5 h de efeito num comedouro (**F**), não numa cerca; longe das cabras, renovar só gasta cheiro | Simulação: tentativas em marcas com mais de 5 h |
-| R3 | Levar cheiro para um dia de 8 h: 3 kg | O pior de 120 dias simulados gasta 2,6 kg (**C**; **S**: 5 g por marca e modelo das cabras) | Simulação: cheiro gasto no pior dia |
+| R3 | Levar cheiro para um dia de 8 h: 3 kg | O pior de 120 dias simulados gasta 2,7 kg (**C**; **S**: 5 g por marca e modelo das cabras) | Simulação: cheiro gasto no pior dia |
 | R4 | Usar dois cheiros, com menos de 1% de mistura | Alternar pode atrasar a habituação (**S**: benefício e 1%) | Análise do percurso de cada cheiro; num protótipo, grânulos de duas cores |
 | R5 | Subir 15° a 0,5 m/s e não tombar de lado até 30° | Encosta de olival, com o dobro como margem (**S**) | Contas de potência e de centro de massa |
 | R6 | Passar obstáculos de 0,06 m, com 0,20 m livres por baixo; contornar os maiores | Era 0,10 m; baixado a 29 dez, porque a conta dá cerca de 0,065 m (**C**, com atrito 0,6 **S**) | Desenho e conta de binário ao subir um degrau |

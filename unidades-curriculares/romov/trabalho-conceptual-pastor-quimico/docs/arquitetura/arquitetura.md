@@ -22,7 +22,7 @@
 | Lembra-se de uma cabra | Vista há menos de 20 min |
 | Bateria para regressar | 20% da carga (240 Wh). O ponto mais longe da cerca fica a cerca de 570 m, ou seja, menos de 50 Wh |
 
-A ordem das perguntas é a mesma da simulação. **Regressar**, **Parado** e as condições antes do tiro não estão na simulação.
+A ordem das perguntas é a mesma da simulação. Das condições antes do tiro, a simulação só tem a das cabras. **Regressar** e **Parado** também não estão lá.
 
 ## Pessoas por perto
 
@@ -42,6 +42,8 @@ Se a pessoa estiver no caminho do robô, conta como obstáculo: ele para ou cont
 | Toque no para-choques | Corta tudo; recomeça ao fim de 30 s se o caminho estiver livre (**S**) |
 | Capota ou fica preso | Corta tudo e avisa o pastor |
 
-## Limite a assumir
+## A regra dos 2 m atrapalha?
 
-A regra de não lançar a menos de 2 m de uma cabra pode impedir o reforço quando ela já está junto à linha. A simulação não tem esta regra, por isso os resultados podem ser um pouco otimistas. É também por isso que o robô reforça quando a cabra ainda está longe.
+Não lançar a menos de 2 m de uma cabra podia impedir o reforço quando ela já está junto à linha. Testámos na [simulação](../../simulacao/README.md): adia cerca de 3 tiros por dia e a contenção fica igual (0,1 ± 1,0 passagens). O robô reforça enquanto a cabra ainda está longe e, se um alvo estiver ocupado, vai marcar outro.
+
+A regra das pessoas não está na simulação, que não tem pessoas.
