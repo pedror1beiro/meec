@@ -10,3 +10,4 @@ O robô contém o rebanho com marcas de cheiro no terreno e decide onde, quando 
 - **Estado:** fase 1, levantamento de bases
 - **Plano de trabalho:** [`docs/plano.md`](docs/plano.md)
 - **Pesquisa sobre cheiros:** [`docs/cheiros.md`](docs/cheiros.md)
+- **Relatório (template LSA, por preencher):** [`relatorio/`](relatorio/), ficheiro principal `Modelo_LaSET.tex`
