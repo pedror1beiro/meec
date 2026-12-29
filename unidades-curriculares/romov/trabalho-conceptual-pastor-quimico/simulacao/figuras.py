@@ -14,7 +14,7 @@ def pt(v, c=1): return f"{v:.{c}f}".replace(".", ",")
 
 def desenhar(tab, pasta):
     # 1) estratégias, um painel por medida
-    nomes = [c.nome for c in ps.ESTRATEGIAS]; y = np.arange(len(nomes))[::-1]
+    nomes = [c.nome for c in ps.ESTRATEGIAS[:4]]; y = np.arange(len(nomes))[::-1]
     fig, ax = plt.subplots(1, 3, figsize=(10, 3.2), sharey=True)
     for a, (q, tit, casas) in zip(ax, ((1, "Passagens de cabras em 8 h", 0), (5, "Cheiro gasto (kg)", 1), (6, "Distância do robô (km)", 1))):
         m = np.array([tab[n][:, q].mean() for n in nomes]); e = np.array([1.96 * tab[n][:, q].std(ddof=1) / len(tab[n]) ** .5 for n in nomes])
@@ -23,7 +23,7 @@ def desenhar(tab, pasta):
         a.set_title(tit, loc="left", fontsize=11, fontweight="bold"); a.set_xlim(0, (m + e).max() * 1.25)
         a.spines[["top", "right", "bottom"]].set_visible(False); a.set_xticks([]); a.tick_params(length=0)
     ax[0].set_yticks(y, nomes)
-    fig.text(.01, .02, f"Simulado: média de {ps.REPETICOES} dias; traço = intervalo de confiança de 95%.", color=CINZA, fontsize=9)
+    fig.text(.01, .02, f"Simulado: média de {len(tab[nomes[0]])} dias; traço = intervalo de confiança de 95%.", color=CINZA, fontsize=9)
     fig.tight_layout(rect=(0, .07, 1, 1)); fig.savefig(os.path.join(pasta, "estrategias.png"), dpi=150); plt.close(fig)
     # 2) mapa em três instantes
     h = [0.5, 3, 7]; filme = {x * 3600.0: None for x in h}; ps.simular(ps.FINAL, 1, filme)

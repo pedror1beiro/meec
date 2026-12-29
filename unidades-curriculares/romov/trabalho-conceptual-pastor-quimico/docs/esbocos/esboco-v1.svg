@@ -86,7 +86,7 @@
 <text x="900" y="872" fill="#222" stroke="none" font-size="15">Lança a cerca à distância e acompanha a cabra que se aproxima da</text>
 <text x="900" y="891" fill="#222" stroke="none" font-size="15">linha, para a reforçar ali.</text>
 <path d="M40 935H1360" stroke="#ccc"/>
-<text x="40" y="962" fill="#222" stroke="none" font-weight="bold">Contas: 65 kg | tomba de lado a 41° (26° com uma cabra de 50 kg em cima) | 190 W a subir 15° a 0,5 m/s | 8 h gastam 782 de 800 Wh úteis</text>
+<text x="40" y="962" fill="#222" stroke="none" font-weight="bold">Contas: 68 kg | tomba de lado a 41° (27° com uma cabra de 50 kg em cima) | 196 W a subir 15° a 0,5 m/s | 8 h gastam 793 de 960 Wh úteis</text>
 <text x="40" y="988" fill="#222" stroke="none" font-size="14">Medidas, massas e potências são suposições de partida. As duas vistas estão à mesma escala.</text>
 <circle cx="229" cy="402" r="12" fill="#222" stroke="none"/><text x="229" y="407" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">1</text>
 <circle cx="386" cy="292" r="12" fill="#222" stroke="none"/><text x="386" y="297" fill="#fff" stroke="none" font-size="14" font-weight="bold" text-anchor="middle">2</text>

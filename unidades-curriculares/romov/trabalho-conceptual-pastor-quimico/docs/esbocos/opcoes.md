@@ -9,17 +9,34 @@ Versão de 29 de dezembro de 2026. **O Francisco escolheu a opção 2 com partes
 | N.º | Requisito | Justificação | Como verificar |
 |---|---|---|---|
 | R1 | Fechar a cerca de 8 ha (1131 m) com marcas a 4 m ou menos | Duas marcas com 2 m de alcance tocam-se a 4 m (**S**: alcance; **C**: perímetro de um quadrado) | Simulação: maior falha na cerca |
-| R2 | Renovar cada marca ativa em 5 h ou menos | Mais de 5 h de efeito num comedouro (**F**), não numa cerca | Simulação: idade máxima das marcas |
-| R3 | Levar cheiro para 8 h: 2,8 kg | 283 marcas × 5 g × 2 voltas (**C**; **S**: 5 g e 8 h) | Conta de massa e volume |
+| R2 | Renovar em 5 h ou menos as marcas que têm cabras por perto | Mais de 5 h de efeito num comedouro (**F**), não numa cerca; longe das cabras, renovar só gasta cheiro | Simulação: tentativas em marcas com mais de 5 h |
+| R3 | Levar cheiro para um dia de 8 h: 3 kg | O pior de 120 dias simulados gasta 2,6 kg (**C**; **S**: 5 g por marca e modelo das cabras) | Simulação: cheiro gasto no pior dia |
 | R4 | Usar dois cheiros, com menos de 1% de mistura | Alternar pode atrasar a habituação (**S**: benefício e 1%) | Análise do percurso de cada cheiro; num protótipo, grânulos de duas cores |
 | R5 | Subir 15° a 0,5 m/s e não tombar de lado até 30° | Encosta de olival, com o dobro como margem (**S**) | Contas de potência e de centro de massa |
 | R6 | Passar obstáculos de 0,06 m, com 0,20 m livres por baixo; contornar os maiores | Era 0,10 m; baixado a 29 dez, porque a conta dá cerca de 0,065 m (**C**, com atrito 0,6 **S**) | Desenho e conta de binário ao subir um degrau |
 | R7 | Trabalhar 8 h e acabar com 20% de bateria | Um dia de pastoreio (**S**) | Balanço de energia |
 | R8 | Pôr a marca a 0,5 m ou menos do ponto escolhido | É 1/8 do espaço entre marcas (**S**) | Soma dos erros de posição e de colocação |
 | R9 | Detetar cabras a 20 m; parar ao contacto; não tombar com uma cabra de 50 kg em cima, numa encosta de 15° | A 1 m/s, 20 m dão 20 s para reagir (**S**) | Campo de visão no desenho; conta de tombamento com cabra |
-| R10 | Deixar pelo menos metade da área sem cheiro, com água e comida | O cheiro funciona por medo; os 50% são **S** | Simulação: área livre ao longo do tempo |
+| R10 | Deixar pelo menos metade da área sem cheiro, com água e comida | O cheiro funciona por medo; os 50% são **S** | Conta da área à volta da linha |
 
 Os mais frágeis são R1 (não há dados de alcance) e R5 (falta escolher o terreno).
+
+### A versão 1 cumpre?
+
+| N.º | Resultado | Cumpre? |
+|---|---|---|
+| R1 | 283 marcas a 4 m; a cerca base fica pronta em cerca de 40 min | Sim, depois da primeira volta |
+| R2 | Cerca de 19% das tentativas encontram uma marca com mais de 5 h | **Em parte:** o robô não vê todas as cabras |
+| R3 | Leva 3 kg | Sim |
+| R4 | Um depósito, um tubo e um cano por cheiro | Sim, no desenho |
+| R5 | 196 W a subir 15°; tomba a 41° | Sim |
+| R6 | Sobe cerca de 0,065 m; 0,22 m livres | Sim, à justa |
+| R7 | Gasta 793 de 960 Wh úteis | Sim, com 17% de folga |
+| R8 | Só está calculado o erro do tiro: 0,35 m a 4 m | **Por fechar:** falta o erro de localização |
+| R9 | Câmara até cerca de 40 m; para-choques; tomba a 27° com cabra em cima | Sim, no papel |
+| R10 | O cheiro ocupa cerca de 3% do campo com 2 m de alcance, e 14% com 10 m | Sim |
+
+Conta do R10: a faixa de dentro mede 283² - (283 - 2d)², a dividir por 80 000 m², em que d é o alcance.
 
 ## As três opções
 
@@ -69,6 +86,8 @@ Fórmulas: ângulo = arctan(meia via / altura do centro de massa); potência = m
 
 ## Cumprem os requisitos?
 
+Avaliação feita com os requisitos iniciais (R2: todas as marcas; R3: 2,8 kg).
+
 | | 1 | 2 | 3 |
 |---|---|---|---|
 | R1 cerca completa | Sim | Sim | **Não**, só 236 m |
@@ -110,12 +129,12 @@ Notas de 1 a 5; são opinião, para discutir. Na dificuldade, 5 é o mais fácil
 
 | Conta | Valor |
 |---|---|
-| Massa | 65 kg, com bateria de 1000 Wh e 2,5 kg de cheiro |
-| Tombar de lado / com cabra de 50 kg em cima | 41° / 26° |
-| Potência no plano / a subir 15° | 53 / 190 W |
-| Binário por roda: subir 15° / rodar no lugar / degrau de 0,065 m | 11 / 17 / 23 Nm |
-| Gasto em 8 h, com 7,1 km (média da simulação) | 782 de 800 Wh |
-| Autonomia sempre a andar | 5,9 h |
+| Massa | 67,5 kg, com bateria de 1200 Wh e 3 kg de cheiro |
+| Tombar de lado / com cabra de 50 kg em cima | 41° / 27° |
+| Potência no plano / a subir 15° | 55 / 196 W |
+| Binário por roda: subir 15° / rodar no lugar / degrau de 0,065 m | 12 / 18 / 24 Nm |
+| Gasto em 8 h, com 7,1 km (média da simulação) | 793 de 960 Wh |
+| Autonomia sempre a andar | 6,9 h |
 | Erro do tiro a 4 m / 5 m (5% na velocidade) | 0,35 / 0,44 m |
 
 Escolher motores para cerca de 30 Nm de pico por roda, com o degrau como caso mais exigente.

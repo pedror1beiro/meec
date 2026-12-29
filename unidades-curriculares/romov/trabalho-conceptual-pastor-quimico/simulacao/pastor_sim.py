@@ -1,6 +1,7 @@
 """Pastor Químico: simulação mínima, vista de cima.
 
-    python pastor_sim.py            corre tudo e escreve resultados.csv e as figuras
+    python pastor_sim.py            compara as estratégias; escreve resultados.csv e as figuras
+    python pastor_sim.py --suposicoes  muda as suposições; escreve resultados_suposicoes.csv
     python pastor_sim.py --brinco   compara com e sem brincos e escreve resultados_brinco.csv
     python pastor_sim.py --teimosas vigiar as cabras teimosas; escreve resultados_teimosas.csv
     python pastor_sim.py --teste    verificações rápidas do modelo
@@ -34,6 +35,7 @@ class Caso:
     aviso: float = 40           # m: marca quando há uma cabra a esta distância do troço
     duracao: float = 5          # h até a marca perder metade da força
     habito: float = 0.10        # perda de efeito por exposição a esse cheiro
+    renovar: float = 0          # h até renovar uma marca; 0 = 80% da duração
     forca: float = 0.95         # probabilidade de uma marca nova travar uma cabra
 
     brinco: bool = False        # lê o brinco, aprende que cheiro trava cada cabra e escolhe por isso
@@ -83,8 +85,8 @@ def simular(c, semente, filme=None):
     s = 0.0; atravessa = None; alvo = None; procura = False;
     rob = np.array(ponto(s, POR_FORA)); est = np.full((CABRAS, 2), np.nan); visto = np.full(CABRAS, -np.inf)
     a_ver = 0
-    r = dict(tentativas=0, sem_marca=0, ignorou=0, marcas=0, trocas=0, pass_teimosas=0, dist=0.0, perto=0.0, travessias=0, falha=0.0)
-    renovar = 0.8 * c.duracao * 3600; raras = 0
+    r = dict(tentativas=0, sem_marca=0, ignorou=0, marcas=0, trocas=0, pass_teimosas=0, velhas=0, dist=0.0, perto=0.0, travessias=0, falha=0.0)
+    renovar = (c.renovar or 0.8 * c.duracao) * 3600; raras = 0
     for i in range(int(HORAS * 3600 / DT)):
         t = i * DT
         # --- cabras: o rebanho procura pasto num ponto, que às vezes fica fora da cerca
@@ -101,7 +103,7 @@ def simular(c, semente, filme=None):
             idade = t - t_marca[k]
             if np.isinf(idade): r["sem_marca"] += 1; passa = True
             else:
-                q = tipo[k]
+                q = tipo[k]; r["velhas"] += idade > c.duracao * 3600
                 p = c.forca * 0.5 ** (idade / 3600 / c.duracao) * (1 - habito[g, q]) ** expo[g, q]
                 expo[g, q] += 1; passa = rb.random() >= p; r["ignorou"] += passa
                 if c.brinco and lida[g] and hypot(*(pos[g] - rob)) < c.leitura: crenca[g, q] += 0.3 * ((not passa) - crenca[g, q])
@@ -192,6 +194,7 @@ def simular(c, semente, filme=None):
         if filme is not None and t in filme: filme[t] = (pos.copy(), t_marca.copy(), tipo.copy(), np.array(rob), r["marcas"])
     r["falha"] /= raras
     r["a_ver_pct"] = 100 * a_ver / (i // 3 + 1)
+    r["velhas_pct"] = 100 * r["velhas"] / max(1, r["tentativas"])
     r["passagens"] = r["sem_marca"] + r["ignorou"]
     r["cheiro_kg"] = r["marcas"] * DOSE / 1000; r["dist_km"] = r["dist"] / 1000; r["perto_min"] = r["perto"] / 60
     return r
@@ -200,14 +203,17 @@ def simular(c, semente, filme=None):
 BASE = Caso("Ronda e reforço, 2 cheiros")
 VISTAS = Caso("Só onde vê cabras, 2 cheiros", base=False, v_ronda=0.5)
 FINAL = replace(BASE, nome="Ronda e vigia, 2 cheiros", vigia="perto")       # comportamento escolhido
-ESTRATEGIAS = [Caso("Cerca completa, 2 cheiros", completa=True, base=False, por_dentro=False), VISTAS, BASE, FINAL]
-OUTROS = [replace(FINAL, nome="Ronda e vigia, 1 cheiro", alternar=False),
-          replace(FINAL, nome="Só por fora", por_dentro=False),
-          replace(VISTAS, nome="Só onde vê, procura pelo meio", procura_dentro=True),
-          replace(VISTAS, nome="Só onde é preciso, sabe sempre", visao=np.inf),
-          replace(FINAL, nome="Vê 20 m", visao=20), replace(FINAL, nome="Vê 80 m", visao=80),
-          replace(FINAL, nome="Sem habituação", habito=0), replace(FINAL, nome="Habituação 30%", habito=.3),
-          replace(FINAL, nome="Marca dura 1 h", duracao=1)]
+COMPLETA = Caso("Cerca completa", completa=True, base=False, por_dentro=False)
+SEM_CHEIRO = replace(COMPLETA, nome="Sem cheiro", completa=False, visao=0, v_ronda=0)
+POUCO = replace(COMPLETA, nome="Cerca completa, renova tarde", renovar=7.8)   # renova tarde, para gastar o mesmo
+ESTRATEGIAS = [SEM_CHEIRO, POUCO, FINAL, COMPLETA, VISTAS, BASE]                # as quatro primeiras vão para a figura
+SUPOSICOES = [FINAL, replace(FINAL, nome="Ronda e vigia, 1 cheiro", alternar=False),
+              replace(FINAL, nome="Só por fora", por_dentro=False), VISTAS,
+              replace(VISTAS, nome="Só onde vê, procura pelo meio", procura_dentro=True),
+              replace(VISTAS, nome="Só onde é preciso, sabe sempre", visao=np.inf),
+              replace(FINAL, nome="Vê 20 m", visao=20), replace(FINAL, nome="Vê 80 m", visao=80),
+              replace(FINAL, nome="Sem habituação", habito=0), replace(FINAL, nome="Habituação 30%", habito=.3),
+              replace(FINAL, nome="Marca dura 1 h", duracao=1)]
 FEITIOS = replace(BASE, nome="Com feitios: sem brinco", feitios=True)
 BRINCO = [replace(BASE, nome="Iguais: sem brinco"), replace(BASE, nome="Iguais: com brinco", brinco=True), FEITIOS,
           replace(FEITIOS, nome="Com feitios: com brinco", brinco=True),
@@ -223,7 +229,7 @@ def _teimosas():
 
 
 TEIMOSAS = list(_teimosas())
-COLUNAS = ["tentativas", "passagens", "sem_marca", "ignorou", "falha", "cheiro_kg", "dist_km", "travessias", "perto_min", "a_ver_pct", "trocas", "pass_teimosas"]
+COLUNAS = ["tentativas", "passagens", "sem_marca", "ignorou", "falha", "cheiro_kg", "dist_km", "travessias", "perto_min", "a_ver_pct", "trocas", "pass_teimosas", "velhas_pct"]
 
 
 def tarefa(a): return simular(*a)
@@ -240,13 +246,14 @@ def testes():
     assert simular(replace(BASE, visao=np.inf), 4)["a_ver_pct"] == 100 and simular(replace(BASE, visao=0), 4)["a_ver_pct"] == 0
     x, y = simular(replace(BASE, brinco=True, leitura=0), 5), simular(BASE, 5); assert x == y, (x, y)   # sem ler, não muda nada
     cego = simular(replace(BASE, visao=0), 4); assert cego["marcas"] == N, cego     # sem ver, só põe a cerca base
+    nada = simular(SEM_CHEIRO, 2); assert nada["marcas"] == 0 and nada["passagens"] == nada["tentativas"] and nada["dist"] <= V * HORAS * 3600
     for c in ESTRATEGIAS: assert simular(c, 2)["dist"] <= V * HORAS * 3600 + 1
     print("testes ok")
 
 
-def correr(casos, ficheiro, n):
+def correr(casos, ficheiro, n, inicio=0):
     with Pool(max(1, min(12, (os.cpu_count() or 4) - 4))) as p:
-        res = p.map(tarefa, [(c, i) for c in casos for i in range(n)], chunksize=4)
+        res = p.map(tarefa, [(c, i) for c in casos for i in range(inicio, inicio + n)], chunksize=4)
     aqui = os.path.dirname(os.path.abspath(__file__)); tab = {}
     with open(os.path.join(aqui, ficheiro), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["caso"] + [k + x for k in COLUNAS for x in ("", "_ic95")])
@@ -274,13 +281,18 @@ def main_teimosas():
     comparar(tab, [(TEIMOSAS[i + a].nome, TEIMOSAS[i + b].nome) for i in (0, 3, 6) for a, b in ((0, 1), (0, 2), (1, 2))])
 
 
+def main_suposicoes():
+    tab, _ = correr(SUPOSICOES, "resultados_suposicoes.csv", REPETICOES)
+    comparar(tab, [(FINAL.nome, c.nome) for c in SUPOSICOES[1:]] + [(VISTAS.nome, "Só onde vê, procura pelo meio")])
+
+
 def main():
-    tab, aqui = correr(ESTRATEGIAS + OUTROS, "resultados.csv", REPETICOES)
-    comparar(tab, [(a, FINAL.nome) for a in ("Só por fora", "Ronda e vigia, 1 cheiro", ESTRATEGIAS[0].nome, VISTAS.nome, BASE.nome)]
-             + [(VISTAS.nome, "Só onde vê, procura pelo meio")])
-    b = tab[FINAL.nome]; print("  Pior dia e percentil 95 (%s):" % FINAL.nome, {COLUNAS[q]: (round(b[:, q].max(), 2), round(float(np.percentile(b[:, q], 95)), 2)) for q in (5, 6)})
+    tab, aqui = correr(ESTRATEGIAS, "resultados.csv", 120, 1000)                # dias diferentes dos usados para afinar
+    comparar(tab, [(c.nome, FINAL.nome) for c in ESTRATEGIAS if c is not FINAL])
+    b = tab[FINAL.nome]
+    print("  Ronda e vigia, percentil 95 e pior dia:", {k: [round(float(f(b[:, COLUNAS.index(k)])), 2) for f in (lambda x: np.percentile(x, 95), np.max)] for k in ("cheiro_kg", "dist_km", "velhas_pct")})
     import figuras; figuras.desenhar(tab, aqui)
 
 
 if __name__ == "__main__":
-    (testes if "--teste" in sys.argv else main_brinco if "--brinco" in sys.argv else main_teimosas if "--teimosas" in sys.argv else main)()
+    (testes if "--teste" in sys.argv else main_brinco if "--brinco" in sys.argv else main_teimosas if "--teimosas" in sys.argv else main_suposicoes if "--suposicoes" in sys.argv else main)()

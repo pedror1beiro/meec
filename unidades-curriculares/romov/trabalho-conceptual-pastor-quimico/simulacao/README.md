@@ -1,12 +1,13 @@
 # Simulação do Pastor Químico (versão mínima)
 
-29 de dezembro de 2026. Vista de cima, 40 cabras, 8 ha, dias de 8 h, 40 dias simulados por caso. Demora cerca de um minuto.
+29 de dezembro de 2026. Vista de cima, 40 cabras, 8 ha, dias de 8 h. Cada comando demora cerca de um minuto.
 
 ```
 python -m venv .venv
 .venv\Scripts\python -m pip install numpy matplotlib
 .venv\Scripts\python pastor_sim.py --teste
 .venv\Scripts\python pastor_sim.py
+.venv\Scripts\python pastor_sim.py --suposicoes
 .venv\Scripts\python pastor_sim.py --brinco
 .venv\Scripts\python pastor_sim.py --teimosas
 ```
@@ -26,37 +27,44 @@ Só o que vê. A câmara reconhece cabras até 40 m (suposição), e ele lembra-
 
 ## Resultados
 
-![Quatro estratégias](estrategias.png)
+![Quatro casos](estrategias.png)
 
-| Estratégia, com 2 cheiros | Passagens | Cheiro | Distância |
+Médias de 120 dias, diferentes dos usados para afinar o robô. Todos os casos com cheiro usam dois cheiros.
+
+| Caso | Passagens | Cheiro | Distância |
 |---|---|---|---|
-| Cerca completa: todas as marcas, renovadas | 118 ± 20 | 2,8 kg | 2,3 km |
-| Só onde vê cabras: sem cerca base | 164 ± 24 | 1,0 kg | 9,4 km |
-| Ronda e reforço: cerca base, sem vigiar uma cabra | 132 ± 21 | 1,8 kg | 6,5 km |
-| **Ronda e vigia** | **124 ± 21** | **1,9 kg** | **7,1 km** |
+| Sem cheiro, robô parado (controlo) | 326 ± 21 | 0 | 0 |
+| Cerca completa que renova tarde, às 7,8 h (controlo: quase o mesmo cheiro da vigia) | 159 ± 12 | 1,86 kg | 1,5 km |
+| **Ronda e vigia** | **125 ± 10** | **1,94 kg** | **7,1 km** |
+| Cerca completa (renova às 4 h) | 117 ± 9 | 2,83 kg | 2,3 km |
+| Só onde vê cabras: sem cerca base | 163 ± 13 | 1,0 kg | 9,1 km |
+| Ronda e reforço: sem vigiar uma cabra | 134 ± 10 | 1,8 kg | 6,4 km |
 
-"Passagem" é cada vez que uma cabra atravessa a linha; a mesma cabra pode contar várias vezes. O ± é o intervalo de confiança de 95%. Há cerca de 300 tentativas por dia.
+"Passagem" é cada vez que uma cabra atravessa a linha; a mesma cabra pode contar várias vezes. O ± é o intervalo de confiança de 95%. As diferenças em baixo comparam os mesmos dias, por isso têm um ± mais pequeno.
 
-1. **Ronda e vigia gasta menos 35% de cheiro do que a cerca completa.** Deixa passar talvez mais algumas cabras (6 ± 7 por dia, diferença não clara).
-2. **Vigiar a cabra mais próxima evita 8 ± 5 passagens** face à ronda e reforço. Repetido em 80 dias novos: 9 ± 3.
-3. **Alternar dois cheiros evita 28 ± 7 passagens.** Isto supõe que habituar-se a um cheiro não habitua ao outro.
-4. **Ver é o ponto crítico.** Um robô que soubesse sempre onde estão as cabras teria 91 passagens com 1,2 kg, mesmo sem cerca base.
-5. **Andar por dentro não melhora a contenção** (diferença de 0,5 ± 1,3). Procurar o rebanho pelo meio do campo piora (mais 20 ± 14).
-6. **O cheiro sozinho não chega:** passa cerca de 42% das tentativas.
+1. **Com quase o mesmo cheiro, a ronda e vigia evita 34 ± 4 passagens por dia.** Mostra que decidir onde pôr o cheiro ajuda, e não só a quantidade.
+2. **Face à cerca completa, gasta menos 31% de cheiro mas deixa passar mais 8 ± 4 cabras**, e o robô anda cerca de três vezes mais.
+3. **Vigiar a cabra mais próxima evita 8 ± 3 passagens** face à ronda e reforço.
+4. **O cheiro ajuda, mas não chega:** as passagens descem 62% face a não ter cheiro, e ainda passa cerca de 43% das tentativas.
 
 ![Mapa em três instantes](mapa.png)
 
 ## O que muda quando mudamos as suposições
 
-Caso base: ronda e vigia, 2 cheiros (124 passagens, 1,9 kg, 7,1 km).
+Ronda e vigia, 40 dias por caso (caso base nestes dias: 124 passagens, 1,9 kg, 7,1 km). Resultados em `resultados_suposicoes.csv`.
 
 | Mudança | Passagens | Cheiro | Distância |
 |---|---|---|---|
+| Um só cheiro | 151 | 1,9 kg | 7,1 km |
 | Sem habituação / habituação de 30% | 88 / 174 | 1,9 / 1,9 kg | 7,1 / 7,2 km |
 | Marca dura 1 h em vez de 5 h | 196 | 2,3 kg | 7,8 km |
 | Vê a 20 m / 80 m em vez de 40 m | 126 / 112 | 1,7 / 2,0 kg | 7,3 / 7,1 km |
+| Anda só por fora | 123 | 1,8 kg | 7,1 km |
 
-A duração da marca e a habituação são o que mais pesa. Todos os casos estão em `resultados.csv`.
+- A duração da marca e a habituação são o que mais pesa.
+- Alternar dois cheiros evita 28 ± 7 passagens. Isto supõe que habituar-se a um cheiro não habitua ao outro.
+- Andar por dentro não melhora a contenção (0,5 ± 1,3). Procurar o rebanho pelo meio do campo piora.
+- Um robô que soubesse sempre onde estão as cabras teria 91 passagens com 1,2 kg, mesmo sem cerca base. Ver é o ponto crítico.
 
 ## Brinco: vale a pena conhecer cada cabra?
 
@@ -83,16 +91,16 @@ Algumas cabras tentam sempre sair. Depois da cerca base, o robô acompanha uma c
 
 - **Saber onde está a cabra vale mais do que saber quem é.** Com 5 teimosas, seguir a mais próxima evita 15 ± 4 passagens; o brinco evita 8 ± 4.
 - O ganho do brinco não vem da identidade: é parecido (6 ± 4) quando não há teimosas.
-- Aqui o robô acompanha a cabra a 0,5 m/s, o que gasta mais do que os 800 Wh úteis. Testámos de 0,1 a 0,5 m/s: a contenção quase não muda, por isso ficou 0,2 m/s, e o ganho não vem de andar mais.
+- Aqui o robô acompanha a cabra a 0,5 m/s, o que gastava mais do que a bateria de então (800 Wh úteis). Testámos de 0,1 a 0,5 m/s: a contenção quase não muda, por isso ficou 0,2 m/s, e o ganho não vem de andar mais.
 - O teste usa uma só forma de escolher a cabra teimosa; outra podia dar melhor resultado.
 
 Contar o rebanho e dar pela falta de uma cabra são usos do brinco que esta simulação não avalia. Resultados em `resultados_teimosas.csv`.
 
 ## Consequência para o robô
 
-- **Bateria de 1000 Wh** (800 úteis): um dia médio gasta 782 Wh. É justo: nos piores dias chega a cerca de 815 Wh e entra um pouco na reserva de 20%.
-- **2,5 kg de cheiro:** chega para quase todos os dias. O pior de 120 dias gastava 2,6 kg.
-- **Ronda lenta (0,25 m/s):** a 0,5 m/s, o robô andava cerca de 9 km e não cabia na bateria.
+- **Bateria de 1200 Wh** (960 úteis): um dia médio gasta 793 Wh, com 17% de folga além da reserva. O pior de 120 dias gasta cerca de 827 Wh.
+- **3 kg de cheiro:** o pior de 120 dias gasta 2,6 kg.
+- **Ronda lenta (0,25 m/s):** a 0,5 m/s, o robô andava cerca de 9 km, contra 6,5 km.
 
 ## Suposições do modelo
 

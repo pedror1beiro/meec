@@ -28,9 +28,9 @@ OPCOES = {
         "carrossel": (4, .46), "60 cápsulas": (2.4, .48), "elevador e íman": (4, .40), "eletrónica": (4, .42),
         "mastro e sensores": (3, .80), "coberturas": (4, .50)}, h_bat=.32),
     "v1": dict(nome="Lançador com carapaça", L=1.25, W=0.80, H=1.25, eixos=0.70, larg=0.12, livre=0.22,
-               topo=0.62, wh=1000, p_elec=60, km=7.1, pecas={
+               topo=0.62, wh=1200, p_elec=60, km=7.1, pecas={
         "chassis": (12, .32), "motores": (10, .22), "rodas": (10, .20), "torre de lançamento": (6, .80),
-        "depósitos e 2,5 kg de cheiro": (4.5, .42), "mastro e sensores": (4, .95), "eletrónica": (3, .40),
+        "depósitos e 3 kg de cheiro": (5, .42), "mastro e sensores": (4, .95), "eletrónica": (3, .40),
         "carapaça": (6, .48), "para-choques": (1.5, .36)}, h_bat=.30),
 }
 
